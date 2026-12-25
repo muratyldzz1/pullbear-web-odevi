@@ -272,13 +272,14 @@ body:has(.branch-panel[open]) {
     gap: 24px;
   }
   .tr-store .product-layout {
-    width: 85%;
+    width: 86%;
+    margin-left: 7.65%;
     gap: 0;
-    grid-template-columns: 25% 40% 28%;
+    grid-template-columns: 24.5% 40% 27.5%;
     justify-content: space-between;
   }
   .tr-store .product-layout .photos {
-    transform: translateX(-1.45vw);
+    transform: translateX(-.65vw);
     grid-template-columns: 11% minmax(0, 1fr);
   }
   .tr-store .product-layout aside {
@@ -324,4 +325,35 @@ body:has(.branch-panel[open]) {
     height: auto;
     object-fit: contain;
   }
+}
+.tr-store .toolbar h1,
+.tr-store .card-text,
+.tr-store .product-layout,
+.tr-store .country-hint,
+.tr-store .filters,
+.tr-store .announcement {
+  letter-spacing: .028em;
+}
+.tr-store .card-text .price-line {
+  margin-top: 1px;
+}
+@media (min-width: 1001px) {
+  .tr-store .country-hint {
+    width: 375px;
+  }
+}
+/* Limit the height of a tall strip without changing the main image aspect ratio. */
+@media (min-width: 741px) {
+  .tr-store .product-layout .photos {
+    position: relative;
+  }
+  .tr-store .product-layout .filmstrip {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 11%;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .tr-store .product-layout .filmstrip button { flex-shrink: 0; }
+  .tr-store .product-layout .gallery { grid-column: 2; }
 }

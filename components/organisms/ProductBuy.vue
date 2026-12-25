@@ -108,7 +108,7 @@ function style() {
     <SizePicker v-else v-model="size" :sizes="item.sizes" />
     <PbError v-if="failed && !size" message="Lütfen bir beden seç." />
     <div class="buy-buttons row">
-      <PbButton outline v-if="!quick" @click="style">Stil</PbButton
+      <PbButton outline v-if="!quick && !item.reference" @click="style">Stil</PbButton
       ><PbButton @click="add">{{ quick ? 'Sepete ekle' : 'Ekle' }}</PbButton
       ><FavoriteButton
         v-if="!quick"

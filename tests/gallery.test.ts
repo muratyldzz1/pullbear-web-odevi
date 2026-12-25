@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import items from '../server-api/data/products.json'
 function digest(path: string) {
@@ -40,3 +40,25 @@ it('giysi ve vitrin fotoğraflarının ilk ve ikinci karelerinde 1080 piksel gen
     expect(width, path).toBeGreaterThanOrEqual(1080)
   }
 })
+
+if (existsSync('public/yerel/selection.json')) {
+  it('Türkiye kataloğunda tekil ürünler, ayrı fotoğraflar ve geçerli renk geçişleri var', () => {
+    const rows = JSON.parse(
+      readFileSync('public/yerel/selection.json', 'utf8'),
+    ) as import('../types').Product[]
+    expect(rows.length).toBeGreaterThanOrEqual(100)
+    expect(new Set(rows.map(p => p.id)).size).toBe(rows.length)
+    expect(new Set(rows.map(p => p.reference)).size).toBe(rows.length)
+    expect(new Set(rows.map(p => p.category)).size).toBeGreaterThanOrEqual(10)
+    expect(new Set(rows.map(p => p.brand)).size).toBeGreaterThanOrEqual(8)
+    for (const p of rows) {
+      expect(p.reference).toBeTruthy()
+      if (p.alternate) expect(rows.find(q => q.id === p.alternate?.id)?.name).toBe(p.name)
+      for (const files of [p.images, p.gallery || []]) {
+        expect(files.length, p.id).toBeGreaterThanOrEqual(2)
+        for (const path of files) expect(path).toMatch(/^\/yerel\/[\w-]+\.(webp|jpg)$/)
+        expect(new Set(files.map(digest)).size, p.id).toBe(files.length)
+      }
+    }
+  })
+}

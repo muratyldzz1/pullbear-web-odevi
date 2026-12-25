@@ -15,7 +15,7 @@ const { data, status, refresh } = await useListing({ gender: 'kadin', limit: '12
       @retry="refresh()"
       ><NuxtLink to="/kategori/yeni?gender=kadin" class="editorial"
         ><div v-if="reference" class="collection-art">
-          <img :src="cover[0]" alt="Yeni Ürünler" /><img :src="cover[1]" alt="kadin koleksiyonu" />
+          <img :src="cover[0]" alt="Yeni Ürünler" /><img :src="cover[1]" alt="Kadın koleksiyonu" />
         </div>
         <template v-else
           ><span>GIRLS COLLECTION</span>

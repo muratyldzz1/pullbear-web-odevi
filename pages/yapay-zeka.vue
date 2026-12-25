@@ -1,6 +1,7 @@
 <script setup lang="ts">
 useMeta('Yapay zekâ kullanımı', 'Ders uygulamasının yapay zekâ kullanımı belgesi.')
 
+const packed = useRuntimeConfig().public.reference === 'local'
 function printPage() {
   window.print()
 }
@@ -18,7 +19,12 @@ function printPage() {
         zekâ desteği kullanıldı. Yapılan işlemler proje günlüğünde açıklanıyor.
       </p>
       <h2>Ürün görselleri</h2>
-      <p>
+      <p v-if="packed">
+        Bu yerel ders sürümünde Pull&amp;Bear Türkiye'nin vitrin ve ürün fotoğrafları kullanılmıştır.
+        Marka grupları, stok, beden ve teslimat bilgileri eğitim için düzenlendi. Siteden gerçek
+        alışveriş yapılamaz.
+      </p>
+      <p v-else>
         Ders sürümünde ilk taslaktaki üretilmiş görsellerin yerini fotoğraflar aldı. Stil önerisi
         etiketi, aynı ürünün başka açıdan çekimi yerine farklı bir çekimi gösterir. Kaynak listesi proje
         klasöründedir. Fiyat, stok ve beden bilgileri örnektir.
