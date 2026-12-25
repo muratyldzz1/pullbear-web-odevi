@@ -28,6 +28,18 @@ const { data, status, refresh } = useFetch<ProductPage>('/products', {
   server: false,
 })
 const empty = computed(() => (tab.value ? !visible.value.length : !cart.items.length))
+function switchTab(i: number) {
+  tab.value = i
+  editing.value = false
+}
+function moveToLogin() {
+  finish()
+  ui.open('login')
+}
+function removeList() {
+  discard()
+  finish()
+}
 </script>
 <template>
   <div class="bag-tabs">
@@ -36,10 +48,7 @@ const empty = computed(() => (tab.value ? !visible.value.length : !cart.items.le
         v-for="(label, i) in ['Sepet', 'İstek listesi']"
         :key="label"
         :aria-pressed="i === tab"
-        @click="
-          tab = i
-          editing = false
-        "
+        @click="switchTab(i)"
       >
         {{ label }}
       </button>
@@ -118,32 +127,13 @@ const empty = computed(() => (tab.value ? !visible.value.length : !cart.items.le
       <template v-if="!auth.user && action === 'new'">
         <h2>Yeni liste oluştur</h2>
         <p>Favorilerini farklı listelerde düzenlemek için hesabına gir veya kaydol.</p>
-        <PbButton
-          @click="
-            finish()
-            ui.open('login')
-          "
-          >Hesabına gir</PbButton
-        ><NuxtLink
-          class="btn outline"
-          to="/kayit"
-          @click="
-            finish()
-            ui.open('')
-          "
-          >Hesap oluştur</NuxtLink
-        >
+        <PbButton @click="moveToLogin">Hesabına gir</PbButton
+        ><NuxtLink class="btn outline" to="/kayit" @click="finish">Hesap oluştur</NuxtLink>
       </template>
       <template v-else-if="action === 'remove'">
         <h2>Liste silinsin mi?</h2>
         <p>Ürünler Favorilerim içinde kalacak.</p>
-        <PbButton
-          @click="
-            discard()
-            finish()
-          "
-          >Listeyi sil</PbButton
-        >
+        <PbButton @click="removeList">Listeyi sil</PbButton>
       </template>
       <template v-else-if="action === 'edit'">
         <h2>{{ current?.name || 'Favorilerim' }}</h2>
@@ -154,8 +144,10 @@ const empty = computed(() => (tab.value ? !visible.value.length : !cart.items.le
           }}
         </p>
         <div v-for="p in fav.items" :key="p.id" class="between wish-edit">
-          <span>{{ p.name }}</span
-          ><FavoriteButton :active="visible.some((x) => x.id === p.id)" @click="toggle(p)" />
+          <span>{{ p.name }}</span><FavoriteButton
+            :active="visible.some((x) => x.id === p.id)"
+            @click="toggle(p)"
+          />
         </div>
         <PbButton v-if="current" outline @click="openSheet('rename')">Adı değiştir</PbButton>
         <PbButton v-if="current" outline @click="openSheet('remove')">Listeyi sil</PbButton>
