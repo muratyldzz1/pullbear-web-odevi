@@ -1,0 +1,166 @@
+{
+  "categories": [
+    {
+      "slug": "ceket",
+      "name": "Ceketler | Montlar"
+    },
+    {
+      "slug": "tisort",
+      "name": "Tişört"
+    },
+    {
+      "slug": "jean",
+      "name": "Jean"
+    },
+    {
+      "slug": "sweatshirt",
+      "name": "Sweatshirtler"
+    },
+    {
+      "slug": "gomlek",
+      "name": "Gömlek | Bluz"
+    },
+    {
+      "slug": "triko",
+      "name": "Kazak | Hırka"
+    },
+    {
+      "slug": "elbise",
+      "name": "Elbise"
+    },
+    {
+      "slug": "etek",
+      "name": "Etek"
+    },
+    {
+      "slug": "pantolon",
+      "name": "Pantolonlar"
+    },
+    {
+      "slug": "sort",
+      "name": "Şort"
+    },
+    {
+      "slug": "ayakkabi",
+      "name": "Ayakkabı"
+    },
+    {
+      "slug": "canta",
+      "name": "Çantalar"
+    },
+    {
+      "slug": "sapka",
+      "name": "Şapka"
+    },
+    {
+      "slug": "gozluk",
+      "name": "Güneş gözlüğü"
+    }
+  ],
+  "brands": [
+    {
+      "name": "STWD",
+      "slug": "stwd"
+    },
+    {
+      "name": "Pacific Republic",
+      "slug": "pacific-republic"
+    },
+    {
+      "name": "Blue Studio",
+      "slug": "blue-studio"
+    },
+    {
+      "name": "Everyday",
+      "slug": "everyday"
+    },
+    {
+      "name": "Nord",
+      "slug": "nord"
+    },
+    {
+      "name": "Edition 91",
+      "slug": "edition-91"
+    },
+    {
+      "name": "District",
+      "slug": "district"
+    },
+    {
+      "name": "Aero",
+      "slug": "aero"
+    }
+  ],
+  "campaigns": [
+    {
+      "slug": "indirim",
+      "name": "Promotions",
+      "description": "Sezonun indirimli parçaları"
+    },
+    {
+      "slug": "party",
+      "name": "Party",
+      "description": "Gece için seçilenler"
+    },
+    {
+      "slug": "kis",
+      "name": "Kış stilleri",
+      "description": "Soğuk havalar için katmanlar"
+    },
+    {
+      "slug": "karistir",
+      "name": "Karıştır ve eşleştir",
+      "description": "İki üründe %5, üç ve üzeri üründe %10 sepet indirimi"
+    }
+  ],
+  "banners": [
+    {
+      "gender": "kadin",
+      "title": "KADIN",
+      "image": "/img/hero0.webp"
+    },
+    {
+      "gender": "erkek",
+      "title": "ERKEK",
+      "image": "/img/hero1.webp"
+    }
+  ],
+  "stores": [
+    {
+      "city": "İstanbul",
+      "name": "İstinye",
+      "area": "Sarıyer",
+      "hours": "10.00 – 22.00"
+    },
+    {
+      "city": "İstanbul",
+      "name": "Cadde",
+      "area": "Kadıköy",
+      "hours": "10.00 – 22.00"
+    },
+    {
+      "city": "Ankara",
+      "name": "Merkez",
+      "area": "Çankaya",
+      "hours": "10.00 – 22.00"
+    },
+    {
+      "city": "İzmir",
+      "name": "Kordon",
+      "area": "Konak",
+      "hours": "10.00 – 22.00"
+    },
+    {
+      "city": "Bursa",
+      "name": "Park",
+      "area": "Nilüfer",
+      "hours": "10.00 – 22.00"
+    },
+    {
+      "city": "Antalya",
+      "name": "Sahil",
+      "area": "Muratpaşa",
+      "hours": "10.00 – 22.00"
+    }
+  ]
+}
