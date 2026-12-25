@@ -165,3 +165,7 @@
   height: auto;
   min-height: 100dvh;
 }
+
+body:has(.branch-panel[open]) {
+  overflow: hidden;
+}

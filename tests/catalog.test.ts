@@ -61,3 +61,14 @@ it('STWD vitrininde koleksiyon ürününü öne alır, sıralama seçimine önce
   expect(list(input, { brand: 'stwd', sort: 'asc' }).items[0].price).toBe(100)
   expect(input[0].name).toBe('Basic')
 })
+
+it('İstanbul saatinde gece yarısını ve şube stoklarını tutarlı gösterir', async () => {
+  const { branchWeek, branchSlug, demoStock } = await import('../utils/branch')
+  const store = { name: 'İstinye', area: 'Sarıyer', city: 'İstanbul', hours: '10.00 – 22.00' }
+  expect(branchSlug(store)).toBe('istinye')
+  const dates = branchWeek(new Date('2026-12-31T21:01:00Z'))
+  expect(dates[0]).toContain('1 Ocak')
+  expect(new Set(dates).size).toBe(7)
+  expect(demoStock(0, items[0], 'olmayan')).toBe(false)
+  expect([0, 1, 2].filter((i) => demoStock(i, items[0], items[0].sizes[0]))).toHaveLength(2)
+})

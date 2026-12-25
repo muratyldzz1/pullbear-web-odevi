@@ -9,7 +9,7 @@ const results = computed(() =>
   (catalog.data?.stores || [])
     .map((branch, i) => ({
       ...branch,
-      available: (i + props.item.sizes.indexOf(size.value) + Number(props.item.id)) % 3 !== 0,
+      available: demoStock(i, props.item, size.value),
     }))
     .filter(
       (b) =>
@@ -33,6 +33,9 @@ const results = computed(() =>
     >
       {{ branch.area }} · {{ branch.hours }}
       <p>Seçili beden {{ size }}</p>
-    </SectionFold>
+      <NuxtLink class="under" :to="{ path: '/magazalar', query: { sube: branchSlug(branch) } }"
+        >Mağaza bilgileri</NuxtLink
+      ></SectionFold
+    >
   </section>
 </template>
