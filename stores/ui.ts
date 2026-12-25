@@ -1,0 +1,29 @@
+import type { Panel, Product, Address, Gender } from '~/types'
+export const useUiStore = defineStore('ui', () => {
+  const panel = ref<Panel>(''),
+    quick = ref<Product>(),
+    editing = ref<Address>(),
+    notice = ref(''),
+    gender = ref<Gender>('kadin')
+  const promo = ref(true),
+    large = ref(false),
+    contrast = ref(false)
+  let timer: ReturnType<typeof setTimeout>
+  function toast(message: string) {
+    notice.value = message
+    clearTimeout(timer)
+    timer = setTimeout(() => (notice.value = ''), 3200)
+  }
+  function open(value: Panel) {
+    panel.value = value
+  }
+  function preview(p: Product) {
+    quick.value = p
+    open('quick')
+  }
+  function address(a?: Address) {
+    editing.value = a
+    open('address')
+  }
+  return { panel, notice, quick, editing, gender, promo, large, contrast, toast, open, preview, address }
+})
