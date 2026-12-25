@@ -17,8 +17,8 @@ function profile() {
   <header :class="{ landing, white, menuopen: ui.panel === 'menu' }">
     <div v-if="promo && !simple" class="announcement">
       <NuxtLink to="/kampanya/karistir"
-        >KARIŞTIR VE EŞLEŞTİR: 2 ürüne %5, 3 ürün ve üzerine %10 indirim |
-        <u>Seçkiyi görüntüle</u></NuxtLink
+        >SEPET İNDİRİMİ · İki parçada %5, üç ve daha fazla parçada %10 kazan.
+        <u>Ürünleri incele</u></NuxtLink
       ><button aria-label="Duyuruyu kapat" @click="ui.promo = false">
         <PbIcon name="X" :size="13" />
       </button>

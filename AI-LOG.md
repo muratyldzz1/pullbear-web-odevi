@@ -29,6 +29,10 @@ Araçlar arasında Codex, görsel üretimi, PDF metin çıkarımı, tarayıcı, 
 | 15 | README ile üretim HTML'ini karşılaştır. | check-render betiği farklı rota örnekleriyle 10 SSR, 8 SSG, 14 CSR sayfasını, genel sayfalarda meta alanlarını ve 404'ü doğruladı. |
 | 16 | ReportLab ve FFmpeg ile kısa rapor ve karşılaştırmalı demo hazırla. | Demo, tarayıcı görüntülerinden Türkçe açıklamalarla oluşturuldu. Süresi 3 dakika 12 saniye. Gerçek ödeme veya mağaza hesabı kullanılmadı. |
 
+### Teslim öncesi ikinci kontrol
+
+**17 · Codex, PDF okuyucu, yerel testler.** “hocanın verdıgı pdf dekı herseyı dıkkate alıp yaptın mı gozden kacırdıgın bırsey var mı” sorusu üzerine yedi sayfa tekrar incelendi. Hedef ekranındaki duyurunun ders sürümünde aynı kaldığı görüldü. Codex menüde, şeritte, sepette ve örnek JSON'da kampanya metnini değiştirdi. Oranlar korunarak altı birim testi, derlemeler ve 155 katalog bağlantısı denetlendi. Eksikler ve doğrulama sınırları DENETIM.md dosyasında açıklandı.
+
 ### Öğrencinin incelemesi
 
 Yukarıdaki kod düzeltmeleri Codex tarafından yapıldı. Öğrencinin elle yaptığı kod değişikliği veya bağımsız doğrulama bu oturumda bildirilmedi. Kendi denemelerinizden sonra bu bölüme tarih, dosya, tespit, değişiklik ve sonuç ekleyin. Hedef site onayı ve sözlü savunma henüz doğrulanmadı.
