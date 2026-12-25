@@ -10,6 +10,7 @@ const local = '../../Karsilastirma/selection.json'
 if (process.env.NUXT_PUBLIC_REFERENCE === '1' && existsSync(new URL(local, import.meta.url))) {
   const selection = read<Product[]>(local)
   for (const item of selection) {
+    if (item.category === 'etek' && item.sizes.includes('32')) item.sizes = ['XS', 'S', 'M', 'L', 'XL']
     item.images = [...new Set(item.images.map((path) => path.split('#')[0]))]
   }
   products.splice(0, products.length, ...selection)
@@ -47,6 +48,13 @@ app.get('/suggestions', (req, res) => res.json(list(products, { ...query(req), l
 app.get('/products/:id', (req, res) => {
   const item = products.find((p) => p.id === req.params.id)
   if (!item) return missing(res)
+  if (
+    process.env.NUXT_PUBLIC_REFERENCE === '1' &&
+    item.images[0]?.match(/-d2\.jpg$/i) &&
+    item.images.length > 1
+  ) {
+    return res.json({ ...item, images: [item.images[1], item.images[0], ...item.images.slice(2)] })
+  }
   return res.json(item)
 })
 app.get('/products/:id/similar', (req, res) => {

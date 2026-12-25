@@ -110,6 +110,7 @@ export type Panel =
   | 'filter'
   | 'preferences'
   | 'sizes'
+  | 'shipping'
   | 'stores'
   | 'access'
   | 'country'

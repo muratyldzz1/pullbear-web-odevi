@@ -8,6 +8,7 @@ const cart = useCartStore()
     <PbTitle>Kargo</PbTitle
     ><button
       v-for="[method, detail] in [
+        ['Mağazadan teslim', '3–5 iş günü · Ücretsiz'],
         ['Standart teslimat', '3–5 iş günü · Ücretsiz'],
         ['Hızlı teslimat', '1–2 iş günü · 99 TL'],
       ]"
@@ -17,8 +18,7 @@ const cart = useCartStore()
       :aria-pressed="cart.shipping === method"
       @click="cart.shipping = method"
     >
-      <b>{{ method }}</b
-      >{{ detail }}</button
+      <b>{{ method }}</b>{{ detail }}</button
     ><PbButton :disabled="!cart.shipping" @click="navigateTo('/odeme/odeme')">Ödemeye devam et</PbButton>
   </section>
 </template>

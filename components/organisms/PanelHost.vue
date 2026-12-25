@@ -15,7 +15,8 @@ const titles: Record<Panel, string> = {
   preferences: 'Çerez tercihleri',
   access: 'Erişilebilirlik',
   country: 'Konum',
-  sizes: 'Beden rehberi',
+  sizes: 'Ölçüler',
+  shipping: 'Kargolar ve iadeler',
   stores: 'Mağaza stokları',
 }
 const close = () => ui.open('')
@@ -84,12 +85,12 @@ function preference() {
             >Türkiye · Türkçe · TL
             <p>Bu eğitim sürümünde yalnızca Türkiye kataloğu bulunuyor.</p></template
           >
-          <template v-else-if="ui.panel === 'sizes'"
-            ><p>Örnek ölçüler (cm)</p>
-            <p v-for="(s, i) in ['XS', 'S', 'M', 'L', 'XL']" :key="s">
-              {{ s }} / {{ 32 + i * 2 }} · Göğüs {{ 82 + 5 * i }} · Bel {{ 64 + 5 * i }}
-            </p></template
-          >
+          <ItemPanel
+            v-else-if="(ui.panel === 'sizes' || ui.panel === 'shipping') && ui.stock"
+            :item="ui.stock.item"
+            :selected="ui.stock.selected"
+            :shipping="ui.panel === 'shipping'"
+          />
           <StockPanel
             v-else-if="ui.panel === 'stores' && ui.stock"
             :item="ui.stock.item"

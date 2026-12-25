@@ -11,6 +11,8 @@ function align() {
   const el = strip.value
   if (el && el.scrollWidth > el.clientWidth) el.scrollLeft = index.value * el.clientWidth
 }
+onMounted(() => window.addEventListener('resize', align))
+onBeforeUnmount(() => window.removeEventListener('resize', align))
 function sync() {
   const el = strip.value
   if (el && el.clientWidth && el.scrollWidth > el.clientWidth)
@@ -39,10 +41,23 @@ function enlarge(i: number) {
       ><PbImage :src="url" :alt="item.name"
     /></NuxtLink>
     <template v-else>
+      <div class="filmstrip">
+        <button
+          v-for="(src, i) in item.images"
+          :key="src"
+          :aria-label="'Görsel ' + (i + 1)"
+          :aria-pressed="index === i"
+          @click="choose(i)"
+          @mouseenter="choose(i)"
+        >
+          <PbImage :src="src" alt="" />
+        </button>
+      </div>
       <div ref="strip" class="gallery" @scroll.passive="sync">
         <button
           v-for="(src, i) in item.images"
           :key="src"
+          :class="{ current: index === i }"
           :aria-label="'Fotoğrafı büyüt ' + (i + 1)"
           @click="enlarge(i)"
         >

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import {
+  Copy,
+  Pencil,
   Heart,
   Search,
   X,
@@ -14,6 +16,8 @@ import {
   ChevronDown,
 } from 'lucide-vue-next'
 const icons = {
+  Copy,
+  Pencil,
   Heart,
   Search,
   X,

@@ -16,3 +16,10 @@ Hedef ve örnek uygulamanın kampanya duyurularını karşılaştır. Aynı ifad
 2. Türkiye mağazasının herkese açık ekranlarını ve hizmetlerini kayıtlı referanslarla karşılaştır. Hesap isteyen ekranlar için sadece yerel deneme verisi kullan. Türkiye mağazası API’lerine istek gönderme.
 3. Yetkili proje bağlantısı sağlanırsa öğrenciye ait bağımsız Firebase projesinde Auth ve Firestore'u test et. Gizli dosyaları ve sunum için ayrılmış orijinal görselleri paketin dışında tut.
 4. Eklenen ekranlar, çekmeceler, teslim ZIP’i, kayıtlı video ve raporun güncelliğini denetle.
+
+## 25 Aralık • Ekran ve pencere karşılaştırması
+
+- Mevcut 33 rotayı, dialogları ve kullanıcı durumlarını Türkiye referansıyla eşleştir. Erişim gerektiren durumları ayır ve kontrol edilemeyenleri belirt.
+- Ürün, ölçüler, teslimat, mağaza, stil, kategori, filtre, hızlı ekleme, sepet, arama, menü ve alt bilgiyi ölçülen ekranlara uyarla.
+- Üyelik, ödemeler, bülten ve fiş işlemlerinin ders kapsamında kalmasını sağla. Gerçek sitede oturum, sipariş, abonelik veya kişisel veri işlemi yapma.
+- Telefon, tablet ve masaüstünde önemli akışları dene. Sayfa tablosunu, testleri, raporu ve arşivi güncelle.

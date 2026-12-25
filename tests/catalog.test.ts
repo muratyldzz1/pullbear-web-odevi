@@ -26,3 +26,10 @@ it('mağazaları ve yardım konularını Türkçe karakter yazmadan da bulur', (
   expect(normalizeSearch('ÇANKAYA')).toBe('cankaya')
   expect(normalizeSearch('Şifremi unuttum')).toContain('sifremi')
 })
+
+it('ölçü tablosunda vücut çevresini ve tek beden seçeneklerini ayırır', async () => {
+  const { measurementRows } = await import('../utils/measure')
+  expect(measurementRows('etek', 1, true)[0].cm).toBe(68)
+  expect(measurementRows('etek', 1, false)[0].cm).toBe(34)
+  expect(measurementRows('canta', 0, false)).toHaveLength(1)
+})
