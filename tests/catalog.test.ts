@@ -1,3 +1,4 @@
+import { normalizeSearch } from '../utils/search'
 import { expect, it } from 'vitest'
 import { list } from '../server-api/catalog'
 import products from '../server-api/data/products.json'
@@ -18,4 +19,10 @@ it('sırala, filtrele ve sonra sayfala', () => {
   expect(result.items.every((p) => p.gender === 'erkek' && p.sizes.includes('M'))).toBe(true)
   expect(result.items[3].price).toBeGreaterThanOrEqual(result.items[0].price)
   expect(list(items, { brand: 'olmayan' }).total).toBe(0)
+})
+
+it('mağazaları ve yardım konularını Türkçe karakter yazmadan da bulur', () => {
+  expect(normalizeSearch('İstanbul Kadıköy')).toContain(normalizeSearch('kadikoy'))
+  expect(normalizeSearch('ÇANKAYA')).toBe('cankaya')
+  expect(normalizeSearch('Şifremi unuttum')).toContain('sifremi')
 })

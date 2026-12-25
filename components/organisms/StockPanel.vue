@@ -14,11 +14,7 @@ const results = computed(() =>
     .filter(
       (b) =>
         (!onlyAvailable.value || b.available) &&
-        [b.city, b.name, b.area]
-          .join(' ')
-          .toLocaleLowerCase('tr')
-          .replaceAll('ı', 'i')
-          .includes(search.value.trim().toLocaleLowerCase('tr').replaceAll('ı', 'i')),
+        normalizeSearch([b.city, b.name, b.area].join(' ')).includes(normalizeSearch(search.value)),
     ),
 )
 </script>

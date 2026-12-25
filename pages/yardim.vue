@@ -66,15 +66,10 @@ const topics = [
     'Bakım rehberi',
   ],
 ]
-const normalize = (s: string) =>
-  s
-    .trim()
-    .toLocaleLowerCase('tr')
-    .replaceAll('ı', 'i')
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
 const matching = computed(() =>
-  topics.filter((row) => normalize(row.slice(0, 3).join(' ')).includes(normalize(query.value))),
+  topics.filter((row) =>
+    normalizeSearch(row.slice(0, 3).join(' ')).includes(normalizeSearch(query.value)),
+  ),
 )
 </script>
 <template>
