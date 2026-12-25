@@ -1,0 +1,12 @@
+node_modules/
+.nuxt/
+.output/
+.env
+.env.*
+!.env.example
+.DS_Store
+.firebase/
+*.log
+public/yerel/
+coverage/
+dist/
