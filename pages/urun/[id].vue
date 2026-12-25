@@ -1,12 +1,6 @@
 <script setup lang="ts">
-import type { Product } from '~/types'
-const id = String(useRoute().params.id),
-  baseURL = useRuntimeConfig().public.apiBase
-const { data, error, status, refresh } = await useAsyncData('product:' + id, async () => {
-  const p = await $fetch<Product>('/products/' + id, { baseURL })
-  const similar = await $fetch<Product[]>('/products/' + id + '/similar', { baseURL })
-  return { p, similar }
-})
+const id = String(useRoute().params.id)
+const { data, error, status, refresh } = await useProduct(id)
 if (error.value?.statusCode === 404) throw createError({ statusCode: 404, fatal: true })
 useMeta(
   () => data.value?.p.name || 'Ürün',
@@ -39,7 +33,9 @@ function enlarge(src: string) {
               <PbImage :src="img" :alt="data.p.name" />
             </button>
           </div>
-          <aside><ProductBuy :item="data.p" /><ReviewBox :item="data.p" /></aside>
+          <aside>
+            <ProductBuy :item="data.p" /><ClientOnly><ReviewBox :item="data.p" /></ClientOnly>
+          </aside>
         </div>
         <div class="listing">
           <h2>Benzer ürünler</h2>

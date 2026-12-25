@@ -94,7 +94,8 @@ export default defineNuxtPlugin(async (nuxt) => {
     }
   }
   // CSR geçiş korumaları ilk yönlendirmeden önce kullanıcıyı bilmelidir.
-  if (document.getElementById('__nuxt')?.querySelector('main')) nuxt.hook('app:mounted', init)
+  // SSR sayfalarında alt bileşenler de bağlanana kadar sunucu durumunu koru.
+  if (nuxt.payload.serverRendered) onNuxtReady(init)
   else await init()
   return { provide: { account: { enter, logout, reset, offline, save } } }
 })
