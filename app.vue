@@ -11,6 +11,13 @@ watch(
   },
 )
 const packed = useRuntimeConfig().public.reference === 'local'
+watch(
+  () => route.query.gender,
+  (gender) => {
+    if (packed && (gender === 'kadin' || gender === 'erkek')) ui.gender = gender
+  },
+  { immediate: true },
+)
 useHead({
   htmlAttrs: { class: packed ? 'tr-store' : undefined },
   link: packed ? [{ rel: 'stylesheet', href: '/yerel/type.css' }] : [],

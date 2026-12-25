@@ -65,7 +65,7 @@ function profile() {
         v-else-if="!simple"
         class="hamburger"
         :aria-expanded="ui.panel === 'menu'"
-        aria-label="Menü"
+        :aria-label="ui.panel === 'menu' ? 'Menüyü kapat' : 'Menü'"
         @click="ui.open(ui.panel === 'menu' ? '' : 'menu')"
       >
         <span /><span /></button

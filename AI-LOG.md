@@ -91,6 +91,8 @@ Beş görsel tablosundan 80 kare dışa aktarıldı. Ön ve ikinci fotoğraflar 
 
 **40 · Türkiye vitrini ve ürün çekimleri.** Öğrenci, öğretim üyesinin görsel açıklamasını iletti. Codex, karşılaştırma listesindeki örnek fotoğrafları ayırdı. Yerel katalogda 128 ürün için kart ve detay pozları ürün referanslarıyla eşleştirildi. Başlık, kart ölçüleri, filtre ve galeri düzenlendi. Listede ve ayrıntıda iki farklı fotoğraf, renk bağlantıları, kategori ve marka sayıları test edildi. Tarayıcıda 1009 numaralı ürün, 38 beden ve deneme sepeti incelendi. Orijinal medyalar yalnız yerel pakete kondu. Mağazanın API'leri kullanılmadı. Gerçek üye ekranları, canlı stok ve bütün ekranların eksiksiz eşleşmesi doğrulanmadı.
 
+**41 · Menü karşılaştırması.** Kadın ve erkek menüleri Türkiye vitriniyle tekrar karşılaştırıldı. Yerel liste, arama ve koleksiyon bağlantıları düzenlendi. Mağazanın tüm stokları örnek katalogda bulunmadığı için bazı bağlantılarda ürün bulunamadığı açıkça belirtilir.
+
 ### Öğrencinin incelemesi
 
 Öğrenci, Pull&Bear seçiminin öğretim üyesi tarafından onaylandığını bildirdi. Yukarıdaki kod değişikliklerini ve denetimleri Codex gerçekleştirdi. Öğrencinin kendi denemesi veya elle yaptığı düzeltme henüz kaydedilmedi.

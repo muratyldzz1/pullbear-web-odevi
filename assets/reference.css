@@ -357,3 +357,52 @@ body:has(.branch-panel[open]) {
   .tr-store .product-layout .filmstrip button { flex-shrink: 0; }
   .tr-store .product-layout .gallery { grid-column: 2; }
 }
+
+@media (min-width: 741px) {
+  .tr-store .mega {
+    font-size: 16px;
+    line-height: 1.2;
+    padding-top: 26px;
+  }
+  .tr-store .mega section:not(.menu-pics) {
+    gap: 0;
+  }
+  .tr-store .mega section:not(.menu-pics) a {
+    display: flex;
+    align-items: center;
+    min-height: 31px;
+    max-width: 100%;
+  }
+  .tr-store .mega b {
+    line-height: 16px;
+    margin-bottom: 21px;
+  }
+  .tr-store .mega b:not(:first-child),
+  .tr-store .mega .gift-entry {
+    margin-top: 34px;
+  }
+  .tr-store .mega .gender {
+    padding-top: 0;
+    margin-top: -6px;
+    font-size: 17px;
+  }
+  .tr-store .mega .menu-pics img {
+    width: min(12.4vw, 220px);
+    height: auto;
+    aspect-ratio: 2 / 3;
+  }
+  .tr-store .menuopen .hamburger span:first-child {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+  .tr-store .menuopen .hamburger span:last-child {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+}
+@media (min-width: 1001px) {
+  .tr-store .mega section:not(.gender, .menu-pics) {
+    padding-right: 3.75vw;
+  }
+  .tr-store .listing:not(.tabbed, .search-results) .grid {
+    gap: 42px 11px;
+  }
+}

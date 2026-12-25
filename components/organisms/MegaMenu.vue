@@ -7,10 +7,8 @@ const packed = useRuntimeConfig().public.reference === 'local'
 const extras = ['ayakkabi', 'canta', 'saat', 'gozluk', 'aksesuar']
 const cats = computed(() =>
   catalog.data?.categories.filter(
-    (c) => packed
-      ? !extras.includes(c.slug) &&
-        !(ui.gender === 'kadin' ? ['sweatshirt', 'triko'] : ['etek', 'elbise', 'gece']).includes(c.slug)
-      : ![
+    (c) =>
+      ![
         'ayakkabi',
         'canta',
         'saat',
@@ -18,6 +16,39 @@ const cats = computed(() =>
         ...(ui.gender === 'kadin' ? ['pantolon', 'denim', 'aksesuar'] : ['elbise', 'gece', 'etek']),
       ].includes(c.slug),
   ),
+)
+const women = computed(() => ui.gender === 'kadin')
+const category = (slug: string) => '/kategori/' + slug + f.value
+const find = (word: string) => '/arama' + f.value + '&q=' + encodeURIComponent(word)
+const collection = computed(() =>
+  women.value
+    ? [
+        ['Suni kürk', find('Suni kürk')],
+        ['Ceketler | Şişme montlar', category('ceket')],
+        ['Kabanlar', find('Kaban')],
+        ['Tişört', category('tisort')],
+        ['Jean', category('jean')],
+        ['Pantolonlar', category('pantolon')],
+        ['Sweatshirtler', category('sweatshirt')],
+        ['Kazak | Hırka', category('triko')],
+        ['Gömlek | Bluz', category('gomlek')],
+        ['Top | Body', find('Top')],
+        ['Etek | Şort', category('etek')],
+        ['Elbise', category('elbise')],
+      ]
+    : [
+        ['Lisanslı', find('NHL')],
+        ['STWD', '/marka/stwd'],
+        ['Ceketler | Montlar', category('ceket')],
+        ['Jean', category('jean')],
+        ['Pantolonlar', category('pantolon')],
+        ['Sweatshirtler', category('sweatshirt')],
+        ['T-shirt | Polo T-shirt', find('tişört')],
+        ['Uzun kollu t-shirt', find('Uzun kollu STWD')],
+        ['Kazak | Hırka', category('triko')],
+        ['Gömlekler', category('gomlek')],
+        ['Şort', find('Şort')],
+      ],
 )
 </script>
 <template>
@@ -49,7 +80,18 @@ const cats = computed(() =>
       ><NuxtLink :to="'/kampanya/kis' + f">Kış stilleri</NuxtLink
       ><NuxtLink :to="'/kategori/yeni' + f + '&page=2'">Sizin için seçildi</NuxtLink>
     </section>
-    <section>
+    <section v-if="packed">
+      <b>KOLEKSİYON</b>
+      <NuxtLink class="blue" :to="'/kampanya/indirim' + f">Promotions</NuxtLink>
+      <NuxtLink v-for="[label, dest] in collection" :key="label" :to="dest">{{ label }}</NuxtLink>
+      <NuxtLink class="blue" :to="'/kampanya/karistir' + f">Karıştır ve Eşleştir %10 indirim</NuxtLink>
+      <template v-if="women">
+        <NuxtLink to="/marka/pacific-republic">Pacific Republic</NuxtLink>
+        <NuxtLink to="/marka/stwd">STWD</NuxtLink>
+      </template>
+      <NuxtLink v-else :to="category('yeni') + '&size=XXS'">XXS Tag</NuxtLink>
+    </section>
+    <section v-else>
       <b>KOLEKSİYON</b><NuxtLink class="blue" :to="'/kampanya/indirim' + f">Promotions</NuxtLink
       ><NuxtLink v-for="cat in cats" :key="cat.slug" :to="'/kategori/' + cat.slug + f">{{
         cat.name
@@ -58,7 +100,25 @@ const cats = computed(() =>
       ><NuxtLink to="/marka/pacific-republic">Pacific Republic</NuxtLink
       ><NuxtLink to="/marka/stwd">STWD</NuxtLink>
     </section>
-    <section>
+    <section v-if="packed">
+      <b>AYAKKABI | ÇANTA</b>
+      <NuxtLink :to="category('ayakkabi')">Ayakkabı</NuxtLink>
+      <NuxtLink :to="category('canta')">{{ women ? 'Çantalar' : 'Çanta | Sırt çantası' }}</NuxtLink>
+      <NuxtLink v-if="!women" :to="find('Çorap')">İç giyim | Çorap</NuxtLink>
+      <NuxtLink :to="find(women ? 'Şapka' : 'Atkı')">{{ women ? 'Kışlık aksesuarlar' : 'Kışlık Aksesuarlar' }}</NuxtLink>
+      <NuxtLink :to="category('aksesuar')">{{ women ? 'Aksesuar | Takı' : 'Aksesuarlar' }}</NuxtLink>
+      <b>BEAUTY</b>
+      <NuxtLink to="/arama?q=Parf%C3%BCm">{{ women ? 'Parfüm | Makyaj' : 'Parfüm' }}</NuxtLink>
+      <b>SPECIAL EDITION</b>
+      <template v-if="women">
+        <NuxtLink :to="find('Creatives')">Creatives</NuxtLink>
+        <NuxtLink :to="find('Desenli')">Desenli</NuxtLink>
+        <NuxtLink :to="find('Lisanslı')">Lisanslı</NuxtLink>
+      </template>
+      <NuxtLink v-else to="/hakkimizda">Community Hikayeleri</NuxtLink>
+      <NuxtLink class="gift-entry" to="/hediye-karti">Hediye kartı</NuxtLink>
+    </section>
+    <section v-else>
       <b>AYAKKABI | ÇANTA</b
       ><NuxtLink
         v-for="cat in catalog.data?.categories.filter(c => extras.includes(c.slug))"
@@ -72,7 +132,7 @@ const cats = computed(() =>
       ><NuxtLink to="/hediye-karti">Hediye kartı</NuxtLink><NuxtLink to="/yardim">Yardım</NuxtLink>
     </section>
     <section class="menu-pics">
-      <NuxtLink to="/kampanya/party"
+      <NuxtLink :to="'/kampanya/party' + f"
         ><img
           :src="
             reference
@@ -83,7 +143,7 @@ const cats = computed(() =>
           "
           alt=""
         />Party</NuxtLink
-      ><NuxtLink to="/kampanya/indirim"
+      ><NuxtLink :to="'/kampanya/indirim' + f"
         ><img
           :src="
             reference

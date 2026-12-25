@@ -48,3 +48,4 @@ Her rota için görülen akışı ve doğrulanamayan durumları ayrı kaydet. T�
 - Öğretmenin güncel fotoğraf açıklamasına göre mağazanın halka açık görsellerini yerel dosyalardan sun. Gerçek mağazanın servislerini kullanma. Görselleri açık depodan ayrı tut.
 - Ürünleri ve alternatif çekimleri kontrol et. Kadın ve erkek vitrini, liste, filtre ve ürün detayını aynı pencere boyutunda incele.
 - Örnek ödeme ve oturum sınırını koru. Kayıt için kullanılan adresi, anlatımdaki fiyatları ve katalog sayılarını yeni görüntülerle uyumlu hale getir. Eski teslimi koru.
+- Karşılaştırmadan sonra menüdeki kadın ve erkek kategorilerinin sırasını, yazı boyutunu ve kapatma işaretini eşleştir. Seçkiye dahil olmayan ürünlerde gerçek stok bilgisi vermeden aramaya dönüş sun.

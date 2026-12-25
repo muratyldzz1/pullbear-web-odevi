@@ -7,6 +7,7 @@ const route = useRoute(),
   compact = ref(false)
 const catalog = useCatalogStore()
 const expanded = ref(false)
+const packed = useRuntimeConfig().public.reference === 'local'
 const search = computed(() => route.path === '/arama')
 const order = ['sweatshirt', 'tisort', 'pantolon', 'ceket', 'gomlek', 'jean', 'denim', 'basic']
 function priority(slug: string) {
@@ -108,6 +109,7 @@ function page(p: number) {
       :busy="status === 'pending'"
       :failed="status === 'error'"
       :empty="!result?.items.length"
+      :message="packed ? 'Bu seçkide eşleşen ürün bulunamadı.' : undefined"
       @retry="$emit('retry')"
       ><template v-if="result"
         ><ProductGrid :items="result.items" :compact="compact" /><PagerBar
