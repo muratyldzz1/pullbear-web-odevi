@@ -1,6 +1,6 @@
 # Fotoğraf kaynakları
 
-Ders sürümünün iki vitrin karesi, 32 giysi görseli ve 80 ek karesi [Unsplash lisansıyla](https://unsplash.com/license) erişilebilen fotoğraflardan seçildi. Bağlantılar fotoğrafçıya ve çekime gider. Stok fotoğrafları marka ürünü veya marka iş birliği anlamına gelmez. Katalogdaki fiyat, kumaş ve isimler ders için örnektir. Farklı çekimlerden gelen ikinci kareler stil önerisidir. Kalan 48 ürünün fotoğrafları [DummyJSON](https://dummyjson.com/products) örnek verisindendir.
+Ders sürümünün iki vitrin karesi, 46 giysi görseli ve 80 ek karesi [Unsplash lisansıyla](https://unsplash.com/license) erişilebilen fotoğraflardan seçildi. Bağlantılar fotoğrafçıya ve çekime gider. Stok fotoğrafları marka ürünü veya marka iş birliği anlamına gelmez. Katalogdaki fiyat, kumaş ve isimler ders için örnektir. Farklı çekimlerden gelen ikinci kareler stil önerisidir. Kalan 48 ürünün fotoğrafları [DummyJSON](https://dummyjson.com/products) örnek verisindendir.
 
 | Dosya | Fotoğrafçı | Kaynak |
 |---|---|---|
@@ -20,7 +20,7 @@ Ders sürümünün iki vitrin karesi, 32 giysi görseli ve 80 ek karesi [Unsplas
 | `/gallery/1008.webp` | [@danewett](https://unsplash.com/@danewett) | [Fotoğraf](https://unsplash.com/photos/woman-lying-on-white-wall-KA3BpKEI0kg) |
 | `/img/w4.webp` | [@mediamodifier](https://unsplash.com/@mediamodifier) | [Fotoğraf](https://unsplash.com/photos/woman-in-white-crew-neck-t-shirt-and-brown-leather-sling-bag-0UBg7jhsSxs) |
 | `/gallery/1025.webp` | [@mediamodifier](https://unsplash.com/@mediamodifier) | [Fotoğraf](https://unsplash.com/photos/a-woman-posing-for-a-picture-3ZVlU7xF0PM) |
-| `/gallery/1029.webp` | [@kaigabriel42](https://unsplash.com/@kaigabriel42) | [Fotoğraf](https://unsplash.com/photos/woman-in-white-tank-top-and-blue-denim-jeans-sitting-on-white-chair-2s3GhhJz2uY) |
+| `/gallery/1029.webp` | [@chermitovee](https://unsplash.com/@chermitovee) | [Fotoğraf](https://unsplash.com/photos/people-in-trench-coats-walk-barefoot-along-the-ocean-shore--EfKLbV4ROg) |
 | `/gallery/1033.webp` | [@enginakyurt](https://unsplash.com/@enginakyurt) | [Fotoğraf](https://unsplash.com/photos/person-wearing-white-top-and-jeans-Dh2ScZ1WGCY) |
 | `/img/w5.webp` | [@vlahdumitru](https://unsplash.com/@vlahdumitru) | [Fotoğraf](https://unsplash.com/photos/woman-in-black-crew-neck-t-shirt-standing-near-painting-SeeiNC9snZg) |
 | `/gallery/1026.webp` | [@davidmartinjr](https://unsplash.com/@davidmartinjr) | [Fotoğraf](https://unsplash.com/photos/woman-in-black-crew-neck-t-shirt-and-black-pants-sitting-on-brown-wooden-fence-during-6bpDmlj52B4) |
@@ -35,7 +35,7 @@ Ders sürümünün iki vitrin karesi, 32 giysi görseli ve 80 ek karesi [Unsplas
 | `/gallery/1032.webp` | [@getswello](https://unsplash.com/@getswello) | [Fotoğraf](https://unsplash.com/photos/a-woman-in-a-white-shirt-holding-a-cup-of-coffee-Eq6zc_0ts8E) |
 | `/gallery/1036.webp` | [@reza_delkhosh_](https://unsplash.com/@reza_delkhosh_) | [Fotoğraf](https://unsplash.com/photos/a-woman-kneeling-down-holding-a-purse-Ms5iR0egFOM) |
 | `/img/w8.webp` | [@prateek_sxn](https://unsplash.com/@prateek_sxn) | [Fotoğraf](https://unsplash.com/photos/woman-in-a-leather-jacket-and-baggy-jeans-5X31WriYvqY) |
-| `/gallery/1009.webp` | [@thisismcfollis](https://unsplash.com/@thisismcfollis) | [Fotoğraf](https://unsplash.com/photos/woman-in-white-corset-and-jeans-G5x8zqh9ra0) |
+| `/gallery/1009.webp` | [@ryanmoreno](https://unsplash.com/@ryanmoreno) | [Fotoğraf](https://unsplash.com/photos/shallow-focus-photo-of-person-wearing-blue-levi-denim-bottoms-UrcG58VhFzs) |
 | `/gallery/1013.webp` | [@olaszkolda](https://unsplash.com/@olaszkolda) | [Fotoğraf](https://unsplash.com/photos/young-blonde-woman-in-white-top-and-jeans-sitting-A1sbCjFnt4I) |
 | `/img/w9.webp` | [@yanlo](https://unsplash.com/@yanlo) | [Fotoğraf](https://unsplash.com/photos/a-woman-poses-in-stylish-clothing-and-sunglasses-pk8YSVwAm8A) |
 | `/gallery/1010.webp` | [@blueeyeaa](https://unsplash.com/@blueeyeaa) | [Fotoğraf](https://unsplash.com/photos/a-pair-of-black-jeans-sitting-on-top-of-a-white-floor-h6PKsr0wDH4) |
@@ -118,3 +118,17 @@ Ders sürümünün iki vitrin karesi, 32 giysi görseli ve 80 ek karesi [Unsplas
 | `/img/m15.webp` | [@donpham](https://unsplash.com/@donpham) | [Fotoğraf](https://unsplash.com/photos/man-in-white-hoodie-sitting-on-red-sofa-QWlXPidIgI8) |
 | `/gallery/1084.webp` | [@chriscreations__](https://unsplash.com/@chriscreations__) | [Fotoğraf](https://unsplash.com/photos/man-in-sweatshirt-and-jeans-sitting-on-stool-KJe2PAhegp4) |
 | `/gallery/1088.webp` | [@jannesjacobs](https://unsplash.com/@jannesjacobs) | [Fotoğraf](https://unsplash.com/photos/man-wearing-grey-pullover-hoodie-a_KC8ocB650) |
+| `/img/look-1005.webp` | [@toma_ha](https://unsplash.com/@toma_ha) | [Fotoğraf](https://unsplash.com/photos/a-woman-sitting-on-top-of-a-wooden-bench-7kNji_iZ0TA) |
+| `/img/look-1006.webp` | [@apostolosv](https://unsplash.com/@apostolosv) | [Fotoğraf](https://unsplash.com/photos/woman-in-blue-denim-button-up-jacket-leaning-on-brown-wall-UA3oq96JO6s) |
+| `/img/look-1007.webp` | [@sobolivska](https://unsplash.com/@sobolivska) | [Fotoğraf](https://unsplash.com/photos/woman-in-beige-coat-standing-on-road-during-daytime-2MeR7oeudlE) |
+| `/img/look-1008.webp` | [@carlosm2514](https://unsplash.com/@carlosm2514) | [Fotoğraf](https://unsplash.com/photos/a-woman-standing-in-front-of-a-tree-with-her-hands-on-her-hips-NOEDB2wIjCU) |
+| `/img/look-1013.webp` | [@thisismcfollis](https://unsplash.com/@thisismcfollis) | [Fotoğraf](https://unsplash.com/photos/woman-in-white-corset-and-jeans-G5x8zqh9ra0) |
+| `/img/look-1014.webp` | [@alice02](https://unsplash.com/@alice02) | [Fotoğraf](https://unsplash.com/photos/person-wears-blue-jeans-BciCcl8tjVU) |
+| `/img/look-1015.webp` | [@antonkwibowo](https://unsplash.com/@antonkwibowo) | [Fotoğraf](https://unsplash.com/photos/a-young-woman-in-a-loose-top-and-blue-jeans-49hQ1AQLPLU) |
+| `/img/look-1016.webp` | [@kaigabriel42](https://unsplash.com/@kaigabriel42) | [Fotoğraf](https://unsplash.com/photos/woman-in-white-tank-top-and-blue-denim-jeans-sitting-on-white-chair-2s3GhhJz2uY) |
+| `/img/look-1069.webp` | [@jboscan](https://unsplash.com/@jboscan) | [Fotoğraf](https://unsplash.com/photos/a-man-standing-on-top-of-a-metal-roof-q-vt1VTPv6c) |
+| `/img/look-1077.webp` | [@spliff_dj_joe](https://unsplash.com/@spliff_dj_joe) | [Fotoğraf](https://unsplash.com/photos/a-man-is-standing-in-front-of-a-store-6C3zr-ycHOY) |
+| `/img/look-1078.webp` | [@jadonjohnson](https://unsplash.com/@jadonjohnson) | [Fotoğraf](https://unsplash.com/photos/a-man-stands-in-an-alleyway-between-buildings-C0M0-Cfx7j0) |
+| `/img/look-1079.webp` | [@mohamadkhosravi](https://unsplash.com/@mohamadkhosravi) | [Fotoğraf](https://unsplash.com/photos/man-in-tan-jacket-and-jeans-d54wbtjedog) |
+| `/img/look-1080.webp` | [@chriscreations__](https://unsplash.com/@chriscreations__) | [Fotoğraf](https://unsplash.com/photos/man-in-baggy-jeans-leans-on-car-hood-CjVrI9hBuQE) |
+| `/img/look-1094.webp` | [@xoutcastx](https://unsplash.com/@xoutcastx) | [Fotoğraf](https://unsplash.com/photos/man-wearing-black-crew-neck-shirt-and-black-cap-in-front-of-glass-wall-Xqb7GmV_VoQ) |

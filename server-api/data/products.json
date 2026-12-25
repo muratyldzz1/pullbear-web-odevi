@@ -436,7 +436,7 @@
       "XL"
     ],
     "images": [
-      "/img/w0.webp",
+      "/img/look-1005.webp",
       "/gallery/1005.webp"
     ],
     "fabric": "Karışım kumaş",
@@ -460,7 +460,7 @@
       "XL"
     ],
     "images": [
-      "/img/w1.webp",
+      "/img/look-1006.webp",
       "/gallery/1006.webp"
     ],
     "fabric": "Karışım kumaş",
@@ -484,7 +484,7 @@
       "XL"
     ],
     "images": [
-      "/img/w2.webp",
+      "/img/look-1007.webp",
       "/gallery/1007.webp"
     ],
     "fabric": "Karışım kumaş",
@@ -508,7 +508,7 @@
       "XL"
     ],
     "images": [
-      "/img/w3.webp",
+      "/img/look-1008.webp",
       "/gallery/1008.webp"
     ],
     "fabric": "Karışım kumaş",
@@ -556,7 +556,7 @@
       "40"
     ],
     "images": [
-      "/img/w8.webp",
+      "/img/look-1013.webp",
       "/gallery/1013.webp"
     ],
     "fabric": "Pamuklu denim",
@@ -565,7 +565,7 @@
   },
   {
     "id": "1014",
-    "name": "Urban Yüksek bel jean",
+    "name": "Urban yırtık jean",
     "gender": "kadin",
     "category": "jean",
     "brand": "everyday",
@@ -580,7 +580,7 @@
       "40"
     ],
     "images": [
-      "/img/w9.webp",
+      "/img/look-1014.webp",
       "/gallery/1014.webp"
     ],
     "fabric": "Pamuklu denim",
@@ -604,7 +604,7 @@
       "40"
     ],
     "images": [
-      "/img/w10.webp",
+      "/img/look-1015.webp",
       "/gallery/1015.webp"
     ],
     "fabric": "Pamuklu denim",
@@ -619,7 +619,7 @@
     "brand": "edition-91",
     "price": 1990,
     "before": 0,
-    "color": "Gri",
+    "color": "Mavi",
     "sizes": [
       "32",
       "34",
@@ -628,7 +628,7 @@
       "40"
     ],
     "images": [
-      "/img/w11.webp",
+      "/img/look-1016.webp",
       "/gallery/1016.webp"
     ],
     "fabric": "Pamuklu denim",
@@ -1900,7 +1900,7 @@
       "XL"
     ],
     "images": [
-      "/img/m0.webp",
+      "/img/look-1069.webp",
       "/gallery/1069.webp"
     ],
     "fabric": "Karışım kumaş",
@@ -2005,7 +2005,7 @@
   },
   {
     "id": "1077",
-    "name": "Studio Balon baggy jean",
+    "name": "Studio geniş paça jean",
     "gender": "erkek",
     "category": "jean",
     "brand": "everyday",
@@ -2020,7 +2020,7 @@
       "40"
     ],
     "images": [
-      "/img/m8.webp",
+      "/img/look-1077.webp",
       "/gallery/1077.webp"
     ],
     "fabric": "Pamuklu denim",
@@ -2044,7 +2044,7 @@
       "40"
     ],
     "images": [
-      "/img/m9.webp",
+      "/img/look-1078.webp",
       "/gallery/1078.webp"
     ],
     "fabric": "Pamuklu denim",
@@ -2059,7 +2059,7 @@
     "brand": "edition-91",
     "price": 1890,
     "before": 0,
-    "color": "Lacivert",
+    "color": "Mavi",
     "sizes": [
       "32",
       "34",
@@ -2068,7 +2068,7 @@
       "40"
     ],
     "images": [
-      "/img/m10.webp",
+      "/img/look-1079.webp",
       "/gallery/1079.webp"
     ],
     "fabric": "Pamuklu denim",
@@ -2077,7 +2077,7 @@
   },
   {
     "id": "1080",
-    "name": "Relaxed Yırtık jean",
+    "name": "Relaxed açık renk jean",
     "gender": "erkek",
     "category": "jean",
     "brand": "district",
@@ -2092,7 +2092,7 @@
       "40"
     ],
     "images": [
-      "/img/m11.webp",
+      "/img/look-1080.webp",
       "/gallery/1080.webp"
     ],
     "fabric": "Pamuklu denim",
@@ -2284,7 +2284,7 @@
       "XL"
     ],
     "images": [
-      "/img/m5.webp",
+      "/img/look-1094.webp",
       "/gallery/1094.webp"
     ],
     "fabric": "Pamuklu jarse",

@@ -26,7 +26,7 @@ it('giysi ve vitrin fotoğraflarının ilk ve ikinci karelerinde 1080 piksel gen
     '/img/hero1.webp',
     ...items.filter((p) => p.images[1].startsWith('/gallery/')).flatMap((p) => p.images),
   ])
-  expect(paths.size).toBe(114)
+  expect(paths.size).toBe(128)
   for (const path of paths) {
     const bytes = readFileSync('public' + path)
     expect(bytes.toString('ascii', 8, 12)).toBe('WEBP')

@@ -158,7 +158,6 @@
   object-position: center 25%;
 }
 .photos .zoom img {
-  min-height: 0;
   max-width: 1080px;
   object-fit: contain;
   width: 100%;
@@ -168,4 +167,32 @@
 
 body:has(.branch-panel[open]) {
   overflow: hidden;
+}
+
+.listing.tabbed .toolbar > nav:not(.extra-tabs) {
+  min-width: 0;
+}
+.listing.tabbed .cat-tabs button {
+  flex-shrink: 0;
+  box-shadow: -7px 0 8px #fff;
+  color: #111;
+}
+@media (max-width: 740px) {
+  .listing.tabbed .toolbar {
+    flex-wrap: wrap;
+    padding: 10px 0 14px;
+    gap: 10px;
+  }
+  .listing.tabbed .toolbar .cat-tabs {
+    flex: 1 0 100%;
+    padding: 0;
+    min-height: 36px;
+  }
+  .listing.tabbed .toolbar > div {
+    margin-left: auto;
+  }
+  .listing.tabbed .toolbar .cat-tabs button {
+    width: 36px;
+    justify-content: center;
+  }
 }
