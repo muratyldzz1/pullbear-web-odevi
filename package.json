@@ -1,0 +1,38 @@
+{
+  "name": "pullbear-studio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "node scripts/start.mjs dev",
+    "api": "tsx server-api/start.ts",
+    "build": "node scripts/start.mjs build",
+    "generate": "node scripts/start.mjs generate",
+    "preview": "node scripts/start.mjs preview",
+    "test": "vitest run",
+    "typecheck": "nuxt typecheck && tsc --project server-api/tsconfig.json",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@pinia/nuxt": "^0.11.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "firebase": "^12.5.0",
+    "lucide-vue-next": "^0.555.0",
+    "nuxt": "^3.20.0",
+    "pinia": "^3.0.3",
+    "vue": "^3.5.22",
+    "vue-router": "^4.6.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.9.1",
+    "tsx": "^4.20.6",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.4",
+    "vue-tsc": "^3.1.3"
+  }
+}
