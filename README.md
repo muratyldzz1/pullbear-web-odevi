@@ -2,7 +2,7 @@
 
 [Pull&Bear Türkiye](https://www.pullandbear.com/tr/) iki parçalı giriş vitrini, yoğun görsel kullanımı, kategorileri, farklı cihazlardaki filtre panelleri ve çok adımlı satın alma akışı nedeniyle seçildi. Bu bağımsız sınıf çalışması yalnızca yerelde kullanılır. Marka ile bağlantısı yoktur. Ödeme, stok, kargo ve iadeler örnektir.
 
-[Teslim denetimi ve açık maddeler](DENETIM.md)
+[Sayfa ve pencerelerin karşılaştırması](EKRANLAR.md) · [Teslim denetimi ve açık maddeler](DENETIM.md)
 
 ## Kurulum
 
@@ -23,9 +23,10 @@ Giriş ekranında görünen açıklama hangi veri kaynağının kullanıldığı
 
 1. **Ara** alanına **jean** yazın. Tüm sonuçları açıp **Balon baggy jean** ürününü seçin.
 2. Bedensiz eklemeyi deneyin. Uyarıdan sonra 38 bedeni seçin. Ürünü sepete ekleyip adedi iki yapın.
-3. Sepette **Satın al** düğmesine basın. Bulut modunda ders için oluşturulan test hesabını kullanın. Yerel modda **Örnek hesapla giriş yap** seçeneğini kullanın. Yerel hesap e-postası `demo@example.com`, örnek parola `Demo1234`.
+3. Sepette **Satın al** düğmesine basın. Bulut modunda ders için oluşturulan test hesabının e-postasını yazın. **Devam et** düğmesinden sonra parolayı girin. QR ve sosyal girişler görsel önizlemedir. Yerel modda **Örnek hesapla giriş yap** seçeneğini kullanın. Yerel hesap e-postası `demo@example.com`, örnek parola `Demo1234`.
 4. Kayıtlı adresi ve hızlı teslimatı seçin. Test cüzdanını, `123456` kodunu ve onay kutusunu kullanın. 3.780 TL tutardan 189 TL düşülüp 99 TL kargo eklendiğinde sonuç 3.690 TL olmalı.
-5. Onay ekranından sipariş detaylarına geçin. Hesabım içinde adresleri, yorumları ve siparişleri inceleyin. Hazırlanan sipariş iptal edilebilir. Teslim edilmiş örnek siparişte iade talebi açılabilir.
+5. Onay ekranından sipariş detaylarına geçin. Hesabım içinde adresleri, yorumları ve siparişleri inceleyin. Hazırlanan sipariş iptal edilebilir. Teslim edilmiş örnek siparişte iade talebi açılabilir. Her iki işlem için onay penceresi vardır.
+6. Alternatif olarak **Mağazadan teslim** seçin. Şube seçmeden sonraki adıma geçilemez. Ücretsiz teslimde mağaza adı hem özette hem sipariş detayında görünür.
 
 ## Oturum ve veri saklama
 
@@ -87,7 +88,7 @@ Tüm sayfalar `useMeta` ile başlık, açıklama ve Open Graph alanlarını tan�
 |---|---|
 | components/atoms | 17 küçük görsel öğe. Store ve veri isteği içermez. |
 | components/molecules | 15 bileşen. Prop ve olaylarla iletişim kurar. |
-| components/organisms | 21 arayüz bölümü. PanelHost, MegaMenu, ProductGrid, PaymentForm ve diğerleri. |
+| components/organisms | 27 arayüz bölümü. PanelHost, MegaMenu, ProductGrid, PaymentForm ve diğerleri. |
 | layouts, pages | default, account, checkout, auth iskeletleri ve dosya tabanlı sayfalar. |
 | stores | Pinia ile auth, cart, favorites, catalog ve ui. |
 | composables | useProduct, useListing, useCheckout, useDelay, useMeta, useReference. |
@@ -136,4 +137,4 @@ Yardım ve hizmet gezintisinde [Türkiye SSS](https://www.pullandbear.com/tr/faq
 
 ## Sunum dosyaları
 
-[İki sayfalık rapor](rapor.pdf) karşılaşılan sorunları ve çözüm yollarını özetler. [3 dakika 24 saniyelik demo](Demo.mp4) tarayıcı görüntülerinden hazırlanmış, Türkçe açıklamalı sessiz bir videodur. İlk bölümde hedef site ile ders projesi yan yana gösterilir. Karşılaştırma amaçlı hedef site ekranları uygulamanın örnek kataloğunda kullanılmaz. Videoda ilk sürüme ait ekran görüntüleri, güncel galeri örnekleri ve Firebase testinin özeti vardır. Kampanya yazısı ve bazı paneller ilk kayıttan sonra değişti. İndirim oranları aynı kaldı.
+[İki sayfalık rapor](rapor.pdf) karşılaşılan sorunları ve çözüm yollarını özetler. [3 dakika 24 saniyelik demo](Demo.mp4) tarayıcı görüntülerinden hazırlanmış, Türkçe açıklamalı sessiz bir videodur. İlk bölümde hedef site ile ders projesi yan yana gösterilir. Karşılaştırma amaçlı hedef site ekranları uygulamanın örnek kataloğunda kullanılmaz. Videoda ilk sürüme ait ekran görüntüleri, güncel galeri örnekleri ve Firebase testinin özeti vardır. Kampanya yazısı, karttan beden seçimi, giriş adımları, ürün yerleşimi ve bazı paneller ilk kayıttan sonra değişti. İndirim oranları aynı kaldı.

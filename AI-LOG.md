@@ -49,6 +49,20 @@ Beş görsel tablosundan 80 kare dışa aktarıldı. Ön ve ikinci fotoğraflar 
 
 **21 · Tarayıcı ve Codex.** Galeri okları, Escape, mobil seçici, hızlı bakış, kart etkinleştirme, yardım ve stok paneli denendi. İlk kontrolde kadikoy sorgusu sonuç vermedi. Sunucu, mağaza, stok ve yardım için aynı arama normalleştirmesi kullanıldı. Şehir ve yardım araması teste eklendi.
 
+### Ekran karşılaştırması
+
+**22 · Tarayıcı ve Codex.** İstek, tüm sayfaları ve pencereleri Pull&Bear Türkiye ile tek tek karşılaştırmaktı. Ürün fotoğrafı, küçük kareler ve seçimler masaüstünde üç sütuna ayrıldı. Telefonda fotoğrafın altına beden ve satın alma seçenekleri yerleştirildi.
+
+**23 · Codex ve Vitest.** Menü, arama, hızlı ekleme ve sepet kontrolleri yenilendi. Filtrelerin fiyat, malzeme ve promosyon değerleri sonuç sayısına eklendi. STWD kategori şeridi ilk sayfadaki ürünlerle sınırlı kaldığında eksik kategoriler oluşabileceği için seçenekler sayfalama öncesinde hesaplandı. Test eklendi.
+
+**24 · Tarayıcı.** Şirket, hizmetler, uygulama, fiş ve hediye kartı görünümleri incelendi. E-posta adımı ayrı gösterildi. Harici giriş, banka kartı ve mağaza destek bağlantıları eğitim sınırında tutuldu. Gerçek mağaza hesabına girilmedi.
+
+**25 · Codex ve yerel deneme.** Örnek sipariş için mağazadan teslim seçildi. Şube seçimi, ödeme özeti, onay ve iptal sonrasında durum değişimi doğrulandı. Mobil taramada dolu sepetle sayfa yenilendiğinde Vue uyarısı bulundu. Sayaç ve favori işaretleri bağlama sonrasında çizilince uyarı tekrarlanmadı.
+
+**26 · Nuxt ve Node.js.** Karşılaştırma önizlemesi ders derlemesiyle açıldığında statik sayfalarda ders yapılandırması kalıyordu. Başlatıcı iki ortamı ayıracak şekilde güncellendi. Her iki sürümde SSR, SSG ve CSR örneklerinin yapılandırması kontrol edildi. Gerçek proje bilgileri ve test parolası arşive eklenmedi.
+
+**27 · Tarayıcı, PDF ve Codex.** Son karşılaştırmada çerez tercihleri ortada açılan, iki sütunlu bir pencereye dönüştürüldü. İade ve iptal bağlantıları oturum sonrasında uygun siparişleri gösteriyor. 37 rota ve 20 pencere veya durum EKRANLAR.md dosyasında listelendi. Rapor ve videodaki açıklamalar güncellendi. Video önceki geliştirme aşamalarından görüntüler de içerir.
+
 ### Öğrencinin incelemesi
 
 Yukarıdaki kod düzeltmeleri Codex tarafından yapıldı. Öğrencinin elle yaptığı kod değişikliği veya bağımsız doğrulama bu oturumda bildirilmedi. Kendi denemelerinizden sonra bu bölüme tarih, dosya, tespit, değişiklik ve sonuç ekleyin. Hedef site onayı ve sözlü savunma henüz doğrulanmadı.
