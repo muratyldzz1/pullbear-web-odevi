@@ -30,7 +30,7 @@ watch(
     if (!modal.value?.open) modal.value?.showModal()
     if (modal.value) {
       modal.value.scrollTop = 0
-      modal.value.querySelector('input')?.focus()
+      if (p !== 'filter') modal.value.querySelector('input')?.focus({ preventScroll: true })
     }
   },
   { immediate: true },

@@ -5,20 +5,20 @@ const route = useRoute(),
   cart = useCartStore(),
   auth = useAuthStore(),
   reference = useReference()
-const landing = computed(() => route.path === '/')
-const white = computed(() => (landing.value || route.path === '/yardim') && ui.panel !== 'menu')
-const promo = computed(
-  () => !landing.value && !['/kadin', '/erkek', '/yardim'].includes(route.path) && ui.promo,
-)
+const mounted = ref(false)
+onMounted(() => {
+  mounted.value = true
+})
+const landing = computed(() => route.path === '/' || route.path === '/yardim')
+const white = computed(() => landing.value && ui.panel !== 'menu')
+const promo = computed(() => !landing.value && !['/kadin', '/erkek'].includes(route.path) && ui.promo)
 function profile() {
   if (auth.user) navigateTo('/hesabim')
   else navigateTo('/giris')
 }
 </script>
 <template>
-  <header
-    :class="{ landing: landing || route.path === '/yardim', white, menuopen: ui.panel === 'menu' }"
-  >
+  <header :class="{ landing, white, menuopen: ui.panel === 'menu' }">
     <div v-if="promo && !simple" class="announcement">
       <NuxtLink to="/kampanya/karistir"
         >SEPET İNDİRİMİ · İki parçada %5, üç ve daha fazla parçada %10 kazan.
@@ -46,10 +46,14 @@ function profile() {
       <nav v-if="!simple" class="actions">
         <button class="find" @click="ui.open('search')">
           <PbIcon name="Search" :size="22" /><span>Ara</span></button
-        ><button class="icon" :aria-label="auth.user ? 'Hesabım' : 'Hesabına gir'" @click="profile">
+        ><button
+          class="icon"
+          :aria-label="mounted && auth.user ? 'Hesabım' : 'Hesabına gir'"
+          @click="profile"
+        >
           <PbHeaderIcon /></button
         ><button class="icon bag" aria-label="Sepeti görüntüle" @click="ui.open('cart')">
-          <PbHeaderIcon bag /><span v-if="cart.money.count">{{ cart.money.count }}</span>
+          <PbHeaderIcon bag /><span v-if="mounted && cart.money.count">{{ cart.money.count }}</span>
         </button>
       </nav>
     </div>

@@ -1,7 +1,13 @@
 <script setup lang="ts">
+import type { Branch } from '~/types'
 definePageMeta({ layout: 'checkout', middleware: ['auth', 'cart'] })
 useMeta('Kargo')
 const cart = useCartStore()
+const {
+  data: stores,
+  status,
+  refresh,
+} = useFetch<Branch[]>('/stores', { baseURL: useRuntimeConfig().public.apiBase, server: false })
 </script>
 <template>
   <section>
@@ -19,6 +25,29 @@ const cart = useCartStore()
       @click="cart.shipping = method"
     >
       <b>{{ method }}</b>{{ detail }}</button
-    ><PbButton :disabled="!cart.shipping" @click="navigateTo('/odeme/odeme')">Ödemeye devam et</PbButton>
+    ><ContentState
+      v-if="cart.collecting"
+      :busy="status === 'pending'"
+      :failed="status === 'error'"
+      :empty="!stores?.length"
+      @retry="refresh()"
+    >
+      <label
+        >Örnek teslim mağazasını seç
+        <select class="address wide" v-model="cart.pickup">
+          <option disabled value="">Mağaza seç</option>
+          <option
+            v-for="b in stores"
+            :key="b.city + b.name"
+            :value="[b.city, b.area, b.name].join(' · ')"
+          >
+            {{ b.city }} · {{ b.area }} · {{ b.name }}
+          </option>
+        </select></label
+      ></ContentState
+    >
+    <PbButton :disabled="!cart.readyToShip" @click="navigateTo('/odeme/odeme')"
+      >Ödemeye devam et</PbButton
+    >
   </section>
 </template>

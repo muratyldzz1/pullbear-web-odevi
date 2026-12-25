@@ -61,10 +61,10 @@ const empty = computed(() => (tab.value ? !fav.items.length : !cart.items.length
     </section>
     <template v-else
       ><div v-if="editing" class="hint">
-        Adedi değiştir veya ürünü listeden çıkar.
+        Ürünü istek listene taşı veya sepetten çıkar.
         <button class="under" @click="editing = false">Bitti</button>
       </div>
-      <BasketPanel
+      <BasketPanel :editing="editing"
     /></template>
     <section class="bag-picks">
       <b>Sana özel önerimiz</b

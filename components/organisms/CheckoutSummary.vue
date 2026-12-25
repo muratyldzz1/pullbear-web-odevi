@@ -16,6 +16,7 @@ defineProps<{ basket?: boolean }>()
       Gönderi<span v-if="!cart.shipping">Henüz seçilmedi</span
       ><PbPrice v-else-if="cart.fee" :price="cart.fee" /><span v-else>Ücretsiz</span>
     </p>
+    <p v-if="!basket && cart.collecting && cart.pickup"><b>Teslim mağazası</b><br />{{ cart.pickup }}</p>
     <PbRule />
     <p class="between bold">Toplam<PbPrice :price="basket ? cart.money.net : cart.total" /></p>
     <NuxtLink v-if="basket" to="/odeme/adres" class="btn">Satın al</NuxtLink>

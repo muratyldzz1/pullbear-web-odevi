@@ -1,5 +1,10 @@
 <script setup lang="ts">
-defineProps<{ page?: boolean }>()
+defineProps<{ page?: boolean; editing?: boolean }>()
+const fav = useFavoritesStore()
+function move(row: import('~/types').CartItem) {
+  if (!fav.has(row.product)) fav.toggle(row.product)
+  cart.change(row, 0)
+}
 const cart = useCartStore(),
   ui = useUiStore()
 </script>
@@ -11,6 +16,8 @@ const cart = useCartStore(),
         :key="lineKey(row)"
         :line="row"
         @change="cart.change(row, $event)"
+        :editing="editing"
+        @move="move(row)"
       />
       <div v-if="!page" class="mini-bottom">
         <div class="between">

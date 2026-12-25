@@ -86,6 +86,7 @@ export interface Order {
   date: string
   items: CartItem[]
   address: Address
+  pickup?: string
   shipping: string
   fee: number
   total: number
