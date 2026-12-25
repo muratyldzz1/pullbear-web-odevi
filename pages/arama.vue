@@ -5,5 +5,12 @@ useMeta(title)
 const { data, status, refresh } = await useListing({})
 </script>
 <template>
-  <ListingView :title="title" :result="data" :status="status" @retry="refresh()" />
+  <div>
+    <SearchPanel results /><ListingView
+      :title="title"
+      :result="data"
+      :status="status"
+      @retry="refresh()"
+    />
+  </div>
 </template>

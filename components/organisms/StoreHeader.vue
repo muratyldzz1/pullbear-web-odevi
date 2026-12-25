@@ -9,16 +9,30 @@ const mounted = ref(false)
 onMounted(() => {
   mounted.value = true
 })
+const searching = computed(
+  () => ui.panel === 'search' || (route.path === '/arama' && ui.panel !== 'menu'),
+)
+const selected = computed(() => (ui.panel === 'search' ? ui.gender : route.query.gender))
+function choose(g: 'kadin' | 'erkek') {
+  ui.gender = g
+  if (ui.panel !== 'search') navigateTo({ path: '/arama', query: { q: route.query.q, gender: g } })
+}
+function exitSearch() {
+  if (ui.panel === 'search') ui.open('')
+  else navigateTo('/' + ui.gender)
+}
 const landing = computed(() => route.path === '/' || route.path === '/yardim')
 const feature = computed(() => ['/hakkimizda', '/hizmetler', '/uygulama'].includes(route.path))
-const receipt = computed(() => route.path === '/magaza-fisi' && ui.panel !== 'menu')
+const receipt = computed(() => !searching.value && route.path === '/magaza-fisi' && ui.panel !== 'menu')
 const white = computed(() => landing.value && ui.panel !== 'menu')
 const promo = computed(
   () =>
-    !landing.value &&
-    !feature.value &&
-    !receipt.value &&
-    !['/kadin', '/erkek'].includes(route.path) &&
+    (searching.value ||
+      (!landing.value &&
+        route.path !== '/magazalar' &&
+        !feature.value &&
+        !receipt.value &&
+        !['/kadin', '/erkek'].includes(route.path))) &&
     ui.promo,
 )
 function profile() {
@@ -27,7 +41,14 @@ function profile() {
 }
 </script>
 <template>
-  <header :class="{ landing: landing || feature, white, menuopen: ui.panel === 'menu' }">
+  <header
+    :class="{
+      searching,
+      landing: !searching && (landing || feature),
+      white: !searching && white,
+      menuopen: ui.panel === 'menu',
+    }"
+  >
     <div v-if="promo && !simple" class="announcement">
       <NuxtLink to="/kampanya/karistir"
         >SEPET İNDİRİMİ · İki parçada %5, üç ve daha fazla parçada %10 kazan.
@@ -48,16 +69,28 @@ function profile() {
       >
         <span /><span /></button
       ><NuxtLink v-else to="/sepet" class="simple-back">Sepet</NuxtLink>
+      <nav v-if="searching" class="search-gender" aria-label="Arama bölümü">
+        <button
+          v-for="g in ['kadin', 'erkek'] as const"
+          :key="g"
+          :aria-pressed="g === selected"
+          @click="choose(g)"
+        >
+          {{ g === 'kadin' ? 'KADIN' : 'ERKEK' }}
+        </button>
+      </nav>
       <NuxtLink class="logo" to="/" aria-label="PULL&BEAR ana sayfa" @click="ui.open('')"
-        ><strong v-if="route.path === '/marka/stwd'" class="stwd-title">STWD</strong
+        ><strong v-if="!searching && route.path === '/marka/stwd'" class="stwd-title">STWD</strong
         ><PbMark
           v-else
           :photo="
-            reference ? '/yerel/logo_pull_' + (white ? 'white' : 'black') + '_new.svg' : undefined
+            reference
+              ? '/yerel/logo_pull_' + (!searching && white ? 'white' : 'black') + '_new.svg'
+              : undefined
           "
       /></NuxtLink>
       <nav v-if="!simple" class="actions">
-        <button v-if="!receipt" class="find" @click="ui.open('search')">
+        <button v-if="!receipt && !searching" class="find" @click="ui.open('search')">
           <PbIcon name="Search" :size="22" /><span>Ara</span></button
         ><button
           class="icon"
@@ -67,6 +100,9 @@ function profile() {
           <PbHeaderIcon /></button
         ><button v-if="!receipt" class="icon bag" aria-label="Sepeti görüntüle" @click="ui.open('cart')">
           <PbHeaderIcon bag /><span v-if="mounted && cart.money.count">{{ cart.money.count }}</span>
+        </button>
+        <button v-if="searching" aria-label="Aramayı kapat" class="exit-search" @click="exitSearch">
+          <PbIcon name="X" :size="20" />
         </button>
       </nav>
     </div>
