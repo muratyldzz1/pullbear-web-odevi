@@ -25,6 +25,18 @@ const nitro = {
 export default defineNuxtConfig({
   compatibilityDate: '2025-09-01',
   devtools: { enabled: false },
+  vite: {
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id: string) {
+            if (id.includes('/@firebase/firestore/')) return 'firebase-firestore'
+            if (id.includes('/@firebase/auth/')) return 'firebase-auth'
+          },
+        },
+      },
+    },
+  },
   modules: ['@pinia/nuxt'],
   typescript: { strict: true },
   components: [{ path: '~/components', pathPrefix: false }],
