@@ -6,46 +6,80 @@ const ui = useUiStore(),
   baseURL = useRuntimeConfig().public.apiBase
 const { data, status, refresh } = useAsyncData(
   'suggestions',
-  () => $fetch<Product[]>('/suggestions', { baseURL, query: { q: term.value } }),
-  { watch: [term] },
+  () => $fetch<Product[]>('/suggestions', { baseURL, query: { q: term.value, gender: ui.gender } }),
+  { watch: [term, () => ui.gender] },
 )
-function search() {
+const queries = ref<string[]>([])
+onMounted(() => {
+  try {
+    const old = JSON.parse(localStorage.getItem('pb-search') || '[]')
+    if (Array.isArray(old)) queries.value = old.filter((x) => typeof x === 'string').slice(0, 5)
+  } catch {
+    queries.value = []
+  }
+})
+function clear() {
+  queries.value = []
+  localStorage.removeItem('pb-search')
+}
+function search(word = q.value) {
+  const query = word.trim()
+  if (query)
+    localStorage.setItem(
+      'pb-search',
+      JSON.stringify([query, ...queries.value.filter((x) => x !== query)].slice(0, 5)),
+    )
   ui.open('')
-  navigateTo({ path: '/arama', query: { q: q.value.trim() } })
+  navigateTo({ path: '/arama', query: { q: query, gender: ui.gender } })
 }
 </script>
 <template>
-  <section>
-    <SearchBar v-model="q" @search="search" />
-    <div class="suggest">
-      <b>{{ q ? 'Öneriler' : 'Popüler aramalar' }}</b>
-      <div v-if="!q" class="options">
-        <button
-          v-for="word in ['Jean', 'Ceket', 'Tişört', 'Sweatshirt']"
-          :key="word"
-          class="under"
-          @click="
-            q = word;
-            search()
-          "
-        >
-          {{ word }}
-        </button>
-      </div>
-      <ContentState
-        :busy="status === 'pending'"
-        :failed="status === 'error'"
-        :empty="!data?.length"
-        @retry="refresh()"
-        ><NuxtLink
-          v-for="item in data"
-          :key="item.id"
-          :to="'/urun/' + item.id"
-          class="suggest-line"
-          @click="ui.open('')"
-          ><PbImage :src="item.images[0]" :alt="item.color" /><span>{{ item.name }}</span
-          ><PbPrice :price="item.price" /></NuxtLink></ContentState
-      ><PbButton @click="search">Tüm sonuçları gör</PbButton>
+  <section class="search-page">
+    <div class="search-top">
+      <SearchBar v-model="q" @search="search()" /><button v-if="q" class="under" @click="q = ''">
+        Temizle</button
+      ><button aria-label="Kapat" @click="ui.open('')"><PbIcon name="X" :size="21" /></button>
     </div>
+    <div class="search-terms">
+      <button
+        v-for="g in ['kadin', 'erkek'] as const"
+        :key="g"
+        :aria-pressed="g === ui.gender"
+        @click="ui.gender = g"
+      >
+        {{ g === 'kadin' ? 'KADIN' : 'ERKEK' }}
+      </button>
+      <template v-if="!q"
+        ><button
+          v-for="s in queries.length ? queries : ['Jean', 'Ceket', 'Tişört', 'Sweatshirt']"
+          :key="s"
+          @click="search(s)"
+        >
+          {{ s }}</button
+        ><button v-if="queries.length" class="under" @click="clear">Geçmişi sil</button></template
+      >
+      <template v-else
+        ><button
+          v-for="s in [...new Set([q, ...(data || []).map((x) => x.name)])].slice(0, 5)"
+          :key="s"
+          @click="search(s)"
+        >
+          {{ s }}
+        </button></template
+      >
+    </div>
+    <div class="between">
+      <b>Sana özel önerimiz</b><button class="under" @click="search()">Tüm sonuçları gör</button>
+    </div>
+    <ContentState
+      :busy="status === 'pending'"
+      :failed="status === 'error'"
+      :empty="!data?.length"
+      @retry="refresh()"
+      ><div class="suggest-grid">
+        <NuxtLink v-for="p in data" :key="p.id" :to="'/urun/' + p.id"
+          ><PbImage :src="p.images[0]" :alt="p.name" />{{ p.name }}<br /><PbPrice :price="p.price"
+        /></NuxtLink></div
+    ></ContentState>
   </section>
 </template>

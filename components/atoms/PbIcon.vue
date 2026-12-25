@@ -2,6 +2,7 @@
 import {
   Copy,
   Pencil,
+  House,
   Heart,
   Search,
   X,
@@ -18,6 +19,7 @@ import {
 const icons = {
   Copy,
   Pencil,
+  House,
   Heart,
   Search,
   X,

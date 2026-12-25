@@ -17,7 +17,7 @@ const cats = computed(() =>
 )
 </script>
 <template>
-  <nav
+  <div class="menu-mobile-top row"><button class="row" @click="ui.open('search')"><PbIcon name="Search"/>Ara</button><NuxtLink to="/" aria-label="Ana sayfa" @click="ui.open('')"><PbIcon name="House" :size="21"/></NuxtLink><button aria-label="Kapat" @click="ui.open('')"><PbIcon name="X" :size="20"/></button></div><nav
     class="mega"
     aria-label="Koleksiyon menüsü"
     @click="($event.target as HTMLElement).closest('a') && ui.open('')"
@@ -55,7 +55,7 @@ const cats = computed(() =>
         :key="cat.slug"
         :to="'/kategori/' + cat.slug + f"
         >{{ cat.name }}</NuxtLink
-      ><b>DAHA FAZLA</b><NuxtLink to="/markalar">Markalar</NuxtLink
+      ><b>ÖZEL SERİLER</b><NuxtLink to="/marka/edition-91">Edition 91</NuxtLink><NuxtLink to="/marka/blue-studio">Blue Studio</NuxtLink><b>DAHA FAZLA</b><NuxtLink to="/markalar">Markalar</NuxtLink
       ><NuxtLink to="/magazalar">Mağazalar</NuxtLink><NuxtLink to="/favoriler">İstek listem</NuxtLink
       ><NuxtLink to="/hediye-karti">Hediye kartı</NuxtLink><NuxtLink to="/yardim">Yardım</NuxtLink>
     </section>
@@ -83,6 +83,6 @@ const cats = computed(() =>
           alt=""
         />Promotions</NuxtLink
       >
-    </section>
+<NuxtLink to="/hediye-karti"><span class="gift-art">PULL&amp;BEAR<small>E-GIFT CARD</small></span>Hediye kartı</NuxtLink></section>
   </nav>
 </template>

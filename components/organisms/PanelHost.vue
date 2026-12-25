@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { Panel } from '~/types'
 const ui = useUiStore(),
-  modal = ref<HTMLDialogElement>(),
-  analytics = ref(false)
+  modal = ref<HTMLDialogElement>()
 const titles: Record<Panel, string> = {
   '': '',
   menu: 'Menü',
@@ -33,14 +32,13 @@ watch(
       modal.value.scrollTop = 0
       modal.value.querySelector('input')?.focus()
     }
-    if (p === 'preferences') analytics.value = localStorage.getItem('analytics') === 'yes'
   },
   { immediate: true },
 )
-function preference() {
-  localStorage.setItem('analytics', analytics.value ? 'yes' : 'no')
+function saveCountry() {
+  localStorage.setItem('pb-country', 'TR')
   close()
-  ui.toast('Tercihlerin kaydedildi')
+  ui.toast('Türkiye · Türkçe')
 }
 </script>
 <template>
@@ -53,14 +51,12 @@ function preference() {
   >
     <div v-if="ui.panel" :key="ui.panel" class="panel-shell">
       <template v-if="ui.panel === 'menu'"><StoreHeader /><MegaMenu /></template
-      ><template v-else>
+      ><BagTabs v-else-if="ui.panel === 'cart'" /><SearchPanel
+        v-else-if="ui.panel === 'search'"
+      /><template v-else>
         <PanelTitle :title="titles[ui.panel]" @close="close" />
         <div class="panel-body">
-          <SearchPanel v-if="ui.panel === 'search'" /><AuthForm
-            v-else-if="ui.panel === 'login'"
-            mode="login"
-            modal
-          /><BasketPanel v-else-if="ui.panel === 'cart'" /><AddressForm
+          <AuthForm v-if="ui.panel === 'login'" mode="login" modal /><AddressForm
             v-else-if="ui.panel === 'address'"
           /><FilterPanel v-else-if="ui.panel === 'filter'" />
           <template v-else-if="ui.panel === 'quick' && ui.quick"
@@ -73,18 +69,13 @@ function preference() {
             ><FormAgree v-model="ui.large">Büyük yazı</FormAgree
             ><FormAgree v-model="ui.contrast">Yüksek kontrast</FormAgree></template
           >
-          <template v-else-if="ui.panel === 'preferences'"
-            ><p>
-              Sepetini ve oturumunu hatırlamak için tarayıcı depolaması kullanıyoruz. Bu demoda harici
-              izleme yapılmaz.
-            </p>
-            <FormAgree v-model="analytics">İsteğe bağlı analiz izni</FormAgree
-            ><PbButton @click="preference">Kaydet</PbButton></template
-          >
-          <template v-else-if="ui.panel === 'country'"
-            >Türkiye · Türkçe · TL
-            <p>Bu eğitim sürümünde yalnızca Türkiye kataloğu bulunuyor.</p></template
-          >
+          <CookieOptions v-else-if="ui.panel === 'preferences'" />
+          <section v-else-if="ui.panel === 'country'">
+            <h2>Ülke ve dil</h2>
+            <p>Türkiye · Türkçe · TL</p>
+            <p class="muted">Bu ödev yalnız Türkiye kataloğunu içeriyor.</p>
+            <PbButton @click="saveCountry">Türkiye ile devam et</PbButton>
+          </section>
           <ItemPanel
             v-else-if="(ui.panel === 'sizes' || ui.panel === 'shipping') && ui.stock"
             :item="ui.stock.item"

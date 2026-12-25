@@ -6,15 +6,19 @@ const route = useRoute(),
   auth = useAuthStore(),
   reference = useReference()
 const landing = computed(() => route.path === '/')
-const white = computed(() => landing.value && ui.panel !== 'menu')
-const promo = computed(() => !landing.value && !['/kadin', '/erkek'].includes(route.path) && ui.promo)
+const white = computed(() => (landing.value || route.path === '/yardim') && ui.panel !== 'menu')
+const promo = computed(
+  () => !landing.value && !['/kadin', '/erkek', '/yardim'].includes(route.path) && ui.promo,
+)
 function profile() {
   if (auth.user) navigateTo('/hesabim')
-  else ui.open('login')
+  else navigateTo('/giris')
 }
 </script>
 <template>
-  <header :class="{ landing, white, menuopen: ui.panel === 'menu' }">
+  <header
+    :class="{ landing: landing || route.path === '/yardim', white, menuopen: ui.panel === 'menu' }"
+  >
     <div v-if="promo && !simple" class="announcement">
       <NuxtLink to="/kampanya/karistir"
         >SEPET İNDİRİMİ · İki parçada %5, üç ve daha fazla parçada %10 kazan.
