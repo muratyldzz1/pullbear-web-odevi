@@ -1,8 +1,12 @@
 import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 if (existsSync('.env')) process.loadEnvFile()
-const mode = process.argv[2]
+const requested = process.argv[2]
 const comparison = process.env.NUXT_PUBLIC_REFERENCE === '1'
+// Önceden derlenmiş bilgi sayfaları ders projesinin ayarlarını içerir.
+// Ayrı karşılaştırma her zaman kendi ortamında, statik çıktı kullanmadan açılır.
+const mode = comparison && requested === 'preview' ? 'dev' : requested
+if (comparison && mode !== 'dev') throw Error('Karşılaştırma yalnız yerel geliştirme modunda açılır.')
 if (comparison && !existsSync('../Karsilastirma/selection.json')) {
   throw Error(
     'Karşılaştırma dosyaları bulunamadı. Normal mod için NUXT_PUBLIC_REFERENCE değişkenini kaldır.',
