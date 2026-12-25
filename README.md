@@ -2,6 +2,8 @@
 
 [Pull&Bear Türkiye](https://www.pullandbear.com/tr/) iki parçalı giriş vitrini, yoğun görsel kullanımı, kategorileri, farklı cihazlardaki filtre panelleri ve çok adımlı satın alma akışı nedeniyle seçildi. Bu bağımsız sınıf çalışması yalnızca yerelde kullanılır. Marka ile bağlantısı yoktur. Ödeme, stok, kargo ve iadeler örnektir.
 
+[Teslim denetimi ve açık maddeler](DENETIM.md)
+
 ## Kurulum
 
 Node.js 22.18 veya üzeri ve npm gerekir. Test ortamında Node.js 24 kullanıldı. Depo kökünde iki komut yeterli.
@@ -116,10 +118,10 @@ Tam akışı denemek için `dev` veya `build` ardından `preview` kullanın. `ge
 ## Kaynaklar ve bilinen sınırlar
 
 - Ekran düzeni için Pull&Bear Türkiye referans alındı. Ders kataloğunda özgün örnek veriler, yapay zekâyla hazırlanan vitrin ve model görselleri ile [DummyJSON ürün örnekleri](https://dummyjson.com/products) kullanıldı. Metin biçiminde marka adı gösterilir. Teslim deposunda hedef mağazanın logo dosyası, model çekimleri veya gerçek API bağlantısı bulunmaz.
-- Her kampanya, ülke sürümü, yan sayfa ve hesabın tüm durumları için birebir eşleşme doğrulanmadı. Bazı ürünlerde ikinci fotoğraf yakın plan olarak sunulur. Gerçek stok, ödeme, kargo, destek, hediye kartı veya iade hizmeti yoktur. Yorumlar kullanıcıya özeldir.
+- Her kampanya, ülke sürümü, yan sayfa ve hesabın tüm durumları için birebir eşleşme doğrulanmadı. 128 ürünün 80’inde ikinci görsel ilk fotoğrafın yakın planıdır. Dört ürün kaydında bağlantılı renk seçeneği vardır. Beden seçenekleri ürüne göre değişir. Gerçek stok, ödeme, kargo, destek, hediye kartı veya iade hizmeti yoktur. Yorumlar kullanıcıya özeldir.
 - Mobil, tablet ve masaüstü tarayıcı boyutlarında kontrol yapıldı. Tüm cihazlarda test yapılmadı. Firebase entegrasyonu yerel emülatörle doğrulandı. Canlı projeye bağlantı ve bulut e-postası denenmedi.
 - Çalışma yayımlanmadı. Özel depo erişimi, ders onayı ve sözlü savunma öğrenci tarafından tamamlanır. Kullanım günlüğü [AI-LOG.md](AI-LOG.md), sunum alıştırmaları [SAVUNMA.md](SAVUNMA.md) içindedir.
 
 ## Sunum dosyaları
 
-[İki sayfalık rapor](rapor.pdf) karşılaşılan sorunları ve çözüm yollarını özetler. [3 dakika 12 saniyelik demo](Demo.mp4) tarayıcı görüntülerinden hazırlanmış, Türkçe açıklamalı sessiz bir videodur. İlk bölümde hedef site ile ders projesi yan yana gösterilir. Karşılaştırma amaçlı hedef site ekranları uygulamanın örnek kataloğunda kullanılmaz.
+[İki sayfalık rapor](rapor.pdf) karşılaşılan sorunları ve çözüm yollarını özetler. [3 dakika 12 saniyelik demo](Demo.mp4) tarayıcı görüntülerinden hazırlanmış, Türkçe açıklamalı sessiz bir videodur. İlk bölümde hedef site ile ders projesi yan yana gösterilir. Karşılaştırma amaçlı hedef site ekranları uygulamanın örnek kataloğunda kullanılmaz. Video ve rapordaki ekran görüntüleri, son metin denetiminden öncedir. Kampanya metni sonradan değişti, indirim oranları aynı kaldı.
