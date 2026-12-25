@@ -16,7 +16,8 @@ function page(p: number) {
       <h1>{{ title }}</h1>
       <div>
         <button class="view-switch" @click="compact = !compact">
-          Görünüm <span>{{ compact ? 2 : 4 }}</span><i>{{ compact ? 1 : 2 }}</i></button
+          Görünüm <span>{{ compact ? 2 : 4 }}</span><i>{{ compact ? 1 : 2 }}</i
+          ><em>{{ compact ? 2 : 3 }}</em></button
         ><button @click="ui.open('filter')">
           Filtrele{{ route.query.color || route.query.size || route.query.sort ? ' •' : '' }}
         </button>

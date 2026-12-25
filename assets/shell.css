@@ -34,7 +34,7 @@ header.white {
   align-items: center;
   justify-content: space-between;
   height: 90px;
-  padding: 0 3.7vw 0 4.8vw;
+  padding: 0 3.3vw 0 4.3vw;
 }
 .hamburger {
   display: grid;
@@ -94,7 +94,7 @@ header.white {
   line-height: 11px;
 }
 .find {
-  width: 17.5vw;
+  width: 15.7vw;
   text-align: left;
   line-height: 22px;
   border-bottom: 1px solid currentColor;
@@ -315,4 +315,11 @@ footer {
 .suggest-line span:nth-child(2),
 .order-link span:nth-child(2) {
   flex: 1;
+}
+
+header.white .hamburger span {
+  box-shadow: 0 0 2px #0006;
+}
+header.white .actions {
+  filter: drop-shadow(0 1px 2px #0004);
 }

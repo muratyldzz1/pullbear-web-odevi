@@ -7,7 +7,7 @@ const route = useRoute(),
   reference = useReference()
 const landing = computed(() => route.path === '/')
 const white = computed(() => landing.value && ui.panel !== 'menu')
-const promo = computed(() => !landing.value && ui.promo)
+const promo = computed(() => !landing.value && !['/kadin', '/erkek'].includes(route.path) && ui.promo)
 function profile() {
   if (auth.user) navigateTo('/hesabim')
   else ui.open('login')

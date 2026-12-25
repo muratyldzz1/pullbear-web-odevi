@@ -46,7 +46,7 @@ function preference() {
   <dialog
     ref="modal"
     :aria-label="titles[ui.panel]"
-    :class="['drawer', ui.panel]"
+    :class="['drawer', ui.panel === 'address' ? 'address-form' : ui.panel]"
     @cancel.prevent="close"
     @click.self="close"
   >
