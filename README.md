@@ -15,18 +15,23 @@ npm run dev
 
 [Mağazayı aç](http://127.0.0.1:3000). Başlatıcı Nuxt için 3000, Express için 3001 portunu kullanır. Ayrı bir API süreci açmayın. Durdurmak için terminalde Ctrl+C kullanın. Derleme, önizleme veya başka mod başlatmadan önce bu iki portu boşaltın.
 
+### Bağlantıyı kontrol etme
+
+Giriş ekranında görünen açıklama hangi veri kaynağının kullanıldığını gösterir. Hazırlanan Mac sürümünde e-posta ve şifre ile gerçek Firebase projesine giriş yapılır. Bu kurulumda örnek hesap bilgileri teslim paketinden ayrı tutulur. Hesabım → Siparişlerim altında **PB10001** görünür. ZIP veya Git kopyasında yapılandırma yoksa yerel deneme başlar. Bu sürümde aşağıdaki örnek parolayı kullanabilirsiniz.
+
 ### Hızlı deneme
 
 1. **Ara** alanına **jean** yazın. Tüm sonuçları açıp **Balon baggy jean** ürününü seçin.
 2. Bedensiz eklemeyi deneyin. Uyarıdan sonra 38 bedeni seçin. Ürünü sepete ekleyip adedi iki yapın.
-3. Sepette **Satın al** düğmesine basıp **Örnek hesapla giriş yap** seçeneğini kullanın. Yerel hesap e-postası `demo@example.com`, örnek parola `Demo1234`.
+3. Sepette **Satın al** düğmesine basın. Bulut modunda ders için oluşturulan test hesabını kullanın. Yerel modda **Örnek hesapla giriş yap** seçeneğini kullanın. Yerel hesap e-postası `demo@example.com`, örnek parola `Demo1234`.
 4. Kayıtlı adresi ve hızlı teslimatı seçin. Test cüzdanını, `123456` kodunu ve onay kutusunu kullanın. 3.780 TL tutardan 189 TL düşülüp 99 TL kargo eklendiğinde sonuç 3.690 TL olmalı.
 5. Onay ekranından sipariş detaylarına geçin. Hesabım içinde adresleri, yorumları ve siparişleri inceleyin. Hazırlanan sipariş iptal edilebilir. Teslim edilmiş örnek siparişte iade talebi açılabilir.
 
 ## Oturum ve veri saklama
 
 - **Hızlı yerel deneme.** Yapılandırma verilmezse e-posta, profil ve alışveriş verileri yalnızca tarayıcıdaki örnek kayıtlarda saklanır. Bu modda tüm kayıtlar ortak örnek parolayla çalışır ve sıfırlama e-posta göndermez. Gerçek kişisel bilgi, kart veya parola girmeyin.
-- **Firebase ile değerlendirme.** JDK 21 ve Firebase CLI kuruluysa `npm run demo:firebase` çalıştırın. Testte Firebase CLI 14.24.2 kullanıldı. Gerekirse `npm install --global firebase-tools@14.24.2` ile kurulur. İlk kurulumda emülatör indirmesi internet gerektirebilir. Bu modda uygulama Auth ve Firestore SDK'larını yerel emülatörlere bağlar. Giriş formuna yukarıdaki örnek e-postayı ve parolayı yazın. Başlangıçta tek kullanımlık demo projesi için PB10001 siparişi oluşturulur, altı koleksiyon ve iki izinsiz okuma reddi sınanır. Kapatınca emülatör verileri silinir.
+- **Bulut testi.** Öğrenciye ait ayrı Firebase projesinde e-posta ve şifre ile kayıt, çıkış ve tekrar giriş yapıldı. PB10001 siparişi ve altı belge sunucudan okundu. Misafir sepeti ve favorilerden yapılan deneme, yeni oturumda doğrulandı. Oturumsuz okuma ile başka kullanıcı belgesini okuma ve yazma denemeleri reddedildi. Bağlantı kesilirse web uygulaması hata gösterir. Yerel demo şifresi bulut hesabında çalışmaz.
+- **Emülatör ile değerlendirme.** JDK 21 ve Firebase CLI kuruluysa `npm run demo:firebase` çalıştırın. Testte Firebase CLI 14.24.2 kullanıldı. Gerekirse `npm install --global firebase-tools@14.24.2` ile kurulur. İlk kurulumda emülatör indirmesi internet gerektirebilir. Bu modda uygulama Auth ve Firestore SDK'larını yerel emülatörlere bağlar. Giriş formuna yukarıdaki örnek e-postayı ve parolayı yazın. Başlangıçta tek kullanımlık demo projesi için PB10001 siparişi oluşturulur, altı koleksiyon ve iki izinsiz okuma reddi sınanır. Kapatınca emülatör verileri silinir.
 - **Ayrı Firebase projesi.** E-posta/parola sağlayıcısını ve Firestore'u etkinleştirin. Kendi projenizde `firestore.rules` içeriğini uygulayın. `.env.example` dosyasını `.env` olarak kopyalayın, Firebase web uygulamasının dört alanını doldurun ve emülatörü kapalı bırakın. Uygulamayı yeniden başlatın. Kendi test hesabınızı oluşturun. Örnek hesap otomatik olarak bulutta açılmaz. İstemciye servis hesabı veya yönetici anahtarı vermeyin.
 - Firestore'da `users`, `carts`, `favorites`, `addresses`, `orders` ve `reviews` koleksiyonlarının her birinde belge kimliği kullanıcının UID değeridir. Kurallar yalnızca sahibinin kendi belgesine erişimine izin verir. Sipariş ve sepet birlikte yazılır. Bir hesap için tek belge yaklaşımı küçük ders veri kümesi içindir.
 
@@ -78,7 +83,7 @@ Tüm sayfalar `useMeta` ile başlık, açıklama ve Open Graph alanlarını tan�
 |---|---|
 | components/atoms | 17 küçük görsel öğe. Store ve veri isteği içermez. |
 | components/molecules | 15 bileşen. Prop ve olaylarla iletişim kurar. |
-| components/organisms | 19 arayüz bölümü. PanelHost, MegaMenu, ProductGrid, PaymentForm ve diğerleri. |
+| components/organisms | 21 arayüz bölümü. PanelHost, MegaMenu, ProductGrid, PaymentForm ve diğerleri. |
 | layouts, pages | default, account, checkout, auth iskeletleri ve dosya tabanlı sayfalar. |
 | stores | Pinia ile auth, cart, favorites, catalog ve ui. |
 | composables | useProduct, useListing, useCheckout, useDelay, useMeta, useReference. |
@@ -103,12 +108,12 @@ Menü, mobil filtreler, mini sepet, adres düzenleme, giriş, hızlı ürün ön
 
 | Komut | İşlev |
 |---|---|
-| npm test | Altı Vitest testi. |
+| npm test | Dokuz Vitest testi. |
 | npm run typecheck | Nuxt ve Express için strict TypeScript. |
 | npm run check:structure | Dosya sayıları, temel katman denetimi ve JSON ilişkileri. |
 | npm run check:api | Geçici portta 14 uç, arama, sıralama, sayfalama, CORS ve hatalar. |
 | npm run demo:firebase | Yerel Auth ve Firestore'u test verisiyle çalıştırır. |
-| npm run generate | Statik çıktı örneği. Sekiz bilgi rotası ve altı katalog girişini üretir. |
+| npm run generate | Statik çıktı örneği. Dokuz bilgi rotası ve altı katalog girişini üretir. |
 | npm run build | SSR ve CSR ile statik sayfaları birleştiren üretim derlemesi. |
 | npm run preview | En son build çıktısını ve API'yi başlatır. |
 
@@ -119,10 +124,12 @@ Tam akışı denemek için `dev` veya `build` ardından `preview` kullanın. `ge
 ## Kaynaklar ve bilinen sınırlar
 
 - Ekran düzeni için Pull&Bear Türkiye referans alındı. Ders kataloğunda özgün örnek veriler, yapay zekâyla hazırlanan vitrin ve model görselleri ile [DummyJSON ürün örnekleri](https://dummyjson.com/products) kullanıldı. Metin biçiminde marka adı gösterilir. Teslim deposunda hedef mağazanın logo dosyası, model çekimleri veya gerçek API bağlantısı bulunmaz.
-- Her kampanya, ülke sürümü, yan sayfa ve hesabın tüm durumları için birebir eşleşme doğrulanmadı. 128 ürünün 80’inde ikinci görsel ilk fotoğrafın yakın planıdır. Dört ürün kaydında bağlantılı renk seçeneği vardır. Beden seçenekleri ürüne göre değişir. Gerçek stok, ödeme, kargo, destek, hediye kartı veya iade hizmeti yoktur. Yorumlar kullanıcıya özeldir.
-- Mobil, tablet ve masaüstü tarayıcı boyutlarında kontrol yapıldı. Tüm cihazlarda test yapılmadı. Firebase entegrasyonu yerel emülatörle doğrulandı. Canlı projeye bağlantı ve bulut e-postası denenmedi.
+- Her kampanya, ülke sürümü, yan sayfa ve hesabın tüm durumları için birebir eşleşme doğrulanmadı. 128 ürünün her birinde en az iki farklı fotoğraf vardır. 80 model pozunun ikinci görselleri ürün kimliğiyle `public/gallery` altında tutulur. Dört ürün kaydında bağlantılı renk seçeneği vardır. Beden seçenekleri ürüne göre değişir. Gerçek stok, ödeme, kargo, destek, hediye kartı veya iade hizmeti yoktur. Yorumlar kullanıcıya özeldir.
+- Mobil, tablet ve masaüstü tarayıcı boyutlarında kontrol yapıldı. Tüm cihazlarda test yapılmadı. Firebase entegrasyonu emülatörde ve gerçek projede denendi. Şifre sıfırlama e-postasının teslimi denenmedi.
 - Çalışma yayımlanmadı. Özel depo erişimi, ders onayı ve sözlü savunma öğrenci tarafından tamamlanır. Kullanım günlüğü [AI-LOG.md](AI-LOG.md), sunum alıştırmaları [SAVUNMA.md](SAVUNMA.md) içindedir.
+
+Yardım ve hizmet gezintisinde [Türkiye SSS](https://www.pullandbear.com/tr/faqs.html) ve [Hizmetler](https://www.pullandbear.com/tr/page/services.html) başlıkları örnek alındı. Bakım işaretlerinin anlamları [GINETEX](https://www.ginetex.net/GB/labelling/care-symbols.asp) ile kontrol edildi.
 
 ## Sunum dosyaları
 
-[İki sayfalık rapor](rapor.pdf) karşılaşılan sorunları ve çözüm yollarını özetler. [3 dakika 12 saniyelik demo](Demo.mp4) tarayıcı görüntülerinden hazırlanmış, Türkçe açıklamalı sessiz bir videodur. İlk bölümde hedef site ile ders projesi yan yana gösterilir. Karşılaştırma amaçlı hedef site ekranları uygulamanın örnek kataloğunda kullanılmaz. Video ve rapordaki ekran görüntüleri, son metin denetiminden öncedir. Kampanya metni sonradan değişti, indirim oranları aynı kaldı.
+[İki sayfalık rapor](rapor.pdf) karşılaşılan sorunları ve çözüm yollarını özetler. [3 dakika 24 saniyelik demo](Demo.mp4) tarayıcı görüntülerinden hazırlanmış, Türkçe açıklamalı sessiz bir videodur. İlk bölümde hedef site ile ders projesi yan yana gösterilir. Karşılaştırma amaçlı hedef site ekranları uygulamanın örnek kataloğunda kullanılmaz. Videoda ilk sürüme ait ekran görüntüleri, güncel galeri örnekleri ve Firebase testinin özeti vardır. Kampanya yazısı ve bazı paneller ilk kayıttan sonra değişti. İndirim oranları aynı kaldı.

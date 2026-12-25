@@ -8,16 +8,16 @@
 
 | Madde | Asgari | Projede | Kontrol |
 |---|---:|---:|---|
-| Sayfa dosyası | 15 | 32 | Her dinamik dosya bir kez sayıldı. |
+| Sayfa dosyası | 15 | 33 | Her dinamik dosya bir kez sayıldı. |
 | Layout | 4 | 4 | Mağaza, giriş, hesap ve ödeme iskeletleri |
-| Atom / molekül / organizma | 15 / 12 / 8 | 17 / 15 / 19 | Dosyalar, kullanım yerleri ve katman bağımlılıkları incelendi. |
+| Atom / molekül / organizma | 15 / 12 / 8 | 17 / 15 / 21 | Dosyalar, kullanım yerleri ve katman bağımlılıkları incelendi. |
 | Pinia / composable / middleware | 5 / 6 / 3 | 5 / 6 / 3 | Kaynak klasörleri |
 | Dinamik rota | 4 | 6 | Kategori, ürün, marka, kampanya, sipariş, onay |
-| SSR / SSG / CSR | 6 / 4 / 2 | 10 / 8 / 14 | Üretim HTML’i, statik dosyalar ve README eşleştirildi. |
+| SSR / SSG / CSR | 6 / 4 / 2 | 10 / 9 / 14 | Üretim HTML’i, statik dosyalar ve README eşleştirildi. |
 | Merkezi tip ve arayüz | 12 | 16 | types/index.ts |
 | Express GET uçları | 12 | 14 | Sağlık ve toplu katalog uçları dahil. İki uçta birleşik filtre, sıralama ve sayfalama denendi. |
 | Ürün / kategori / marka | 100 / 10 / 8 | 128 / 14 / 8 | JSON kimlikleri ve ürün ilişkileri kontrol edildi. |
-| Firestore koleksiyonu | 4 | 6 | Yerel Firebase deneyinde örnek kullanıcı ve PB10001 siparişi doğrulandı. |
+| Firestore koleksiyonu | 4 | 6 | Emülatörde ve gerçek Firebase projesinde örnek kullanıcı ve PB10001 siparişi doğrulandı. |
 | Ekran boyutu | 3 | 3 | Mobil, tablet, masaüstü tarayıcı görünümleri |
 | Form | 4 | 4 | Giriş, kayıt, adres, ödeme alanları ve hata mesajları |
 | Git geçmişi | 50 | 63+ | Denetim öncesinde 63 kayıt vardı. Aynı gün oluşturuldu. |
@@ -25,18 +25,29 @@
 
 ## 2. Çalışma ve belgeler
 
-- **Teknoloji.** Nuxt 3, Vue 3, Composition API, Pinia, Express ve Firebase istemci kodu var. 89 Vue dosyasında TypeScript ile script setup kullanılıyor. Strict etkin. TS ve Vue kaynaklarında açık any bulunmadı.
+- **Teknoloji.** Nuxt 3, Vue 3, Composition API, Pinia, Express ve Firebase istemci kodu var. 92 Vue dosyasında TypeScript ile script setup kullanılıyor. Strict etkin. TS ve Vue kaynaklarında açık any bulunmadı.
 - **Çekirdek kapsam.** Belgenin 7. bölümündeki alışveriş, ödeme, kimlik, hesap, bilgi ve hata ekranlarının karşılıkları var. Mini sepet, mobil menü, filtre, adres, giriş, hızlı önizleme ve toast kaynak kodda bulunuyor. Siteye özgü ek ekranların tümüyle eşleştiği varsayılmamalı.
-- **Üretim kontrolü.** TypeScript, altı Vitest testi, 14 API ucu, generate ve build başarılı. 32 sayfa dosyası için çıktı türü, herkese açık HTML'lerde başlık, açıklama ve Open Graph alanları denetlendi. 128 ürün, 15 liste, 8 marka ve 4 kampanya bağlantısının sunucu çıktısı kontrol edildi. Bunlar 155 adres, 32 ayrı sayfa dosyası içindeki farklı kayıtlardır. Beş geçersiz adres 404 verdi. Sonuçsuz aramada boş durum mesajı çıktı.
+- **Üretim kontrolü.** TypeScript, dokuz Vitest testi, 14 API ucu, generate ve build başarılı. 33 sayfa dosyası için çıktı türü, herkese açık HTML'lerde başlık, açıklama ve Open Graph alanları denetlendi. 128 ürün, 15 liste, 8 marka ve 4 kampanya bağlantısının sunucu çıktısı kontrol edildi. Bunlar 155 adres, 33 ayrı sayfa dosyası içindeki farklı kayıtlardır. Beş geçersiz adres 404 verdi. Sonuçsuz aramada boş durum mesajı çıktı.
 - **Tarayıcı.** Önceki görsel testlerde aramadan siparişe kadar deneme yapıldı. Giriş yapılmışken ürün sayfasındaki ilk yükleme uyumsuzluğu giderildi. Her kullanıcı durumunun her ekran boyutunda konsol denetimi yapılmadı. Son kampanya metni değişikliği HTTP ve kaynak kontrolleriyle doğrulandı.
 - **Kurulum.** Temiz bir kopyada npm install ve üretim derlemeleri denendi. Son denetimde mevcut bağımlılıklarla Nuxt tipleri yeniden üretildi. README'de npm install ve npm run dev adımları yer alıyor.
-- **Teslim içeriği.** README, PLAN, AGENTS, AI-LOG, .env.example, örnek JSON, iki sayfalık rapor ve 3 dakika 12 saniyelik sessiz, açıklamalı ekran görüntüsü videosu mevcut. Hedef ile proje yan yana gösteriliyor. Sunum görüntüleri son kampanya metni değişikliğinden önce kaydedildi.
+- **Teslim içeriği.** README, PLAN, AGENTS, AI-LOG, .env.example, örnek JSON, iki sayfalık rapor ve 3 dakika 24 saniyelik sessiz, açıklamalı ekran görüntüsü videosu mevcut. Hedef ile proje yan yana gösteriliyor. Videoda önceki sürümün alışveriş akışı, güncel galeri örnekleri ve Firebase test özeti bulunur.
 
-## 3. Açık kalan konular
+## 3. Son kontroller
+
+| Alan | Kontrol ve sonuç |
+|---|---|
+| Kadın ve erkek vitrinleri | Masaüstü referans görüntüleriyle karşılaştırıldı. Erkek koleksiyonundaki kesik üst yazı düzeltildi. |
+| Ürün listesi | Kadın yeni ürünler listesinde dört sütun, araç çubuğu ve hızlı bakış kontrol edildi. Fotoğraflar ve bazı kartlar ders sürümünde farklı. |
+| Galeri | Yakınlaştırma, ok tuşları, Escape, hızlı bakışta ikinci fotoğraf ve telefon genişliğinde fotoğraf seçimi denendi. |
+| Stok | Seçilen 38 beden çekmeceye taşındı. Türkçe karaktersiz ilçe araması için ortak normalleştirme ve test eklendi. |
+| Destek | Yedi konuda yardım araması, örnek fiziksel kart, etkinleştirme ve 1.000 TL örnek bakiye tarayıcıda doğrulandı. |
+| Oturum | Giriş formunda yerel ve bulut modları ayrı. Firebase istemcisi ve Pinia ile oturumlar arasında sepet, favori ve sipariş kontrol edildi. |
+
+## 4. Teslimde dikkat edilecekler
 
 1. **Öğretim üyesi ve Git.** Site seçimi için öğretim üyesi onayı doğrulanmadı. Git geçmişi ve yedeği yerel. GitHub veya GitLab bağlantısı ile öğretim üyesine özel erişim ayrıca gerekiyor. Genel yayın yapılmadı.
-2. **Firebase.** Varsayılan açılışta anahtarlar boşsa tarayıcı depolaması kullanılır. Firebase'i göstermek için JDK 21 ve Firebase CLI ile npm run demo:firebase komutu kullanılabilir. Auth ve Firestore emülatörlerinde başka kullanıcı ve oturumsuz okuma reddedildi. Canlı bulut yapılandırması ve e-posta gönderimi denenmedi.
-3. **Görsel benzerlik ve kapsam.** Ülke seçimi Türkiye ile sınırlı. Hediye kartı sadece önizleme sunuyor. İletişim sayfası yardım bağlantılarına yönlendiriyor. 80 üründe ikinci görüntü yakın plan, dört ürün kaydında bağlantılı renk seçeneği var. Yorumlar kullanıcıya özel. Tüm kampanyalar, ara durumlar ve pencerelerin birebir kopyası doğrulanmadı.
+2. **Firebase.** Varsayılan açılışta anahtarlar boşsa tarayıcı depolaması kullanılır. Firebase'i göstermek için JDK 21 ve Firebase CLI ile npm run demo:firebase komutu kullanılabilir. Auth ve Firestore emülatörlerinde başka kullanıcı ve oturumsuz okuma reddedildi. Gerçek projede oturum, altı koleksiyon, sepet, favoriler ve örnek sipariş kontrol edildi. Başka kullanıcı adına yazma da engellendi. Şifre sıfırlama e-postasının teslimi denenmedi.
+3. **Görsel benzerlik ve kapsam.** Ülke seçimi Türkiye ile sınırlı. Hediye kartında örnek oluşturma, etkinleştirme ve bakiye sorgulama var. İletişim sayfası yardım bağlantılarına yönlendiriyor. 128 ürünün tamamında dosya içerikleri farklı en az iki fotoğraf var. Bazı ürünler aynı ilk kareyi paylaşıyor. Dört ürün kaydında bağlantılı renk seçeneği var. Yorumlar kullanıcıya özel. Tüm kampanyalar, ara durumlar ve pencerelerin birebir kopyası doğrulanmadı.
 4. **Etik ve metinler.** Hedeftekiyle aynı kalan üst şerit metni değiştirildi. Teslim uygulamasının kataloğunda örnek görseller kullanılıyor. Hedef logolu ve fotoğraflı ayrı yerel önizleme teslim için uygun değildir. Hedef ekranları videoda karşılaştırma amacıyla gösterilir.
 5. **Öğrenci sorumluluğu.** Öğrencinin her commit öncesinde bağımsız test yaptığı, kodu açıklayabildiği veya elle değişiklik yaptığı doğrulanamaz. Gerçek denemeleri günlüğe kaydetmek ve canlı değişiklik çalışmak gerekir. SAVUNMA.md örnekleri içerir.
 
