@@ -54,9 +54,9 @@ function saveCountry() {
   >
     <div v-if="ui.panel" :key="ui.panel" class="panel-shell">
       <template v-if="ui.panel === 'menu'"><StoreHeader /><MegaMenu /></template
-      ><BagTabs v-else-if="ui.panel === 'cart'" /><SearchPanel
-        v-else-if="ui.panel === 'search'"
-      /><template v-else>
+      ><CookieOptions v-else-if="ui.panel === 'preferences'" /><BagTabs
+        v-else-if="ui.panel === 'cart'"
+      /><SearchPanel v-else-if="ui.panel === 'search'" /><template v-else>
         <PanelTitle :title="titles[ui.panel]" @close="close" />
         <div class="panel-body">
           <AuthForm v-if="ui.panel === 'login'" mode="login" modal /><AddressForm
@@ -72,7 +72,7 @@ function saveCountry() {
             ><FormAgree v-model="ui.large">Büyük yazı</FormAgree
             ><FormAgree v-model="ui.contrast">Yüksek kontrast</FormAgree></template
           >
-          <CookieOptions v-else-if="ui.panel === 'preferences'" />
+
           <section v-else-if="ui.panel === 'country'" class="market-form">
             <PbMark />
             <h2>Konum ve dil</h2>

@@ -124,3 +124,17 @@
   display: inline-block;
   transform: rotate(-10deg);
 }
+
+.drawer.preferences:not(.menu, .search) {
+  margin: auto;
+  inset: 0;
+  width: min(720px, calc(100% - 26px));
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  border: 1px solid #222;
+  box-shadow: 0 2px 8px #0002;
+}
+.drawer.preferences:not(.menu, .search)::backdrop {
+  background: #0005;
+  backdrop-filter: none;
+}

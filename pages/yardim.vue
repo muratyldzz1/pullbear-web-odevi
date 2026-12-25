@@ -119,9 +119,10 @@ const matching = computed(() =>
       <section v-if="!query">
         <h2>Kişiselleştirilmiş yardım</h2>
         <div class="help-links">
-          <NuxtLink to="/hesabim/siparisler">Sipariş takibi</NuxtLink
-          ><NuxtLink to="/iade">İade işlemleri</NuxtLink
-          ><NuxtLink to="/magaza-fisi">Mağaza fişi</NuxtLink>
+          <NuxtLink to="/magaza-fisi">Mağaza fişi</NuxtLink>
+          <NuxtLink to="/hesabim/siparisler?islem=iptal">Sipariş iptali</NuxtLink>
+          <NuxtLink to="/hesabim/siparisler?islem=iade">İade işlemleri</NuxtLink>
+          <NuxtLink to="/hesabim/siparisler">Sipariş takibi</NuxtLink>
         </div>
       </section>
       <h2>Kategoriler</h2>
