@@ -58,22 +58,6 @@
   margin: 32px 0 12px;
   font-size: 13px;
 }
-.bag-row {
-  display: flex;
-  overflow-x: auto;
-  gap: 8px;
-  padding: 24px 0;
-}
-.bag-row a {
-  min-width: 38%;
-  font-size: 12px;
-}
-.bag-row img,
-.suggest-grid img {
-  aspect-ratio: 2/3;
-  height: auto;
-  margin-bottom: 10px;
-}
 .card {
   position: relative;
   min-width: 0;
@@ -130,13 +114,6 @@
 }
 .search-terms button {
   white-space: nowrap;
-  font-size: 13px;
-}
-.suggest-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
-  margin-top: 30px;
   font-size: 13px;
 }
 .menu-mobile-top {
@@ -234,9 +211,7 @@
   .mega b:not(:first-child) {
     margin-top: 0;
   }
-  .suggest-grid {
-    grid-template-columns: 1fr 1fr;
-  }
+
   .search-terms {
     padding: 24px 0;
     gap: 18px;

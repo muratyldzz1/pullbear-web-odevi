@@ -122,3 +122,8 @@ export type Panel =
   | 'access'
   | 'country'
   | ''
+
+export interface WishList {
+  name: string
+  ids: string[]
+}
