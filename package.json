@@ -13,7 +13,10 @@
     "preview": "node scripts/start.mjs preview",
     "test": "vitest run",
     "typecheck": "nuxt typecheck && tsc --project server-api/tsconfig.json",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "check:structure": "node scripts/check-structure.mjs",
+    "check:api": "node --import tsx scripts/check-api.mjs",
+    "check:firebase": "node scripts/verify-firebase.mjs"
   },
   "dependencies": {
     "@pinia/nuxt": "^0.11.2",
