@@ -4,6 +4,10 @@
 
 [Sayfa ve pencerelerin karşılaştırması](EKRANLAR.md) · [Teslim denetimi ve açık maddeler](DENETIM.md)
 
+## Örnek alışveriş
+
+**Misafir olarak devam et** seçeneği, sepetten giriş ekranına geçildiğinde görünür. Eğitim örneği sabit deneme bilgileri kullanır. Misafir siparişi yalnızca bellekte kalır. Üyelikte adres ve sipariş kayıtları hesapla ilişkilendirilir. **DERS15** deneme kodu bu alışverişte adet indiriminin yerine %15 uygular. Aşağıdaki tutar örneğini denerken kampanya kodunu kaldırın.
+
 ## Kurulum
 
 Node.js 22.18 veya üzeri ve npm gerekir. Test ortamında Node.js 24 kullanıldı. Depo kökünde iki komut yeterli.
@@ -22,11 +26,11 @@ Giriş ekranında görünen açıklama hangi veri kaynağının kullanıldığı
 ### Hızlı deneme
 
 1. **Ara** alanına **jean** yazın. Tüm sonuçları açıp **Balon baggy jean** ürününü seçin.
-2. Bedensiz eklemeyi deneyin. Uyarıdan sonra 38 bedeni seçin. Ürünü sepete ekleyip adedi iki yapın.
-3. Sepette **Satın al** düğmesine basın. Bulut modunda ders için oluşturulan test hesabının e-postasını yazın. **Devam et** düğmesinden sonra parolayı girin. QR ve sosyal girişler görsel önizlemedir. Yerel modda **Örnek hesapla giriş yap** seçeneğini kullanın. Yerel hesap e-postası `demo@example.com`, örnek parola `Demo1234`.
+2. Bedensiz eklemeyi deneyin. Uyarıdan sonra 38 bedeni seçin. Ürünü sepete ekleyip **Sepete git** düğmesine basın. Kalem simgesinden adedi iki yapın.
+3. Sepette **Siparişi işle** düğmesine basın. Bulut modunda ders için oluşturulan test hesabının e-postasını yazın. **Devam et** düğmesinden sonra parolayı girin. QR ve sosyal girişler görsel önizlemedir. Yerel modda **Örnek hesapla giriş yap** seçeneğini kullanın. Yerel hesap e-postası `demo@example.com`, örnek parola `Demo1234`.
 4. Kayıtlı adresi ve hızlı teslimatı seçin. Test cüzdanını, `123456` kodunu ve onay kutusunu kullanın. 3.780 TL tutardan 189 TL düşülüp 99 TL kargo eklendiğinde sonuç 3.690 TL olmalı.
 5. Onay ekranından sipariş detaylarına geçin. Hesabım içinde adresleri, yorumları ve siparişleri inceleyin. Hazırlanan sipariş iptal edilebilir. Teslim edilmiş örnek siparişte iade talebi açılabilir. Her iki işlem için onay penceresi vardır.
-6. Alternatif olarak **Mağazadan teslim** seçin. Şube seçmeden sonraki adıma geçilemez. Ücretsiz teslimde mağaza adı hem özette hem sipariş detayında görünür.
+6. Alternatif olarak adres adımında **Mağaza** veya **Teslimat noktası** seçip **Ara** düğmesine basın. Şube seçmeden sonraki adıma geçilemez. Ücretsiz teslimde mağaza adı hem özette hem sipariş detayında görünür.
 
 ## Oturum ve veri saklama
 
@@ -70,10 +74,10 @@ Giriş ekranında görünen açıklama hangi veri kaynağının kullanıldığı
 | /sifremi-unuttum | CSR | Auth işlemi istemcide yapılır. |
 | /favoriler | CSR | Misafire veya kullanıcıya özel liste. |
 | /sepet | CSR | Kişisel adet ve fiyat hesabı. |
-| /odeme/adres | CSR | Kullanıcının kayıtlı adresleri. |
+| /odeme/adres | CSR | Üye adresleri veya sabit misafir örneği ve teslim yeri. |
 | /odeme/kargo | CSR | Seçili adres ve sepet gerekir. |
 | /odeme/odeme | CSR | Form ve kargo seçimi tarayıcıya özeldir. |
-| /onay/[id] | CSR | Yalnızca hesap sahibinin siparişi. |
+| /onay/[id] | CSR | Hesabın kendi siparişi veya bellekteki son misafir örneği. |
 | /hesabim | CSR | Özel profil. |
 | /hesabim/adresler | CSR | Kişisel adres defteri. |
 | /hesabim/siparisler | CSR | Özel sipariş geçmişi. |
@@ -88,7 +92,7 @@ Tüm sayfalar `useMeta` ile başlık, açıklama ve Open Graph alanlarını tan�
 |---|---|
 | components/atoms | 17 küçük görsel öğe. Store ve veri isteği içermez. |
 | components/molecules | 15 bileşen. Prop ve olaylarla iletişim kurar. |
-| components/organisms | 29 arayüz bölümü. PanelHost, MegaMenu, ProductGrid, PaymentForm ve diğerleri. |
+| components/organisms | 30 arayüz bölümü. PanelHost, MegaMenu, ProductGrid, PaymentForm ve diğerleri. |
 | layouts, pages | default, account, checkout, auth iskeletleri ve dosya tabanlı sayfalar. |
 | stores | Pinia ile auth, cart, favorites, catalog ve ui. |
 | composables | useProduct, useListing, useCheckout, useDelay, useMeta, useReference, useWishLists. |
@@ -131,10 +135,10 @@ Tam akışı denemek için `dev` veya `build` ardından `preview` kullanın. `ge
 - Ekran düzeni için Pull&Bear Türkiye referans alındı. Ders kataloğunda özgün örnek veriler, [Unsplash fotoğrafları](FOTOGRAFLAR.md) ile [DummyJSON ürün örnekleri](https://dummyjson.com/products) kullanıldı. Metin biçiminde marka adı gösterilir. Teslim deposunda hedef mağazanın logo dosyası, model çekimleri veya gerçek API bağlantısı bulunmaz.
 - Her kampanya, ülke sürümü, yan sayfa ve hesabın tüm durumları için birebir eşleşme doğrulanmadı. 128 ürünün her birinde en az iki farklı fotoğraf vardır. İki vitrin, 46 giysi görseli ve 80 ek fotoğraf 1080 piksel genişliğindedir. [Denim ceket](http://127.0.0.1:3000/urun/1002) aynı modelin iki pozuyla gösterilir. 77 üründe ek fotoğraf farklı bir çekimdir ve stil önerisi olarak etiketlenir. Giyim ürünlerinin ek kareleri ürün kimliğiyle `public/gallery` altında tutulur. Dört ürün kaydında bağlantılı renk seçeneği vardır. Beden seçenekleri ürüne göre değişir. Gerçek stok, ödeme, kargo, destek, hediye kartı veya iade hizmeti yoktur. Yorumlar kullanıcıya özeldir.
 - Mobil, tablet ve masaüstü tarayıcı boyutlarında kontrol yapıldı. Tüm cihazlarda test yapılmadı. Firebase entegrasyonu emülatörde ve gerçek projede denendi. Şifre sıfırlama e-postasının teslimi denenmedi.
-- Çalışma yayımlanmadı. Özel depo erişimi, ders onayı ve sözlü savunma öğrenci tarafından tamamlanır. Kullanım günlüğü [AI-LOG.md](AI-LOG.md), sunum alıştırmaları [SAVUNMA.md](SAVUNMA.md) içindedir.
+- Çalışma yayımlanmadı. Öğretim üyesine özel depo erişimi, hedef seçimi onayı ve sözlü savunma ayrıca doğrulanmalıdır. Kullanım günlüğü [AI-LOG.md](AI-LOG.md), sunum alıştırmaları [SAVUNMA.md](SAVUNMA.md) içindedir.
 
 Yardım ve hizmet gezintisinde [Türkiye SSS](https://www.pullandbear.com/tr/faqs.html) ve [Hizmetler](https://www.pullandbear.com/tr/page/services.html) başlıkları örnek alındı. Bakım işaretlerinin anlamları [GINETEX](https://www.ginetex.net/GB/labelling/care-symbols.asp) ile kontrol edildi.
 
 ## Sunum dosyaları
 
-[İki sayfalık rapor](rapor.pdf) karşılaşılan sorunları ve çözüm yollarını özetler. [3 dakika 24 saniyelik demo](Demo.mp4) tarayıcı görüntülerinden hazırlanmış, Türkçe açıklamalı sessiz bir videodur. İlk bölümde hedef site ile ders projesi yan yana gösterilir. Karşılaştırma amaçlı hedef site ekranları uygulamanın örnek kataloğunda kullanılmaz. Videoda ilk sürüme ait ekran görüntüleri, 13. sahnede yeni fotoğraflar ve Firebase testinin özeti vardır. Kampanya yazısı, karttan beden seçimi, giriş adımları, ürün yerleşimi ve bazı paneller ilk kayıttan sonra değişti. İndirim oranları aynı kaldı.
+[İki sayfalık rapor](rapor.pdf) karşılaşılan sorunları ve çözüm yollarını özetler. [3 dakika 24 saniyelik demo](Demo.mp4) tarayıcı görüntülerinden hazırlanmış, Türkçe açıklamalı sessiz bir videodur. İlk bölümde hedef site ile ders projesi yan yana gösterilir. Karşılaştırma amaçlı hedef site ekranları uygulamanın örnek kataloğunda kullanılmaz. Videoda ilk sürüme ait ekran görüntüleri, 13. sahnede yeni fotoğraflar ve Firebase testinin özeti vardır. Kampanya yazısı, karttan beden seçimi, giriş adımları, ürün yerleşimi, sepet, teslimat, hesap ve bazı paneller ilk kayıttan sonra değişti. İndirim oranları aynı kaldı.

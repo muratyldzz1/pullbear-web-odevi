@@ -2,7 +2,7 @@
 
 25 Aralık 2026 · Pull&Bear Türkiye · Web Programlama
 
-**Sonuç** — Sayısal eşikler ve zorunlu çekirdek ekran listesi karşılandı. Hedefin bütün ekranlarında birebir eşleşme, öğrenci onayı ve uzak depo paylaşımı henüz doğrulanmadı.
+**Sonuç** — Sayısal eşikler ve zorunlu çekirdek ekran listesi karşılandı. Hedefin bütün ekranlarında birebir eşleşme, öğrenci onayı ve öğretim üyesi erişimi henüz doğrulanmadı.
 
 ## 1. Belgedeki alt sınırlar
 
@@ -10,7 +10,7 @@
 |---|---:|---:|---|
 | Sayfa dosyası | 15 | 37 | Her dinamik dosya bir kez sayıldı. |
 | Layout | 4 | 4 | Mağaza, giriş, hesap ve ödeme iskeletleri |
-| Atom / molekül / organizma | 15 / 12 / 8 | 17 / 15 / 29 | Dosyalar, kullanım yerleri ve katman bağımlılıkları incelendi. |
+| Atom / molekül / organizma | 15 / 12 / 8 | 17 / 15 / 30 | Dosyalar, kullanım yerleri ve katman bağımlılıkları incelendi. |
 | Pinia / composable / middleware | 5 / 6 / 3 | 5 / 7 / 3 | Kaynak klasörleri |
 | Dinamik rota | 4 | 6 | Kategori, ürün, marka, kampanya, sipariş, onay |
 | SSR / SSG / CSR | 6 / 4 / 2 | 10 / 13 / 14 | Üretim HTML’i, statik dosyalar ve README eşleştirildi. |
@@ -20,19 +20,21 @@
 | Firestore koleksiyonu | 4 | 6 | Emülatörde ve gerçek Firebase projesinde örnek kullanıcı ve PB10001 siparişi doğrulandı. |
 | Ekran boyutu | 3 | 3 | Mobil, tablet, masaüstü tarayıcı görünümleri |
 | Form | 4 | 4 | Giriş, kayıt, adres, ödeme alanları ve hata mesajları |
-| Git geçmişi | 50 | 80+ | Geliştirme kayıtları ve birleştirmeler yerel Git geçmişinde. Aynı gün oluşturuldu. |
-| Yapay zekâ günlüğü | 10 | 31 | Aynı konuşmadan iş adımları ve düzeltmeler, AI-LOG.md |
+| Git geçmişi | 50 | 100+ | Geliştirme kayıtları ve birleştirmeler yerel Git geçmişinde. Aynı gün oluşturuldu. |
+| Yapay zekâ günlüğü | 10 | 35 | Aynı konuşmadan iş adımları ve düzeltmeler, AI-LOG.md |
 
 ## 2. Çalışma ve belgeler
 
-- **Teknoloji.** Nuxt 3, Vue 3, Composition API, Pinia, Express ve Firebase istemci kodu var. 104 Vue dosyasında TypeScript ile script setup kullanılıyor. Strict etkin. TS ve Vue kaynaklarında açık any bulunmadı.
+- **Teknoloji.** Nuxt 3, Vue 3, Composition API, Pinia, Express ve Firebase istemci kodu var. 105 Vue dosyasında TypeScript ile script setup kullanılıyor. Strict etkin. TS ve Vue kaynaklarında açık any bulunmadı.
 - **Çekirdek kapsam.** Belgenin 7. bölümündeki alışveriş, ödeme, kimlik, hesap, bilgi ve hata ekranlarının karşılıkları var. Mini sepet, mobil menü, filtre, adres, giriş, hızlı önizleme ve toast kaynak kodda bulunuyor. Siteye özgü ek ekranların tümüyle eşleştiği varsayılmamalı.
-- **Üretim kontrolü.** TypeScript, 15 Vitest testi, 14 API ucu, generate ve build başarılı. 37 sayfa dosyası için çıktı türü, herkese açık HTML'lerde başlık, açıklama ve Open Graph alanları denetlendi. 128 ürün, 15 liste, 8 marka ve 4 kampanya bağlantısının sunucu çıktısı kontrol edildi. Bunlar 155 adres, 37 ayrı sayfa dosyası içindeki farklı kayıtlardır. Beş geçersiz adres 404 verdi. Sonuçsuz aramada boş durum mesajı çıktı.
+- **Üretim kontrolü.** TypeScript, 17 Vitest testi, 14 API ucu, generate ve build başarılı. 37 sayfa dosyası için çıktı türü, herkese açık HTML'lerde başlık, açıklama ve Open Graph alanları denetlendi. 128 ürün, 15 liste, 8 marka ve 4 kampanya bağlantısının sunucu çıktısı kontrol edildi. Bunlar 155 adres, 37 ayrı sayfa dosyası içindeki farklı kayıtlardır. Beş geçersiz adres 404 verdi. Sonuçsuz aramada boş durum mesajı çıktı.
 - **Tarayıcı.** Önceki görsel testlerde aramadan siparişe kadar deneme yapıldı. Giriş yapılmışken ürün sayfasındaki ilk yükleme uyumsuzluğu giderildi. Her kullanıcı durumunun her ekran boyutunda konsol denetimi yapılmadı. Yeni kontrolde dolu sepetle yenileme, istek listesine taşıma, mağazadan teslim, sipariş iptali ve iade kısayolu da tarayıcıda denendi.
 - **Kurulum.** Temiz bir kopyada npm install ve üretim derlemeleri denendi. Son denetimde mevcut bağımlılıklarla Nuxt tipleri yeniden üretildi. README'de npm install ve npm run dev adımları yer alıyor.
 - **Teslim içeriği.** README, EKRANLAR, PLAN, AGENTS, AI-LOG, .env.example, örnek JSON, iki sayfalık rapor ve 3 dakika 24 saniyelik sessiz, açıklamalı ekran görüntüsü videosu mevcut. Hedef ile proje yan yana gösteriliyor. Videoda önceki sürümün alışveriş akışı, güncel galeri örnekleri ve Firebase test özeti bulunur.
 
-Son tarayıcı turunda 390, 820 ve 1130 piksel genişlikte görüntüler incelendi. 1002 numaralı ceket, jean araması, STWD ek kategorileri, mini sepet, misafir listesi ve şube bilgi penceresi denendi. Yeni testler 128 fotoğrafın çözünürlüğünü, Türkiye gün değişimini ve STWD sırasını kapsıyor. Görülen bir Vue şablon hatası giderildi ve 104 dosyanın tamamı Vue derleyicisiyle kontrol edildi.
+Önceki tarayıcı turunda 390, 820 ve 1130 piksel genişlikte görüntüler incelendi. 1002 numaralı ceket, jean araması, STWD ek kategorileri, mini sepet, misafir listesi ve şube bilgi penceresi denendi. Yeni testler 128 fotoğrafın çözünürlüğünü, Türkiye gün değişimini ve STWD sırasını kapsıyor. Görülen bir Vue şablon hatası giderildi ve 105 dosyanın tamamı Vue derleyicisiyle kontrol edildi.
+
+Son kontrolde [ekran tablosu](EKRANLAR.md) güncellendi. Misafir akışı çevrimdışı denendi. Sipariş özetinde promosyon, hızlı kargo ve teslimat noktası kontrol edildi. Özel hesap ekranlarının düzeni gerçek bir hesap ile karşılaştırılmadı.
 
 ## 3. Son kontroller
 
@@ -47,7 +49,7 @@ Son tarayıcı turunda 390, 820 ve 1130 piksel genişlikte görüntüler incelen
 
 ## 4. Teslimde dikkat edilecekler
 
-1. **Öğretim üyesi ve Git.** Site seçimi için öğretim üyesi onayı doğrulanmadı. Git geçmişi ve yedeği yerel. GitHub veya GitLab bağlantısı ile öğretim üyesine özel erişim ayrıca gerekiyor. Genel yayın yapılmadı.
+1. **Öğretim üyesi ve Git.** Site seçimi için öğretim üyesi onayı doğrulanmadı. Yerel kopyayla birlikte Git geçmişi yedeği bulunur. Özel depoya öğretim üyesi daveti ayrıca gerekiyor. Genel yayın yapılmadı.
 2. **Firebase.** Varsayılan açılışta anahtarlar boşsa tarayıcı depolaması kullanılır. Firebase'i göstermek için JDK 21 ve Firebase CLI ile npm run demo:firebase komutu kullanılabilir. Auth ve Firestore emülatörlerinde başka kullanıcı ve oturumsuz okuma reddedildi. Gerçek projede oturum, altı koleksiyon, sepet, favoriler ve örnek sipariş kontrol edildi. Başka kullanıcı adına yazma da engellendi. Şifre sıfırlama e-postasının teslimi denenmedi.
 3. **Görsel benzerlik ve kapsam.** Yerel katalog Türkiye ile sınırlı. [Ekran karşılaştırması](EKRANLAR.md) her sayfayı ve pencereleri ayrı listeler. Hediye kartında örnek oluşturma, etkinleştirme ve bakiye sorgulama var. İletişim sayfası yardım bağlantılarına yönlendiriyor. 128 ürünün tamamında dosya içerikleri farklı en az iki fotoğraf var. Bazı ürünler aynı ilk kareyi paylaşıyor. Dört ürün kaydında bağlantılı renk seçeneği var. Yorumlar kullanıcıya özel. Tüm kampanyalar, ara durumlar ve pencerelerin birebir kopyası doğrulanmadı.
 4. **Etik ve metinler.** Hedeftekiyle aynı kalan üst şerit metni değiştirildi. Teslim uygulamasının kataloğunda örnek görseller kullanılıyor. Hedef logolu ve fotoğraflı ayrı yerel önizleme teslim için uygun değildir. Hedef ekranları videoda karşılaştırma amacıyla gösterilir.

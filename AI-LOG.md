@@ -71,6 +71,14 @@ Beş görsel tablosundan 80 kare dışa aktarıldı. Ön ve ikinci fotoğraflar 
 
 **31 · PDF, tarayıcı ve FFmpeg.** “Hoca ne istemişse dikkat et” isteği üzerine kontrol listesi tekrar tarandı. Şube sayfası, telefon görünümü, yeni fotoğraflar ve sunum dosyaları güncellendi. Hedefteki tüm hesap durumları ve bağımsız öğrenci savunması doğrulanmadı.
 
+**32 · Tarayıcı ve Nuxt.** Kalan ekranların tek tek karşılaştırılması istendi. Gerçek mağazada misafir olarak adres ekranına kadar gidildi. Teslimat noktası ve mağaza araması görüldü. Deneme ürünü sepetten çıkarıldı. Gerçek hesap açılmadı.
+
+**33 · Vue ve Pinia.** Sepet, istek listesi, beden seçimi ve kampanya penceresi güncellendi. Tarayıcı denemesinde aynı etiket iki formda kullanılıyordu. Her örneğe bağımsız kimlik verildi ve kampanya alanının adı tekrar doğrulandı.
+
+**34 · Vitest ve yerel alışveriş.** Kampanya ile adet indiriminin üst üste uygulanmadığı ve parola kurallarının çalıştığı test edildi. Örnek misafir akışında 1.606,50 TL, üye ödeme ekranında 3.690 TL görüldü. Mobilde ve masaüstünde adres, kargo ve sepet incelendi.
+
+**35 · Yardım ve belge düzenleri.** Dört PDF ilk sayfası, iletişim, iade ve teslimat ekranları incelendi. İletişimin ayrı sayfasında yardım kartları yerine iki sütun bulundu. Buna göre görünüm düzeltildi. Kapalı hesap ekranları ve gerçek ödeme doğrulanamadı.
+
 ### Öğrencinin incelemesi
 
 Yukarıdaki kod düzeltmeleri Codex tarafından yapıldı. Öğrencinin elle yaptığı kod değişikliği veya bağımsız doğrulama bu oturumda bildirilmedi. Kendi denemelerinizden sonra bu bölüme tarih, dosya, tespit, değişiklik ve sonuç ekleyin. Hedef site onayı ve sözlü savunma henüz doğrulanmadı.
