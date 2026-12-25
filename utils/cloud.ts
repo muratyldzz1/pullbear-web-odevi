@@ -13,8 +13,9 @@ export async function cloud(
   config: { apiKey: string; projectId: string; appId: string; authDomain: string },
   emulate: boolean,
 ) {
-  const existing = getApps()[0]
-  const app = existing || initializeApp(config)
+  const name = (emulate ? 'emulator-' : 'cloud-') + config.projectId
+  const existing = getApps().find((instance) => instance.name === name)
+  const app = existing || initializeApp(config, name)
   const auth = getAuth(app),
     db = getFirestore(app)
   if (emulate && !existing) {
@@ -47,6 +48,7 @@ export async function cloud(
       return Object.fromEntries(keys.map((k, i) => [k, docs[i].data()?.value ?? []])) as Personal
     },
     async save(data: Personal) {
+      if (data.profile.uid !== auth.currentUser?.uid) throw Error('Oturum değişti.')
       const batch = writeBatch(db)
       for (const k of keys) batch.set(doc(db, collections[k], data.profile.uid), { value: data[k] })
       await batch.commit()
