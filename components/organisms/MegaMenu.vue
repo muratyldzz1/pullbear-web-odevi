@@ -1,0 +1,77 @@
+<script setup lang="ts">
+const ui = useUiStore(),
+  catalog = useCatalogStore(),
+  reference = useReference()
+const f = computed(() => '?gender=' + ui.gender)
+const cats = computed(() =>
+  catalog.data?.categories.filter(
+    (c) =>
+      ![
+        'ayakkabi',
+        'canta',
+        'saat',
+        'gozluk',
+        ...(ui.gender === 'kadin' ? ['pantolon', 'denim'] : ['elbise', 'gece']),
+      ].includes(c.slug),
+  ),
+)
+</script>
+<template>
+  <nav
+    class="mega"
+    aria-label="Koleksiyon menüsü"
+    @click="($event.target as HTMLElement).closest('a') && ui.open('')"
+  >
+    <section class="gender">
+      <NuxtLink
+        v-for="g in ['kadin', 'erkek'] as const"
+        :key="g"
+        :to="'/' + g"
+        :class="{ bold: ui.gender === g }"
+        @mouseenter="ui.gender = g"
+        @focus="ui.gender = g"
+        @click="ui.gender = g"
+        >{{ g === 'kadin' ? 'KADIN' : 'ERKEK' }}</NuxtLink
+      ><NuxtLink to="/marka/stwd">STWD</NuxtLink>
+    </section>
+    <section>
+      <b>ÖNE ÇIKANLAR</b><NuxtLink :to="'/kategori/yeni' + f">Yeni Ürünler</NuxtLink
+      ><NuxtLink :to="'/kampanya/party' + f">Party</NuxtLink
+      ><NuxtLink :to="'/kampanya/kis' + f">Kış stilleri</NuxtLink
+      ><NuxtLink :to="'/kategori/yeni' + f + '&page=2'">Sizin için seçildi</NuxtLink>
+    </section>
+    <section>
+      <b>KOLEKSİYON</b><NuxtLink class="blue" :to="'/kampanya/indirim' + f">Promotions</NuxtLink
+      ><NuxtLink v-for="cat in cats" :key="cat.slug" :to="'/kategori/' + cat.slug + f">{{
+        cat.name
+      }}</NuxtLink
+      ><NuxtLink class="blue" to="/kampanya/karistir">Karıştır ve Eşleştir %10 indirim</NuxtLink
+      ><NuxtLink to="/marka/pacific-republic">Pacific Republic</NuxtLink
+      ><NuxtLink to="/marka/stwd">STWD</NuxtLink>
+    </section>
+    <section>
+      <b>AYAKKABI | ÇANTA</b
+      ><NuxtLink
+        v-for="cat in catalog.data?.categories.slice(-4)"
+        :key="cat.slug"
+        :to="'/kategori/' + cat.slug + f"
+        >{{ cat.name }}</NuxtLink
+      ><b>DAHA FAZLA</b><NuxtLink to="/markalar">Markalar</NuxtLink
+      ><NuxtLink to="/magazalar">Mağazalar</NuxtLink><NuxtLink to="/favoriler">İstek listem</NuxtLink
+      ><NuxtLink to="/hediye-karti">Hediye kartı</NuxtLink><NuxtLink to="/yardim">Yardım</NuxtLink>
+    </section>
+    <section class="menu-pics">
+      <NuxtLink to="/kampanya/party"
+        ><img
+          :src="reference ? '/yerel/SRA_HIGHLIGHT_FIESTA3.jpg' : '/img/w3.webp'"
+          alt=""
+        />Party</NuxtLink
+      ><NuxtLink to="/kampanya/indirim"
+        ><img
+          :src="reference ? '/yerel/SRA_HIGHLIGHT_PROMOCIONES.jpg' : '/img/m0.webp'"
+          alt=""
+        />Promotions</NuxtLink
+      >
+    </section>
+  </nav>
+</template>
