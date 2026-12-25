@@ -31,3 +31,7 @@ STWD sırası ve ek kategoriler, arama katmanı ve sonuçları, sepet ve istek l
 ## Yüksek çözünürlüklü teslim fotoğrafları
 
 Küçük üretilmiş model görsellerinin yerine kullanım izni olan fotoğraf seç. Aynı çekimden gelmeyen ek fotoğrafları stil önerisi olarak işaretle. Fotoğrafçıları, özgün bağlantıları ve çözünürlükleri kontrol et. Teslime marka varlıklarını ekleme.
+
+## Kalan 21 rota
+
+Her rota için görülen akışı ve doğrulanamayan durumları ayrı kaydet. Türkiye yardım merkezi, resmi belgeler ve erişilebilen ekranlara göre kategori, yardım, belge, oturum, sepet, ödeme ve hesap bileşenlerini gözden geçir. Üyelik ya da satın alma yapma. Yerel örnek akış, responsive yerleşim, derleme ve özel depoya gönderilecek dosyaları kontrol et.
