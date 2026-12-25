@@ -7,7 +7,7 @@ onMounted(() => {
 watch(
   () => ui.panel,
   () => {
-    if (localStorage.getItem('pb-country')) ask.value = false
+    if (localStorage.getItem('pb-country') || sessionStorage.getItem('pb-market')) ask.value = false
   },
 )
 function respond(remember: boolean) {

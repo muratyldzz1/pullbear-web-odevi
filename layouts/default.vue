@@ -7,7 +7,7 @@ defineOptions({ inheritAttrs: true })
     <StoreHeader />
     <main id="content"><slot /></main>
     <StoreFooter /><ClientOnly
-      ><MarketPrompt v-if="route.path === '/' || route.path === '/kadin' || route.path === '/erkek'"
+      ><MarketPrompt v-if="!['/sepet', '/favoriler'].includes(route.path)"
     /></ClientOnly>
   </div>
 </template>

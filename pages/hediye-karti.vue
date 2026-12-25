@@ -14,6 +14,26 @@ function select(title: string) {
   action.value = title
   message.value = ''
 }
+const route = useRoute()
+onMounted(() => {
+  const cached = sessionStorage.getItem('pb-sample-gift')
+  if (cached) {
+    try {
+      card.value = JSON.parse(cached)
+    } catch {
+      sessionStorage.removeItem('pb-sample-gift')
+    }
+  }
+  if (route.query.islem === 'etkinlestir') select('Etkinleştir')
+  if (route.query.islem === 'bakiye') select('Kontrol et')
+})
+watch(
+  card,
+  (value) => {
+    if (value) sessionStorage.setItem('pb-sample-gift', JSON.stringify(value))
+  },
+  { deep: true },
+)
 function create() {
   card.value = { amount: amount.value, kind: kind.value, active: false }
   select('Etkinleştir')

@@ -9,31 +9,49 @@ const links = [
 ]
 </script>
 <template>
-  <article class="info narrow">
-    <PbTitle>Hizmetler</PbTitle>
-    <NuxtLink class="list-link between" v-for="[label, to] in links" :key="to" :to="to"
-      >{{ label }}<PbIcon name="ChevronRight"
-    /></NuxtLink>
-    <h2 id="bakim">Giysi bakımı</h2>
-    <p>
-      Ürün etiketindeki talimatları esas al. İşaretler, hangi işlemlerin kumaşa uygun olduğunu gösterir.
-    </p>
-    <SectionFold title="Yıkama"
-      >Leğen içindeki sayı en yüksek yıkama sıcaklığını gösterir. El işareti bulunan ürünü elde
-      yıka.</SectionFold
-    >
-    <SectionFold title="Kurutma"
-      >Kare içindeki daire kurutma makinesini belirtir. Üstü çiziliyse makine kullanma.</SectionFold
-    >
-    <SectionFold title="Ütüleme"
-      >Ütü simgesinde daha az nokta daha düşük sıcaklık anlamına gelir. Üzeri çizilmişse
-      ütüleme.</SectionFold
-    >
-    <PbLink to="/yardim">Sıkça sorulan sorular</PbLink>
+  <article class="feature-split">
+    <section>
+      <h1>Hediye kartı</h1>
+      <p>
+        Sevdiğin birine hediye seçerken beden veya renk konusunda kararsız kaldıysan seçimi ona
+        bırakabilirsin. Dijital veya fiziksel kart tasarımını seçip tutarını belirle.
+      </p>
+      <p>
+        Bu ders örneğinde kartı oluşturduktan sonra etkinleştirme ve bakiye adımlarını deneyebilirsin.
+        Örnek kartın parasal değeri yoktur.
+      </p>
+      <NuxtLink class="btn outline" to="/hediye-karti">Hediye kartı oluştur</NuxtLink>
+      <p style="margin-top: 40px">DAHA FAZLA BİLGİ</p>
+      <PbLink to="/hediye-karti?islem=etkinlestir">Kartını etkinleştir</PbLink>
+      <PbLink to="/hediye-karti?islem=bakiye">Bakiye sorgula</PbLink>
+      <h3>Alışveriş hizmetleri</h3>
+      <NuxtLink class="list-link between" v-for="[label, to] in links" :key="to" :to="to"
+        >{{ label }}<PbIcon name="ChevronRight"
+      /></NuxtLink>
+      <h3 id="bakim">Giysi bakımı</h3>
+      <p>
+        Ürün etiketindeki talimatları esas al. İşaretler, hangi işlemlerin kumaşa uygun olduğunu
+        gösterir.
+      </p>
+      <SectionFold title="Yıkama"
+        >Leğen içindeki sayı en yüksek yıkama sıcaklığını gösterir. El işareti bulunan ürünü elde
+        yıka.</SectionFold
+      >
+      <SectionFold title="Kurutma"
+        >Kare içindeki daire kurutma makinesini belirtir. Üstü çiziliyse makine kullanma.</SectionFold
+      >
+      <SectionFold title="Ütüleme"
+        >Ütü simgesinde daha az nokta daha düşük sıcaklık anlamına gelir. Üzeri çizilmişse
+        ütüleme.</SectionFold
+      >
+      <SectionFold title="Kumaşlar"
+        >Hassas örgü ve denim için ürün etiketindeki yıkama talimatlarını takip et.</SectionFold
+      >
+      <SectionFold title="Ayakkabı bakımı"
+        >Temizleme malzemesini seçerken ayakkabının sayasındaki malzeme bilgisine başvur.</SectionFold
+      >
+      <PbLink to="/yardim">Sıkça sorulan sorular</PbLink>
+    </section>
+    <img src="/img/m5.webp" alt="Örnek koleksiyon" />
   </article>
 </template>
-<style scoped>
-h2 {
-  margin: 50px 0 15px;
-}
-</style>

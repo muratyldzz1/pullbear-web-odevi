@@ -30,13 +30,16 @@ watch(
     if (!modal.value?.open) modal.value?.showModal()
     if (modal.value) {
       modal.value.scrollTop = 0
-      if (p !== 'filter') modal.value.querySelector('input')?.focus({ preventScroll: true })
+      if (p !== 'filter' && p !== 'country')
+        modal.value.querySelector('input')?.focus({ preventScroll: true })
     }
   },
   { immediate: true },
 )
+const remember = ref(false)
 function saveCountry() {
-  localStorage.setItem('pb-country', 'TR')
+  sessionStorage.setItem('pb-market', 'seen')
+  if (remember.value) localStorage.setItem('pb-country', 'TR')
   close()
   ui.toast('Türkiye · Türkçe')
 }
@@ -70,11 +73,44 @@ function saveCountry() {
             ><FormAgree v-model="ui.contrast">Yüksek kontrast</FormAgree></template
           >
           <CookieOptions v-else-if="ui.panel === 'preferences'" />
-          <section v-else-if="ui.panel === 'country'">
-            <h2>Ülke ve dil</h2>
-            <p>Türkiye · Türkçe · TL</p>
-            <p class="muted">Bu ödev yalnız Türkiye kataloğunu içeriyor.</p>
-            <PbButton @click="saveCountry">Türkiye ile devam et</PbButton>
+          <section v-else-if="ui.panel === 'country'" class="market-form">
+            <PbMark />
+            <h2>Konum ve dil</h2>
+            <select aria-label="Ülke">
+              <option>Türkiye</option>
+            </select>
+            <select aria-label="Dil">
+              <option>Türkçe</option>
+            </select>
+            <FormAgree v-model="remember">Seçimimi hatırla</FormAgree>
+            <PbButton @click="saveCountry">Devam et</PbButton>
+            <p class="muted">
+              Bu ders sürümünde yalnız Türkiye kataloğu bulunuyor. Diğer ülkeler resmî siteyi açar.
+            </p>
+            <nav>
+              <a
+                v-for="[code, label] in [
+                  ['es', 'İspanya'],
+                  ['gb', 'İngiltere'],
+                  ['fr', 'Fransa'],
+                  ['de', 'Almanya'],
+                  ['it', 'İtalya'],
+                  ['nl', 'Hollanda'],
+                  ['gr', 'Yunanistan'],
+                  ['us', 'ABD'],
+                  ['pl', 'Polonya'],
+                  ['mx', 'Meksika'],
+                  ['pt', 'Portekiz'],
+                ]"
+                :key="code"
+                :href="'https://www.pullandbear.com/' + code + '/'"
+                rel="noopener noreferrer"
+                target="_blank"
+                >{{ label }}</a><button class="under" @click="saveCountry">Türkiye</button>
+            </nav>
+            <button class="under" style="margin-top: 28px" @click="ui.open('preferences')">
+              Çerez tercihleri
+            </button>
           </section>
           <ItemPanel
             v-else-if="(ui.panel === 'sizes' || ui.panel === 'shipping') && ui.stock"

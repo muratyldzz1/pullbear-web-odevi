@@ -1,92 +1,38 @@
 <script setup lang="ts">
 useMeta('Biz kimiz?', 'Markanın hikâyesi ve bu eğitim projesi.')
-const route = useRoute()
-const active = ref(0)
-onMounted(() => {
-  if (route.hash === '#bilgiler') active.value = 3
-})
-watch(
-  () => route.hash,
-  (hash) => {
-    if (hash === '#bilgiler') active.value = 3
-  },
-)
 </script>
 <template>
-  <article class="wrap about">
-    <nav>
-      <h1>Şirket</h1>
-      <button
-        v-for="(title, i) in ['Konsept', 'Tarihçe', 'Mağazalar', 'Resmî bilgiler']"
-        :key="i"
-        :aria-pressed="active === i"
-        @click="active = i"
-      >
-        {{ title }}
-      </button>
-    </nav>
+  <article class="feature-split">
     <section>
-      <template v-if="active === 0"
-        ><PbTitle>Biz kimiz?</PbTitle><img src="/img/hero0.webp" alt="Örnek kadın koleksiyonu" />
-        <p>
-          Bu bağımsız sınıf çalışması, Pull&amp;Bear Türkiye’nin koleksiyonlarını ve alışveriş
-          ekranlarını inceliyor.
-        </p>
-        <PbLink to="/markalar">Koleksiyonlar</PbLink></template
+      <h1>Konsept</h1>
+      <h2>Sokak modası ve gençlik</h2>
+      <p>
+        Pull&amp;Bear, günlük giyimde sokak stilinden ilham alıyor. Jean, tişört ve ceketlerle başlayan
+        kombinleri farklı kalıplar, kumaşlar ve aksesuarlarla tamamlayabilirsin.
+      </p>
+      <p>
+        Bu sınıf projesinde kadın ve erkek koleksiyonlarını gezebilir, beden seçeneklerine bakabilir ve
+        beğendiğin parçalarla bir istek listesi hazırlayabilirsin.
+      </p>
+      <PbLink to="/markalar">Koleksiyonları incele</PbLink>
+      <h3>Tarihçe</h3>
+      <p>
+        Pull&amp;Bear, 1991 yılında Inditex bünyesinde kuruldu. Markanın yıllar içinde nasıl değiştiğini
+        kendi anlatımıyla inceleyebilirsin.
+      </p>
+      <a
+        href="https://www.pullandbear.com/tr/page/company.html"
+        rel="noopener noreferrer"
+        target="_blank"
+        class="under"
+        >Marka geçmişi</a
       >
-      <template v-else-if="active === 1"
-        ><PbTitle>Tarihçe</PbTitle>
-        <h2>1991</h2>
-        <p>
-          Inditex bünyesinde kurulan Pull&amp;Bear, gençlere yönelik günlük giyim ve sokak modasına
-          odaklandı.
-        </p>
-        <a
-          href="https://www.pullandbear.com/tr/page/company.html"
-          rel="noopener noreferrer"
-          target="_blank"
-          class="under"
-          >Marka geçmişi</a
-        ></template
-      >
-      <template v-else-if="active === 2"
-        ><PbTitle>Mağazalar</PbTitle><PbLink to="/magazalar">Örnek mağazaları incele</PbLink></template
-      >
-      <div id="bilgiler" v-show="active === 3">
-        <PbTitle>Resmî bilgiler</PbTitle>
-        <p>Bu ödev marka adına satış, destek veya ödeme işlemi yapmaz. İletişim seçenekleri örnektir.</p>
-        <PbLink to="/iletisim">İletişim</PbLink>
-      </div>
+      <h3>Mağazalar</h3>
+      <PbLink to="/magazalar">Örnek mağazaları incele</PbLink>
+      <h3 id="bilgiler">Resmî bilgiler</h3>
+      <p>Bu bağımsız eğitim uygulaması marka adına satış, destek veya ödeme işlemi yapmaz.</p>
+      <PbLink to="/iletisim">İletişim</PbLink>
     </section>
+    <img src="/img/hero0.webp" alt="Örnek kadın koleksiyonu" />
   </article>
 </template>
-<style scoped>
-.about {
-  display: grid;
-  grid-template-columns: 1fr 3fr;
-  gap: 5vw;
-}
-.about img {
-  height: 45vh;
-}
-.about nav {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 23px;
-}
-.about button[aria-pressed='true'] {
-  font-weight: bold;
-  text-decoration: underline;
-}
-@media (max-width: 740px) {
-  .about {
-    display: block;
-  }
-  .about nav {
-    flex-flow: row wrap;
-    gap: 14px;
-    margin-bottom: 30px;
-  }
-}
-</style>
