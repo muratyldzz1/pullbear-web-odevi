@@ -33,3 +33,11 @@ it('ölçü tablosunda vücut çevresini ve tek beden seçeneklerini ayırır', 
   expect(measurementRows('etek', 1, false)[0].cm).toBe(34)
   expect(measurementRows('canta', 0, false)).toHaveLength(1)
 })
+
+it('fiyat, kumaş ve kampanya filtrelerini sayfalamadan önce uygular', () => {
+  const sale = list(items, { sale: '1', min: '100', max: '3000' })
+  expect(sale.total).toBeGreaterThan(0)
+  expect(sale.items.every((p) => p.price >= 100 && p.price <= 3000 && p.before > p.price)).toBe(true)
+  expect(list(items, { material: 'denim' }).items.every((p) => p.fabric.includes('denim'))).toBe(true)
+  expect(list(items, { max: '0' }).total).toBe(0)
+})

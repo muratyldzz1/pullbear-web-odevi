@@ -39,6 +39,10 @@ export interface ProductPage {
   page: number
 }
 export interface Filter {
+  min?: string
+  max?: string
+  sale?: string
+  material?: string
   sort?: string
   size?: string
   color?: string

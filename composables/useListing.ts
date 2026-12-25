@@ -4,7 +4,20 @@ export function useListing(fixed: Filter) {
     baseURL = useRuntimeConfig().public.apiBase
   const filter = computed<Filter>(() => {
     const query: Filter = {}
-    for (const k of ['size', 'sort', 'page', 'color', 'brand', 'q', 'gender', 'category'] as const) {
+    for (const k of [
+      'min',
+      'max',
+      'sale',
+      'material',
+      'size',
+      'sort',
+      'page',
+      'color',
+      'brand',
+      'q',
+      'gender',
+      'category',
+    ] as const) {
       const value = route.query[k]
       if (typeof value === 'string' && value) query[k] = value
     }

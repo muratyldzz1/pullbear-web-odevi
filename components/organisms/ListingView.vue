@@ -5,6 +5,10 @@ defineEmits<{ retry: [] }>()
 const route = useRoute(),
   ui = useUiStore(),
   compact = ref(false)
+const active = computed(() =>
+  ['size', 'sort', 'color', 'min', 'max', 'category', 'sale', 'material'].filter((k) => route.query[k]),
+)
+const names: Record<string, string> = { min: 'En az ', max: 'En çok ', sale: 'İndirimli' }
 function page(p: number) {
   navigateTo({ path: route.path, query: { ...route.query, page: p } })
   window.scrollTo(0, 0)
@@ -18,14 +22,12 @@ function page(p: number) {
         <button class="view-switch" @click="compact = !compact">
           Görünüm <span>{{ compact ? 2 : 4 }}</span><i>{{ compact ? 1 : 2 }}</i
           ><em>{{ compact ? 2 : 3 }}</em></button
-        ><button @click="ui.open('filter')">
-          Filtrele{{ route.query.color || route.query.size || route.query.sort ? ' •' : '' }}
-        </button>
+        ><button @click="ui.open('filter')">Filtrele{{ active.length ? ' •' : '' }}</button>
       </div>
     </div>
-    <div v-if="route.query.color || route.query.size || route.query.sort" class="options">
+    <div v-if="active.length" class="options">
       <button
-        v-for="key in ['sort', 'size', 'color'].filter((k) => route.query[k])"
+        v-for="key in active"
         :key="key"
         class="under"
         @click="
@@ -37,7 +39,7 @@ function page(p: number) {
             ? route.query.sort === 'asc'
               ? 'Artan fiyat'
               : 'Azalan fiyat'
-            : route.query[key]
+            : (names[key] || '') + (key === 'sale' ? '' : route.query[key])
         }}
         ×
       </button>

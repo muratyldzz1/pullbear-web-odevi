@@ -39,6 +39,9 @@ function query(req: Request): Filter {
   const filter: Filter = Object.fromEntries(params)
   for (const n of [filter.limit, filter.page])
     if (n !== undefined && !/^[1-9]\d{0,5}$/.test(n)) throw new RangeError()
+  for (const n of [filter.min, filter.max])
+    if (n !== undefined && !/^\d{1,5}$/.test(n)) throw new RangeError()
+  if (filter.min && filter.max && Number(filter.min) > Number(filter.max)) throw new RangeError()
   if (filter.sort && !['asc', 'desc'].includes(filter.sort)) throw new RangeError()
   return filter
 }

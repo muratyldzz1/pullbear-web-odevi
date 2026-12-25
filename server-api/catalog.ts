@@ -6,6 +6,10 @@ export function list(products: Product[], params: Filter): ProductPage {
   const items = products.filter((p) => {
     const title = normalize([p.name, p.color, p.brand, p.category, p.gender, p.fabric].join(' '))
     return (
+      (!params.min || p.price >= Number(params.min)) &&
+      (!params.max || p.price <= Number(params.max)) &&
+      (params.sale !== '1' || p.before > p.price) &&
+      (!params.material || normalize(p.fabric).includes(normalize(params.material))) &&
       (!gender || gender === p.gender) &&
       (!category || category === p.category) &&
       (!size || p.sizes.includes(size)) &&

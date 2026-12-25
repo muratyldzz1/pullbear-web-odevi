@@ -6,7 +6,7 @@ const all = slug === 'yeni'
 if (!all && !selected && catalog.data) throw createError({ statusCode: 404, fatal: true })
 const title = all ? 'Yeni Ürünler' : selected?.name || 'Koleksiyon'
 useMeta(title)
-const { data, status, refresh } = await useListing({ category: all ? undefined : slug })
+const { data, status, refresh } = await useListing(all ? {} : { category: slug })
 </script>
 <template>
   <ListingView :title="title" :result="data" :status="status" @retry="refresh()" />
