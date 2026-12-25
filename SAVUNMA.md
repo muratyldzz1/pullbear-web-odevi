@@ -7,7 +7,7 @@ Projeyi açın ve bir ürünü aramadan sipariş kaydına kadar izleyin. Her dur
 1. `components/organisms/SearchPanel.vue` ve `composables/useDelay.ts` üzerinden önerilerin nasıl geciktirildiğini bulun. Hızlı yazıldığında eski zamanlayıcının hangi satırda temizlendiğini gösterin.
 2. `pages/arama.vue` sorguyu `useListing` ile okur. `server-api/catalog.ts` içindeki Türkçe normalleştirmeyi, filtreleri ve fiyat sıralamasını açıklayın. Sayfalama sıralamadan önce yapılsaydı ürünlerin hangi sırada görüneceğini düşünün.
 3. `pages/urun/[id].vue` içindeki rota kimliğini ve `useProduct` içindeki anahtarı gösterin. SSR ile gelen ürün ile tarayıcıda açılan kişisel yorum alanının farkını anlatın.
-4. `ProductBuy` seçili bedeni `stores/cart.ts` dosyasına geçirir. `utils/basket.ts` içinde aynı ürünün 36 ve 38 bedenlerinin neden iki satır olduğunu açıklayın. İki tane 1.890 TL'lik ürünle indirimi elle hesaplayın.
+4. `ProductBuy` seçili bedeni `stores/cart.ts` dosyasına geçirir. `utils/basket.ts` içinde aynı ürünün 36 ve 38 bedenlerinin neden iki satır olduğunu açıklayın. İki tane 2.590 TL'lik ürünle indirimi elle hesaplayın.
 5. `middleware/auth.ts` oturum açıldıktan sonra dönülecek adresi verir. `middleware/cart.ts` boş sepeti ve sıra dışı ödeme adımlarını engeller. Yeni bir gizli pencerede doğrudan `/odeme/odeme` açın.
 6. `composables/useCheckout.ts` sipariş anındaki ürün ve adres bilgilerini alır. Kayıt başarısız olursa yapılan değişikliklerin nasıl geri alındığını gösterin. `utils/cloud.ts` içindeki writeBatch çağrısını bulun.
 7. `firestore.rules` dosyasında oturum UID'si ile belge kimliğinin karşılaştırıldığı satırı gösterin. Yalnızca yönlendirme kontrolü yapılsaydı başka birinin verisini kim koruyacaktı?
@@ -42,9 +42,9 @@ Bunlar çalışma alıştırmalarıdır. Teslim öncesinde yalnızca gerçekten 
 Önce yanıtı kapalı tutun. İlgili dosyayı bulup tahmininizi söyleyin ve uygulamada sınayın. Denemeyi kendi yerel kopyanızda, örnek hesapla yapın.
 
 <details>
-<summary>1. İki jean için ödenecek tutar neden 3.690 TL?</summary>
+<summary>1. İki jean için ödenecek tutar neden 5.020 TL?</summary>
 
-[Sepet kuralları](utils/basket.ts) ve [sepet deposu](stores/cart.ts) üzerinden hesaplayın. İki adet 1.890 TL, 3.780 TL tutar. %5 indirimle 189 TL çıkar. Hızlı teslimat 99 TL ekler. Kampanya kodunu da denerseniz iki indirimin birlikte uygulanmadığını gösterin.
+[Sepet kuralları](utils/basket.ts) ve [sepet deposu](stores/cart.ts) üzerinden hesaplayın. İki adet 2.590 TL, 5.180 TL tutar. %5 indirimle 259 TL çıkar. Hızlı teslimat 99 TL ekler. Kampanya kodunu da denerseniz iki indirimin birlikte uygulanmadığını gösterin.
 </details>
 
 <details>

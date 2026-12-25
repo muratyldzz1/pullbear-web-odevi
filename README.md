@@ -4,6 +4,12 @@
 
 [Sayfa ve pencerelerin karşılaştırması](EKRANLAR.md) · [Teslim denetimi ve açık maddeler](DENETIM.md)
 
+## Türkiye vitrini
+
+Yerel çekim sürümünü başlatmak için Node.js 22.18 veya daha yeni bir sürümle `npm ci` ve ardından `npm run dev` çalıştırın. `public/yerel/selection.json` varsa başlatıcı Türkiye paketini kendiliğinden seçer. 64 kadın ve 64 erkek ürünü, 15 kategori, 8 örnek marka grubu vardır. Fotoğraflar ve vitrinde kullanılan dosyalar önceden yerel olarak kaydedilmiştir. Canlı mağazadan ürün, stok veya ödeme servisi çağrılmaz. 18 Vitest testi arasında bu paketin ürün kimliklerini, farklı fotoğraflarını ve renk bağlantılarını kontrol eden bir test bulunur.
+
+Görsel paketi herkese açık Git deposunun dışında tutulur. Paket yokken örnek katalog ve 17 Vitest testi çalışır. Örnek katalogdaki jean 1.890 TL'dir. Bu sürümde iki adet jean ve hızlı teslimat toplamı 3.690 TL olur. Aşağıdaki hızlı denemede Türkiye paketinin tutarları kullanılır. Katalog değişiminden sonra önizleme kullanacaksanız `npm run build` komutunu yeniden çalıştırın.
+
 ## UBS paketini açma
 
 Dış klasörde yalnızca `Kaynak.zip`, `Demo.mp4` ve `GitHub.txt` bulunur. Kaynak arşivini aynı konumda açın. Terminalde `package.json` bulunan `Kaynak` klasörüne geçin. Rapor, teknik belgeler, altyazı, görseller ve JSON örnekleri bu klasörün içindedir. Git kopyasında video doğrudan depo kökünde yer alır.
@@ -31,10 +37,10 @@ Giriş ekranında görünen açıklama hangi veri kaynağının kullanıldığı
 
 ### Hızlı deneme
 
-1. **Ara** alanına **jean** yazın. Tüm sonuçları açıp **Balon baggy jean** ürününü seçin.
+1. **Ara** alanına **jean** yazın. Tüm sonuçları açıp **Kemer köprülü balon baggy jean** (1009) ürününü seçin.
 2. Bedensiz eklemeyi deneyin. Uyarıdan sonra 38 bedeni seçin. Ürünü sepete ekleyip **Sepete git** düğmesine basın. Kalem simgesinden adedi iki yapın.
 3. Sepette **Siparişi işle** düğmesine basın. Bulut modunda ders için oluşturulan test hesabının e-postasını yazın. **Devam et** düğmesinden sonra parolayı girin. QR ve sosyal girişler görsel önizlemedir. Yerel modda **Örnek hesapla giriş yap** seçeneğini kullanın. Yerel hesap e-postası `demo@example.com`, örnek parola `Demo1234`.
-4. Kayıtlı adresi ve hızlı teslimatı seçin. Test cüzdanını, `123456` kodunu ve onay kutusunu kullanın. 3.780 TL tutardan 189 TL düşülüp 99 TL kargo eklendiğinde sonuç 3.690 TL olmalı.
+4. Kayıtlı adresi ve hızlı teslimatı seçin. Test cüzdanını, `123456` kodunu ve onay kutusunu kullanın. 5.180 TL tutardan 259 TL düşülüp 99 TL kargo eklendiğinde sonuç 5.020 TL olmalı.
 5. Onay ekranından sipariş detaylarına geçin. Hesabım içinde adresleri, yorumları ve siparişleri inceleyin. Hazırlanan sipariş iptal edilebilir. Teslim edilmiş örnek siparişte iade talebi açılabilir. Her iki işlem için onay penceresi vardır.
 6. Alternatif olarak adres adımında **Mağaza** veya **Teslimat noktası** seçip **Ara** düğmesine basın. Şube seçmeden sonraki adıma geçilemez. Ücretsiz teslimde mağaza adı hem özette hem sipariş detayında görünür.
 
@@ -112,7 +118,7 @@ Menü, mobil filtreler, mini sepet, adres düzenleme, giriş, hızlı ürün ön
 
 ## Yerel API
 
-`http://127.0.0.1:3001` altında 14 GET rotası bulunur. Express iki JSON dosyasından 128 ürün, 14 kategori ve 8 markayı okur. Yerel CORS, 400, 404 ve 500 yanıtları tanımlıdır.
+`http://127.0.0.1:3001` altında 14 GET rotası bulunur. Express örnek katalogda 128 ürün, 14 kategori ve 8 marka sunar. Türkiye paketinde 15 kategori vardır. Yerel CORS, 400, 404 ve 500 yanıtları tanımlıdır.
 
 - `/health`, `/catalog`, `/categories`, `/brands`, `/campaigns`, `/banners`, `/stores`
 - `/products`, `/search`, `/suggestions`, `/products/:id`, `/products/:id/similar`, `/brands/:slug`, `/campaigns/:slug`
@@ -139,8 +145,8 @@ Tam akışı denemek için `dev` veya `build` ardından `preview` kullanın. `ge
 
 ## Kaynaklar ve bilinen sınırlar
 
-- Ekran düzeni için Pull&Bear Türkiye referans alındı. Ders kataloğunda özgün örnek veriler, [Unsplash fotoğrafları](FOTOGRAFLAR.md) ile [DummyJSON ürün örnekleri](https://dummyjson.com/products) kullanıldı. Metin biçiminde marka adı gösterilir. Teslim deposunda hedef mağazanın logo dosyası, model çekimleri veya gerçek API bağlantısı bulunmaz.
-- Her kampanya, ülke sürümü, yan sayfa ve hesabın tüm durumları için birebir eşleşme doğrulanmadı. 128 ürünün her birinde en az iki farklı fotoğraf vardır. İki vitrin, 46 giysi görseli ve 80 ek fotoğraf 1080 piksel genişliğindedir. [Denim ceket](http://127.0.0.1:3000/urun/1002) aynı modelin iki pozuyla gösterilir. 77 üründe ek fotoğraf farklı bir çekimdir ve stil önerisi olarak etiketlenir. Giyim ürünlerinin ek kareleri ürün kimliğiyle `public/gallery` altında tutulur. Dört ürün kaydında bağlantılı renk seçeneği vardır. Beden seçenekleri ürüne göre değişir. Gerçek stok, ödeme, kargo, destek, hediye kartı veya iade hizmeti yoktur. Yorumlar kullanıcıya özeldir.
+- Ekran düzeni için Pull&Bear Türkiye referans alındı. Açık depodaki örnek katalogda özgün örnek veriler, [Unsplash fotoğrafları](FOTOGRAFLAR.md) ile [DummyJSON ürün örnekleri](https://dummyjson.com/products) kullanıldı. Metin biçiminde marka adı gösterilir. Herkese açık depoda hedef mağazanın logo dosyası, model çekimleri veya gerçek API bağlantısı bulunmaz.
+- Her kampanya, ülke sürümü, yan sayfa ve hesabın tüm durumları için birebir eşleşme doğrulanmadı. 128 ürünün her birinde en az iki farklı fotoğraf vardır. Örnek katalogdaki iki vitrin, 46 giysi görseli ve 80 ek fotoğraf 1080 piksel genişliğindedir. [Denim ceket](http://127.0.0.1:3000/urun/1002) aynı modelin iki pozuyla gösterilir. 77 üründe ek fotoğraf farklı bir çekimdir ve stil önerisi olarak etiketlenir. Giyim ürünlerinin ek kareleri ürün kimliğiyle `public/gallery` altında tutulur. Dört ürün kaydında bağlantılı renk seçeneği vardır. Beden seçenekleri ürüne göre değişir. Gerçek stok, ödeme, kargo, destek, hediye kartı veya iade hizmeti yoktur. Yorumlar kullanıcıya özeldir.
 - Mobil, tablet ve masaüstü tarayıcı boyutlarında kontrol yapıldı. Tüm cihazlarda test yapılmadı. Firebase entegrasyonu emülatörde ve gerçek projede denendi. Şifre sıfırlama e-postasının teslimi denenmedi.
 - Çalışma yayımlanmadı. Öğrenci, Pull&Bear seçiminin öğretim üyesi tarafından onaylandığını bildirdi. Özel depoya öğretim üyesi daveti bekliyor. Sözlü savunma öğrencinin sorumluluğunda. Kullanım günlüğü [AI-LOG.md](AI-LOG.md), sunum alıştırmaları [SAVUNMA.md](SAVUNMA.md) içindedir.
 

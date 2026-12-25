@@ -89,6 +89,8 @@ Beş görsel tablosundan 80 kare dışa aktarıldı. Ön ve ikinci fotoğraflar 
 
 **39 · Codex ve teslim kontrolü.** Öğrenci, hedef seçiminin onaylandığını belirtti ve UBS'nin üç dosyalı paket tarifini iletti. Kaynak arşivi, video ve GitHub adresi ayrı tutuldu. `npm run check:delivery` ile dokümanlardaki rota ve test sayıları, video ile altyazı süreleri ve günlük kayıtları karşılaştırılır. Bu kontroller öğrencinin sözlü yeterliliğini ölçmez.
 
+**40 · Türkiye vitrini ve ürün çekimleri.** Öğrenci, öğretim üyesinin görsel açıklamasını iletti. Codex, karşılaştırma listesindeki örnek fotoğrafları ayırdı. Yerel katalogda 128 ürün için kart ve detay pozları ürün referanslarıyla eşleştirildi. Başlık, kart ölçüleri, filtre ve galeri düzenlendi. Listede ve ayrıntıda iki farklı fotoğraf, renk bağlantıları, kategori ve marka sayıları test edildi. Tarayıcıda 1009 numaralı ürün, 38 beden ve deneme sepeti incelendi. Orijinal medyalar yalnız yerel pakete kondu. Mağazanın API'leri kullanılmadı. Gerçek üye ekranları, canlı stok ve bütün ekranların eksiksiz eşleşmesi doğrulanmadı.
+
 ### Öğrencinin incelemesi
 
 Öğrenci, Pull&Bear seçiminin öğretim üyesi tarafından onaylandığını bildirdi. Yukarıdaki kod değişikliklerini ve denetimleri Codex gerçekleştirdi. Öğrencinin kendi denemesi veya elle yaptığı düzeltme henüz kaydedilmedi.

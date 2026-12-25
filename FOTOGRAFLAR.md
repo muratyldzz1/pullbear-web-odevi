@@ -1,6 +1,12 @@
 # Fotoğraf kaynakları
 
-Ders sürümünün iki vitrin karesi, 46 giysi görseli ve 80 ek karesi [Unsplash lisansıyla](https://unsplash.com/license) erişilebilen fotoğraflardan seçildi. Bağlantılar fotoğrafçıya ve çekime gider. Stok fotoğrafları marka ürünü veya marka iş birliği anlamına gelmez. Katalogdaki fiyat, kumaş ve isimler ders için örnektir. Farklı çekimlerden gelen ikinci kareler stil önerisidir. Kalan 48 ürünün fotoğrafları [DummyJSON](https://dummyjson.com/products) örnek verisindendir.
+## Türkiye paketi
+
+Çekimde kullanılan 128 ürünün fotoğrafları, amblem ve vitrinler [Pull&Bear Türkiye](https://www.pullandbear.com/tr/) sayfalarından alınmıştır. Marka ve çekimler hak sahiplerine aittir. İlgili sayfalar arasında [kadın](https://www.pullandbear.com/tr/kadin/yeni-urunler-n6491) ve [erkek](https://www.pullandbear.com/tr/erkek/yeni-urunler-n6280) yeni ürünleri ile giyim, çanta, aksesuar ve ayakkabı listeleri bulunur. Ürün referansı, kapak, ikinci görünüm ve galeri eşleştirmesi yerel `public/yerel/selection.json` dosyasındadır. Video içeren ürünlerde sabit fotoğraf kullanılır. Öğrencinin ilettiği öğretim üyesi açıklamasına göre yerel ders gösterimi için hazırlanmıştır. Çekimlerdeki kişilerin ve ürünlerin kullanılması resmî bağlantı anlamına gelmez. Marka grupları, stok, bazı renkler, indirimler ve kumaş bilgileri eğitim örneğidir.
+
+## Açık depodaki örnek katalog
+
+Örnek sürümün iki vitrin karesi, 46 giysi görseli ve 80 ek karesi [Unsplash lisansıyla](https://unsplash.com/license) erişilebilen fotoğraflardan seçildi. Bağlantılar fotoğrafçıya ve çekime gider. Stok fotoğrafları marka ürünü veya marka iş birliği anlamına gelmez. Katalogdaki fiyat, kumaş ve isimler ders için örnektir. Farklı çekimlerden gelen ikinci kareler stil önerisidir. Kalan 48 ürünün fotoğrafları [DummyJSON](https://dummyjson.com/products) örnek verisindendir.
 
 | Dosya | Fotoğrafçı | Kaynak |
 |---|---|---|
