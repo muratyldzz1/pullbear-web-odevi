@@ -20,7 +20,11 @@ function add() {
     </div>
     <ProductPrice :price="item.price" :before="item.before" />
     <p>
-      {{ item.color }} · <span class="muted">REF. {{ item.id }}</span>
+      {{ item.color }}
+      <NuxtLink v-if="item.alternate" class="under" :to="'/urun/' + item.alternate.id">
+        / {{ item.alternate.color }}</NuxtLink
+      >
+      · <span class="muted">REF. {{ item.id }}</span>
     </p>
     <div class="between">
       <strong>Beden seç</strong

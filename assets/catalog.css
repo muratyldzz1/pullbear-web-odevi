@@ -2,7 +2,7 @@
   padding: 0 var(--gutter) 42px;
 }
 .toolbar {
-  min-height: 66px;
+  min-height: 64px;
   display: flex;
   position: relative;
   align-items: center;
@@ -51,7 +51,7 @@
   }
 }
 .card-img img:not(.pack) {
-  object-position: center 34%;
+  object-position: center 16%;
 }
 .card-text {
   padding: 11px 8px 0;
@@ -224,4 +224,77 @@
   height: auto;
   max-width: 990px;
   margin: auto;
+}
+
+img[src^='/img/w'],
+img[src^='/img/m'] {
+  object-position: center 14% !important;
+}
+.collection-art img {
+  width: 100%;
+  height: auto;
+}
+.editorial:has(.collection-art) {
+  padding-top: 0;
+}
+.view-switch em {
+  display: none;
+  font-style: normal;
+}
+@media (min-width: 741px) and (max-width: 1000px) {
+  .view-switch em {
+    display: inline;
+  }
+  .view-switch span {
+    display: none;
+  }
+}
+@media (min-width: 741px) {
+  .editorial > span,
+  .editorial > h1 {
+    margin-left: 10.5vw;
+  }
+  .editorial > span {
+    font-size: 0.95vw;
+  }
+  .editorial > h1 {
+    font-size: 2.5vw;
+  }
+}
+@media (max-width: 740px) {
+  .collection-art img:first-child {
+    height: 64px;
+    object-fit: cover;
+    object-position: left center;
+  }
+  .collection-art img + img {
+    height: calc(100svh - 176px);
+    min-height: 360px;
+    object-fit: cover;
+  }
+}
+@media (min-width: 741px) {
+  .collection-art img:first-child {
+    width: 79%;
+    margin: auto;
+    height: 6.7vw;
+    object-position: left bottom;
+  }
+  .mens .collection-art img:first-child {
+    height: 4.7vw;
+    margin-top: -0.6vw;
+  }
+}
+.swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  margin-top: 8px;
+}
+.swatches i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #0001;
 }

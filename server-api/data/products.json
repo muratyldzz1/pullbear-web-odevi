@@ -66,7 +66,12 @@
       "/img/w12.webp#detay"
     ],
     "fabric": "Şardonlu pamuk",
-    "collection": "kis"
+    "collection": "kis",
+    "alternate": {
+      "id": "1018",
+      "color": "Bordo",
+      "swatch": "#c9c9cb"
+    }
   },
   {
     "id": "1025",
@@ -89,7 +94,12 @@
       "/img/w4.webp#detay"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "alternate": {
+      "id": "1026",
+      "color": "Siyah",
+      "swatch": "#fcfcfc"
+    }
   },
   {
     "id": "1002",
@@ -158,7 +168,12 @@
       "/img/w13.webp#detay"
     ],
     "fabric": "Şardonlu pamuk",
-    "collection": "kis"
+    "collection": "kis",
+    "alternate": {
+      "id": "1017",
+      "color": "Gri",
+      "swatch": "#681f30"
+    }
   },
   {
     "id": "1026",
@@ -181,7 +196,12 @@
       "/img/w5.webp#detay"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "party"
+    "collection": "party",
+    "alternate": {
+      "id": "1025",
+      "color": "Beyaz",
+      "swatch": "#161616"
+    }
   },
   {
     "id": "1033",
