@@ -23,6 +23,75 @@
     "collection": "kis"
   },
   {
+    "id": "1009",
+    "name": "Balon baggy jean",
+    "gender": "kadin",
+    "category": "jean",
+    "brand": "district",
+    "price": 1890,
+    "before": 0,
+    "color": "Mavi",
+    "sizes": [
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "images": [
+      "/img/w8.webp",
+      "/img/w8.webp#detay"
+    ],
+    "fabric": "Pamuklu denim",
+    "collection": "gunluk"
+  },
+  {
+    "id": "1017",
+    "name": "Kapüşonlu sweatshirt",
+    "gender": "kadin",
+    "category": "sweatshirt",
+    "brand": "pacific-republic",
+    "price": 1290,
+    "before": 0,
+    "color": "Gri",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/w12.webp",
+      "/img/w12.webp#detay"
+    ],
+    "fabric": "Şardonlu pamuk",
+    "collection": "kis"
+  },
+  {
+    "id": "1025",
+    "name": "Basic tişört",
+    "gender": "kadin",
+    "category": "tisort",
+    "brand": "everyday",
+    "price": 290,
+    "before": 490,
+    "color": "Beyaz",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/w4.webp",
+      "/img/w4.webp#detay"
+    ],
+    "fabric": "Pamuklu jarse",
+    "collection": "gunluk"
+  },
+  {
     "id": "1002",
     "name": "Denim ceket",
     "gender": "kadin",
@@ -46,6 +115,164 @@
     "collection": "kis"
   },
   {
+    "id": "1010",
+    "name": "Baggy jean",
+    "gender": "kadin",
+    "category": "jean",
+    "brand": "aero",
+    "price": 1990,
+    "before": 0,
+    "color": "Siyah",
+    "sizes": [
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "images": [
+      "/img/w9.webp",
+      "/img/w9.webp#detay"
+    ],
+    "fabric": "Pamuklu denim",
+    "collection": "party"
+  },
+  {
+    "id": "1018",
+    "name": "Kanguru cepli sweatshirt",
+    "gender": "kadin",
+    "category": "sweatshirt",
+    "brand": "blue-studio",
+    "price": 1190,
+    "before": 1390,
+    "color": "Bordo",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/w13.webp",
+      "/img/w13.webp#detay"
+    ],
+    "fabric": "Şardonlu pamuk",
+    "collection": "kis"
+  },
+  {
+    "id": "1026",
+    "name": "Düşük omuzlu tişört",
+    "gender": "kadin",
+    "category": "tisort",
+    "brand": "nord",
+    "price": 590,
+    "before": 0,
+    "color": "Siyah",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/w5.webp",
+      "/img/w5.webp#detay"
+    ],
+    "fabric": "Pamuklu jarse",
+    "collection": "party"
+  },
+  {
+    "id": "1033",
+    "name": "Pamuklu Basic tişört",
+    "gender": "kadin",
+    "category": "basic",
+    "brand": "aero",
+    "price": 1190,
+    "before": 0,
+    "color": "Beyaz",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/w4.webp",
+      "/img/w4.webp#detay"
+    ],
+    "fabric": "Pamuklu jarse",
+    "collection": "kis"
+  },
+  {
+    "id": "1041",
+    "name": "Çiçekli uzun elbise",
+    "gender": "kadin",
+    "category": "elbise",
+    "brand": "blue-studio",
+    "price": 1490,
+    "before": 0,
+    "color": "Siyah",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/p177-0.webp",
+      "/img/p177-1.webp"
+    ],
+    "fabric": "Dokuma kumaş",
+    "collection": "party"
+  },
+  {
+    "id": "1049",
+    "name": "Sivri burun ayakkabı",
+    "gender": "kadin",
+    "category": "ayakkabi",
+    "brand": "stwd",
+    "price": 1890,
+    "before": 0,
+    "color": "Siyah",
+    "sizes": [
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "images": [
+      "/img/p185-0.webp",
+      "/img/p185-1.webp"
+    ],
+    "fabric": "Kauçuk taban",
+    "collection": "gunluk"
+  },
+  {
+    "id": "1053",
+    "name": "Şehir çantası",
+    "gender": "kadin",
+    "category": "canta",
+    "brand": "everyday",
+    "price": 1190,
+    "before": 0,
+    "color": "Lacivert",
+    "sizes": [
+      "Tek"
+    ],
+    "images": [
+      "/img/p172-0.webp",
+      "/img/p172-1.webp"
+    ],
+    "fabric": "Tekstil astar",
+    "collection": "party"
+  },
+  {
     "id": "1003",
     "name": "Kemerli trençkot",
     "gender": "kadin",
@@ -67,6 +294,75 @@
     ],
     "fabric": "Karışım kumaş",
     "collection": "kis"
+  },
+  {
+    "id": "1011",
+    "name": "Wide leg jean",
+    "gender": "kadin",
+    "category": "jean",
+    "brand": "stwd",
+    "price": 1890,
+    "before": 2090,
+    "color": "Lacivert",
+    "sizes": [
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "images": [
+      "/img/w10.webp",
+      "/img/w10.webp#detay"
+    ],
+    "fabric": "Pamuklu denim",
+    "collection": "gunluk"
+  },
+  {
+    "id": "1019",
+    "name": "Bisiklet yaka sweatshirt",
+    "gender": "kadin",
+    "category": "sweatshirt",
+    "brand": "everyday",
+    "price": 1490,
+    "before": 0,
+    "color": "Lacivert",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/w14.webp",
+      "/img/w14.webp#detay"
+    ],
+    "fabric": "Şardonlu pamuk",
+    "collection": "kis"
+  },
+  {
+    "id": "1027",
+    "name": "Bisiklet yaka tişört",
+    "gender": "kadin",
+    "category": "tisort",
+    "brand": "edition-91",
+    "price": 690,
+    "before": 0,
+    "color": "Kırmızı",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/w6.webp",
+      "/img/w6.webp#detay"
+    ],
+    "fabric": "Pamuklu jarse",
+    "collection": "gunluk"
   },
   {
     "id": "1004",
@@ -184,75 +480,6 @@
     "collection": "kis"
   },
   {
-    "id": "1009",
-    "name": "Balon baggy jean",
-    "gender": "kadin",
-    "category": "jean",
-    "brand": "district",
-    "price": 1890,
-    "before": 0,
-    "color": "Mavi",
-    "sizes": [
-      "32",
-      "34",
-      "36",
-      "38",
-      "40"
-    ],
-    "images": [
-      "/img/w8.webp",
-      "/img/w8.webp#detay"
-    ],
-    "fabric": "Pamuklu denim",
-    "collection": "gunluk"
-  },
-  {
-    "id": "1010",
-    "name": "Baggy jean",
-    "gender": "kadin",
-    "category": "jean",
-    "brand": "aero",
-    "price": 1990,
-    "before": 0,
-    "color": "Siyah",
-    "sizes": [
-      "32",
-      "34",
-      "36",
-      "38",
-      "40"
-    ],
-    "images": [
-      "/img/w9.webp",
-      "/img/w9.webp#detay"
-    ],
-    "fabric": "Pamuklu denim",
-    "collection": "party"
-  },
-  {
-    "id": "1011",
-    "name": "Wide leg jean",
-    "gender": "kadin",
-    "category": "jean",
-    "brand": "stwd",
-    "price": 1890,
-    "before": 2090,
-    "color": "Lacivert",
-    "sizes": [
-      "32",
-      "34",
-      "36",
-      "38",
-      "40"
-    ],
-    "images": [
-      "/img/w10.webp",
-      "/img/w10.webp#detay"
-    ],
-    "fabric": "Pamuklu denim",
-    "collection": "gunluk"
-  },
-  {
     "id": "1012",
     "name": "Yıkamalı jean",
     "gender": "kadin",
@@ -366,75 +593,6 @@
     ],
     "fabric": "Pamuklu denim",
     "collection": "gunluk"
-  },
-  {
-    "id": "1017",
-    "name": "Kapüşonlu sweatshirt",
-    "gender": "kadin",
-    "category": "sweatshirt",
-    "brand": "pacific-republic",
-    "price": 1290,
-    "before": 0,
-    "color": "Gri",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/w12.webp",
-      "/img/w12.webp#detay"
-    ],
-    "fabric": "Şardonlu pamuk",
-    "collection": "kis"
-  },
-  {
-    "id": "1018",
-    "name": "Kanguru cepli sweatshirt",
-    "gender": "kadin",
-    "category": "sweatshirt",
-    "brand": "blue-studio",
-    "price": 1190,
-    "before": 1390,
-    "color": "Bordo",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/w13.webp",
-      "/img/w13.webp#detay"
-    ],
-    "fabric": "Şardonlu pamuk",
-    "collection": "kis"
-  },
-  {
-    "id": "1019",
-    "name": "Bisiklet yaka sweatshirt",
-    "gender": "kadin",
-    "category": "sweatshirt",
-    "brand": "everyday",
-    "price": 1490,
-    "before": 0,
-    "color": "Lacivert",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/w14.webp",
-      "/img/w14.webp#detay"
-    ],
-    "fabric": "Şardonlu pamuk",
-    "collection": "kis"
   },
   {
     "id": "1020",
@@ -552,75 +710,6 @@
     "collection": "kis"
   },
   {
-    "id": "1025",
-    "name": "Basic tişört",
-    "gender": "kadin",
-    "category": "tisort",
-    "brand": "everyday",
-    "price": 290,
-    "before": 490,
-    "color": "Beyaz",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/w4.webp",
-      "/img/w4.webp#detay"
-    ],
-    "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
-  },
-  {
-    "id": "1026",
-    "name": "Düşük omuzlu tişört",
-    "gender": "kadin",
-    "category": "tisort",
-    "brand": "nord",
-    "price": 590,
-    "before": 0,
-    "color": "Siyah",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/w5.webp",
-      "/img/w5.webp#detay"
-    ],
-    "fabric": "Pamuklu jarse",
-    "collection": "party"
-  },
-  {
-    "id": "1027",
-    "name": "Bisiklet yaka tişört",
-    "gender": "kadin",
-    "category": "tisort",
-    "brand": "edition-91",
-    "price": 690,
-    "before": 0,
-    "color": "Kırmızı",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/w6.webp",
-      "/img/w6.webp#detay"
-    ],
-    "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
-  },
-  {
     "id": "1028",
     "name": "Çizgili tişört",
     "gender": "kadin",
@@ -736,14 +825,14 @@
     "collection": "gunluk"
   },
   {
-    "id": "1033",
-    "name": "Fitilli kazak",
+    "id": "1034",
+    "name": "Pamuklu Düşük omuzlu tişört",
     "gender": "kadin",
-    "category": "triko",
-    "brand": "aero",
-    "price": 1190,
+    "category": "basic",
+    "brand": "stwd",
+    "price": 1290,
     "before": 0,
-    "color": "Ekru",
+    "color": "Siyah",
     "sizes": [
       "XS",
       "S",
@@ -752,19 +841,88 @@
       "XL"
     ],
     "images": [
-      "/img/a4.webp",
-      "/img/a4.webp#detay"
+      "/img/w5.webp",
+      "/img/w5.webp#detay"
     ],
-    "fabric": "Yumuşak triko",
+    "fabric": "Pamuklu jarse",
     "collection": "kis"
   },
   {
-    "id": "1034",
-    "name": "Düğmeli hırka",
+    "id": "1035",
+    "name": "Pamuklu Bisiklet yaka tişört",
     "gender": "kadin",
-    "category": "triko",
-    "brand": "stwd",
-    "price": 1290,
+    "category": "basic",
+    "brand": "pacific-republic",
+    "price": 1190,
+    "before": 1390,
+    "color": "Kırmızı",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/w6.webp",
+      "/img/w6.webp#detay"
+    ],
+    "fabric": "Pamuklu jarse",
+    "collection": "kis"
+  },
+  {
+    "id": "1036",
+    "name": "Pamuklu Çizgili tişört",
+    "gender": "kadin",
+    "category": "basic",
+    "brand": "blue-studio",
+    "price": 1190,
+    "before": 0,
+    "color": "Gri",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/w7.webp",
+      "/img/w7.webp#detay"
+    ],
+    "fabric": "Pamuklu jarse",
+    "collection": "kis"
+  },
+  {
+    "id": "1037",
+    "name": "Kareli gömlek",
+    "gender": "kadin",
+    "category": "gomlek",
+    "brand": "nord",
+    "price": 790,
+    "before": 990,
+    "color": "Mavi",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/p83-0.webp",
+      "/img/p83-1.webp"
+    ],
+    "fabric": "Dokuma kumaş",
+    "collection": "gunluk"
+  },
+  {
+    "id": "1038",
+    "name": "Ekose gömlek",
+    "gender": "kadin",
+    "category": "gomlek",
+    "brand": "edition-91",
+    "price": 1090,
     "before": 0,
     "color": "Kırmızı",
     "sizes": [
@@ -775,88 +933,19 @@
       "XL"
     ],
     "images": [
-      "/img/a5.webp",
-      "/img/a5.webp#detay"
-    ],
-    "fabric": "Yumuşak triko",
-    "collection": "kis"
-  },
-  {
-    "id": "1035",
-    "name": "Örgü kazak",
-    "gender": "kadin",
-    "category": "triko",
-    "brand": "pacific-republic",
-    "price": 1190,
-    "before": 1390,
-    "color": "Gri",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/a6.webp",
-      "/img/a6.webp#detay"
-    ],
-    "fabric": "Yumuşak triko",
-    "collection": "kis"
-  },
-  {
-    "id": "1036",
-    "name": "Triko hırka",
-    "gender": "kadin",
-    "category": "triko",
-    "brand": "blue-studio",
-    "price": 1190,
-    "before": 0,
-    "color": "Kahverengi",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/a7.webp",
-      "/img/a7.webp#detay"
-    ],
-    "fabric": "Yumuşak triko",
-    "collection": "kis"
-  },
-  {
-    "id": "1037",
-    "name": "Poplin gömlek",
-    "gender": "kadin",
-    "category": "gomlek",
-    "brand": "nord",
-    "price": 790,
-    "before": 990,
-    "color": "Beyaz",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/a0.webp",
-      "/img/a0.webp#detay"
+      "/img/p85-0.webp",
+      "/img/p85-1.webp"
     ],
     "fabric": "Dokuma kumaş",
-    "collection": "gunluk"
+    "collection": "party"
   },
   {
-    "id": "1038",
-    "name": "Çizgili gömlek",
+    "id": "1039",
+    "name": "Tropik desenli gömlek",
     "gender": "kadin",
     "category": "gomlek",
-    "brand": "edition-91",
-    "price": 1090,
+    "brand": "district",
+    "price": 1190,
     "before": 0,
     "color": "Mavi",
     "sizes": [
@@ -867,44 +956,21 @@
       "XL"
     ],
     "images": [
-      "/img/a1.webp",
-      "/img/a1.webp#detay"
-    ],
-    "fabric": "Dokuma kumaş",
-    "collection": "party"
-  },
-  {
-    "id": "1039",
-    "name": "Saten gömlek",
-    "gender": "kadin",
-    "category": "gomlek",
-    "brand": "district",
-    "price": 1190,
-    "before": 0,
-    "color": "Siyah",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/a2.webp",
-      "/img/a2.webp#detay"
+      "/img/p86-0.webp",
+      "/img/p86-1.webp"
     ],
     "fabric": "Dokuma kumaş",
     "collection": "gunluk"
   },
   {
     "id": "1040",
-    "name": "Oversize gömlek",
+    "name": "Oduncu gömleği",
     "gender": "kadin",
     "category": "gomlek",
     "brand": "aero",
     "price": 790,
     "before": 990,
-    "color": "Pembe",
+    "color": "Haki",
     "sizes": [
       "XS",
       "S",
@@ -913,18 +979,64 @@
       "XL"
     ],
     "images": [
-      "/img/a3.webp",
-      "/img/a3.webp#detay"
+      "/img/p87-0.webp",
+      "/img/p87-1.webp"
     ],
     "fabric": "Dokuma kumaş",
     "collection": "gunluk"
   },
   {
-    "id": "1041",
-    "name": "Mini elbise",
+    "id": "1042",
+    "name": "Düğmeli midi elbise",
     "gender": "kadin",
     "category": "elbise",
-    "brand": "blue-studio",
+    "brand": "everyday",
+    "price": 1390,
+    "before": 1590,
+    "color": "Gri",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/p164-0.webp",
+      "/img/p164-1.webp"
+    ],
+    "fabric": "Dokuma kumaş",
+    "collection": "party"
+  },
+  {
+    "id": "1043",
+    "name": "Straplez mini elbise",
+    "gender": "kadin",
+    "category": "elbise",
+    "brand": "nord",
+    "price": 1690,
+    "before": 0,
+    "color": "Yeşil",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/p165-0.webp",
+      "/img/p165-1.webp"
+    ],
+    "fabric": "Dokuma kumaş",
+    "collection": "party"
+  },
+  {
+    "id": "1044",
+    "name": "Kareli elbise",
+    "gender": "kadin",
+    "category": "elbise",
+    "brand": "edition-91",
     "price": 1490,
     "before": 0,
     "color": "Siyah",
@@ -936,21 +1048,21 @@
       "XL"
     ],
     "images": [
-      "/img/a8.webp",
-      "/img/a8.webp#detay"
+      "/img/p166-0.webp",
+      "/img/p166-1.webp"
     ],
     "fabric": "Dokuma kumaş",
     "collection": "party"
   },
   {
-    "id": "1042",
-    "name": "Midi elbise",
+    "id": "1045",
+    "name": "Saten gece elbisesi",
     "gender": "kadin",
-    "category": "elbise",
-    "brand": "everyday",
-    "price": 1390,
-    "before": 1590,
-    "color": "Bordo",
+    "category": "gece",
+    "brand": "edition-91",
+    "price": 990,
+    "before": 1190,
+    "color": "Kırmızı",
     "sizes": [
       "XS",
       "S",
@@ -959,19 +1071,42 @@
       "XL"
     ],
     "images": [
-      "/img/a9.webp",
-      "/img/a9.webp#detay"
+      "/img/p178-0.webp",
+      "/img/p178-1.webp"
     ],
     "fabric": "Dokuma kumaş",
     "collection": "party"
   },
   {
-    "id": "1043",
-    "name": "Askılı elbise",
+    "id": "1046",
+    "name": "Straplez maxi elbise",
     "gender": "kadin",
-    "category": "elbise",
-    "brand": "nord",
-    "price": 1690,
+    "category": "gece",
+    "brand": "district",
+    "price": 1290,
+    "before": 0,
+    "color": "Siyah",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/p179-0.webp",
+      "/img/p179-1.webp"
+    ],
+    "fabric": "Dokuma kumaş",
+    "collection": "party"
+  },
+  {
+    "id": "1047",
+    "name": "Puantiyeli elbise",
+    "gender": "kadin",
+    "category": "gece",
+    "brand": "aero",
+    "price": 1390,
     "before": 0,
     "color": "Ekru",
     "sizes": [
@@ -982,113 +1117,21 @@
       "XL"
     ],
     "images": [
-      "/img/a10.webp",
-      "/img/a10.webp#detay"
-    ],
-    "fabric": "Dokuma kumaş",
-    "collection": "party"
-  },
-  {
-    "id": "1044",
-    "name": "Denim elbise",
-    "gender": "kadin",
-    "category": "elbise",
-    "brand": "edition-91",
-    "price": 1490,
-    "before": 0,
-    "color": "Mavi",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/a11.webp",
-      "/img/a11.webp#detay"
-    ],
-    "fabric": "Dokuma kumaş",
-    "collection": "party"
-  },
-  {
-    "id": "1045",
-    "name": "Parlak mini etek",
-    "gender": "kadin",
-    "category": "etek",
-    "brand": "edition-91",
-    "price": 990,
-    "before": 1190,
-    "color": "Siyah",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/a12.webp",
-      "/img/a12.webp#detay"
-    ],
-    "fabric": "Dokuma kumaş",
-    "collection": "party"
-  },
-  {
-    "id": "1046",
-    "name": "Denim etek",
-    "gender": "kadin",
-    "category": "etek",
-    "brand": "district",
-    "price": 1290,
-    "before": 0,
-    "color": "Mavi",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/a13.webp",
-      "/img/a13.webp#detay"
-    ],
-    "fabric": "Dokuma kumaş",
-    "collection": "party"
-  },
-  {
-    "id": "1047",
-    "name": "Midi etek",
-    "gender": "kadin",
-    "category": "etek",
-    "brand": "aero",
-    "price": 1390,
-    "before": 0,
-    "color": "Beyaz",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/a14.webp",
-      "/img/a14.webp#detay"
+      "/img/p180-0.webp",
+      "/img/p180-1.webp"
     ],
     "fabric": "Dokuma kumaş",
     "collection": "party"
   },
   {
     "id": "1048",
-    "name": "Pileli etek",
+    "name": "Asimetrik elbise",
     "gender": "kadin",
-    "category": "etek",
+    "category": "gece",
     "brand": "stwd",
     "price": 990,
     "before": 1190,
-    "color": "Kahverengi",
+    "color": "Bordo",
     "sizes": [
       "XS",
       "S",
@@ -1097,45 +1140,21 @@
       "XL"
     ],
     "images": [
-      "/img/a15.webp",
-      "/img/a15.webp#detay"
+      "/img/p181-0.webp",
+      "/img/p181-1.webp"
     ],
     "fabric": "Dokuma kumaş",
     "collection": "party"
   },
   {
-    "id": "1049",
-    "name": "Retro spor ayakkabı",
-    "gender": "kadin",
-    "category": "ayakkabi",
-    "brand": "stwd",
-    "price": 1890,
-    "before": 0,
-    "color": "Beyaz",
-    "sizes": [
-      "35",
-      "36",
-      "37",
-      "38",
-      "39",
-      "40"
-    ],
-    "images": [
-      "/img/c0.webp",
-      "/img/c0.webp#detay"
-    ],
-    "fabric": "Kauçuk taban",
-    "collection": "gunluk"
-  },
-  {
     "id": "1050",
-    "name": "Bağcıklı sneaker",
+    "name": "Bilek bantlı topuklu",
     "gender": "kadin",
     "category": "ayakkabi",
     "brand": "pacific-republic",
     "price": 1990,
     "before": 0,
-    "color": "Lacivert",
+    "color": "Siyah",
     "sizes": [
       "35",
       "36",
@@ -1145,21 +1164,21 @@
       "40"
     ],
     "images": [
-      "/img/c1.webp",
-      "/img/c1.webp#detay"
+      "/img/p186-0.webp",
+      "/img/p186-1.webp"
     ],
     "fabric": "Kauçuk taban",
     "collection": "party"
   },
   {
     "id": "1051",
-    "name": "Koşu ayakkabısı",
+    "name": "Topuklu ayakkabı",
     "gender": "kadin",
     "category": "ayakkabi",
     "brand": "blue-studio",
     "price": 1890,
     "before": 2090,
-    "color": "Gri",
+    "color": "Siyah",
     "sizes": [
       "35",
       "36",
@@ -1169,21 +1188,21 @@
       "40"
     ],
     "images": [
-      "/img/c2.webp",
-      "/img/c2.webp#detay"
+      "/img/p188-0.webp",
+      "/img/p188-1.webp"
     ],
     "fabric": "Kauçuk taban",
     "collection": "gunluk"
   },
   {
     "id": "1052",
-    "name": "Düz taban sneaker",
+    "name": "Klasik stiletto",
     "gender": "kadin",
     "category": "ayakkabi",
     "brand": "everyday",
     "price": 1890,
     "before": 0,
-    "color": "Siyah",
+    "color": "Kırmızı",
     "sizes": [
       "35",
       "36",
@@ -1193,34 +1212,15 @@
       "40"
     ],
     "images": [
-      "/img/c3.webp",
-      "/img/c3.webp#detay"
+      "/img/p189-0.webp",
+      "/img/p189-1.webp"
     ],
     "fabric": "Kauçuk taban",
     "collection": "gunluk"
   },
   {
-    "id": "1053",
-    "name": "Omuz çantası",
-    "gender": "kadin",
-    "category": "canta",
-    "brand": "everyday",
-    "price": 1190,
-    "before": 0,
-    "color": "Siyah",
-    "sizes": [
-      "Tek"
-    ],
-    "images": [
-      "/img/c4.webp",
-      "/img/c4.webp#detay"
-    ],
-    "fabric": "Tekstil astar",
-    "collection": "party"
-  },
-  {
     "id": "1054",
-    "name": "Süet görünümlü çanta",
+    "name": "Kısa saplı çanta",
     "gender": "kadin",
     "category": "canta",
     "brand": "nord",
@@ -1231,189 +1231,75 @@
       "Tek"
     ],
     "images": [
-      "/img/c5.webp",
-      "/img/c5.webp#detay"
+      "/img/p173-0.webp",
+      "/img/p173-1.webp"
     ],
     "fabric": "Tekstil astar",
     "collection": "party"
   },
   {
     "id": "1055",
-    "name": "Mini çanta",
+    "name": "Mini sırt çantası",
     "gender": "kadin",
     "category": "canta",
     "brand": "edition-91",
     "price": 1390,
     "before": 0,
-    "color": "Bordo",
+    "color": "Beyaz",
     "sizes": [
       "Tek"
     ],
     "images": [
-      "/img/c6.webp",
-      "/img/c6.webp#detay"
+      "/img/p175-0.webp",
+      "/img/p175-1.webp"
     ],
     "fabric": "Tekstil astar",
     "collection": "party"
   },
   {
     "id": "1056",
-    "name": "Kanvas çanta",
+    "name": "Kapaklı çanta",
     "gender": "kadin",
     "category": "canta",
     "brand": "district",
     "price": 1190,
     "before": 0,
-    "color": "Ekru",
+    "color": "Siyah",
     "sizes": [
       "Tek"
     ],
     "images": [
-      "/img/c7.webp",
-      "/img/c7.webp#detay"
+      "/img/p176-0.webp",
+      "/img/p176-1.webp"
     ],
     "fabric": "Tekstil astar",
     "collection": "party"
   },
   {
     "id": "1057",
-    "name": "Yıkamalı şapka",
+    "name": "Klasik kol saati",
     "gender": "kadin",
-    "category": "sapka",
+    "category": "saat",
     "brand": "district",
     "price": 390,
     "before": 590,
-    "color": "Gri",
-    "sizes": [
-      "Tek"
-    ],
-    "images": [
-      "/img/c8.webp",
-      "/img/c8.webp#detay"
-    ],
-    "fabric": "Pamuklu kanvas",
-    "collection": "gunluk"
-  },
-  {
-    "id": "1058",
-    "name": "Basic şapka",
-    "gender": "kadin",
-    "category": "sapka",
-    "brand": "aero",
-    "price": 690,
-    "before": 0,
-    "color": "Lacivert",
-    "sizes": [
-      "Tek"
-    ],
-    "images": [
-      "/img/c9.webp",
-      "/img/c9.webp#detay"
-    ],
-    "fabric": "Pamuklu kanvas",
-    "collection": "party"
-  },
-  {
-    "id": "1059",
-    "name": "Spor şapka",
-    "gender": "kadin",
-    "category": "sapka",
-    "brand": "stwd",
-    "price": 790,
-    "before": 0,
-    "color": "Kırmızı",
-    "sizes": [
-      "Tek"
-    ],
-    "images": [
-      "/img/c10.webp",
-      "/img/c10.webp#detay"
-    ],
-    "fabric": "Pamuklu kanvas",
-    "collection": "gunluk"
-  },
-  {
-    "id": "1060",
-    "name": "Pamuklu şapka",
-    "gender": "kadin",
-    "category": "sapka",
-    "brand": "pacific-republic",
-    "price": 390,
-    "before": 590,
-    "color": "Ekru",
-    "sizes": [
-      "Tek"
-    ],
-    "images": [
-      "/img/c11.webp",
-      "/img/c11.webp#detay"
-    ],
-    "fabric": "Pamuklu kanvas",
-    "collection": "gunluk"
-  },
-  {
-    "id": "1061",
-    "name": "Spor güneş gözlüğü",
-    "gender": "kadin",
-    "category": "gozluk",
-    "brand": "pacific-republic",
-    "price": 690,
-    "before": 0,
-    "color": "Siyah",
-    "sizes": [
-      "Tek"
-    ],
-    "images": [
-      "/img/c12.webp",
-      "/img/c12.webp#detay"
-    ],
-    "fabric": "Hafif çerçeve",
-    "collection": "party"
-  },
-  {
-    "id": "1062",
-    "name": "Pilot güneş gözlüğü",
-    "gender": "kadin",
-    "category": "gozluk",
-    "brand": "blue-studio",
-    "price": 790,
-    "before": 0,
     "color": "Kahverengi",
     "sizes": [
       "Tek"
     ],
     "images": [
-      "/img/c13.webp",
-      "/img/c13.webp#detay"
+      "/img/p93-0.webp",
+      "/img/p93-1.webp"
     ],
-    "fabric": "Hafif çerçeve",
-    "collection": "party"
+    "fabric": "Metal kasa",
+    "collection": "gunluk"
   },
   {
-    "id": "1063",
-    "name": "Dikdörtgen güneş gözlüğü",
+    "id": "1058",
+    "name": "Kronograf saat",
     "gender": "kadin",
-    "category": "gozluk",
-    "brand": "everyday",
-    "price": 690,
-    "before": 890,
-    "color": "Siyah",
-    "sizes": [
-      "Tek"
-    ],
-    "images": [
-      "/img/c14.webp",
-      "/img/c14.webp#detay"
-    ],
-    "fabric": "Hafif çerçeve",
-    "collection": "party"
-  },
-  {
-    "id": "1064",
-    "name": "Oval güneş gözlüğü",
-    "gender": "kadin",
-    "category": "gozluk",
-    "brand": "nord",
+    "category": "saat",
+    "brand": "aero",
     "price": 690,
     "before": 0,
     "color": "Gümüş",
@@ -1421,8 +1307,122 @@
       "Tek"
     ],
     "images": [
-      "/img/c15.webp",
-      "/img/c15.webp#detay"
+      "/img/p94-0.webp",
+      "/img/p94-1.webp"
+    ],
+    "fabric": "Metal kasa",
+    "collection": "party"
+  },
+  {
+    "id": "1059",
+    "name": "Metal kol saati",
+    "gender": "kadin",
+    "category": "saat",
+    "brand": "stwd",
+    "price": 790,
+    "before": 0,
+    "color": "Altın",
+    "sizes": [
+      "Tek"
+    ],
+    "images": [
+      "/img/p193-0.webp",
+      "/img/p193-1.webp"
+    ],
+    "fabric": "Metal kasa",
+    "collection": "gunluk"
+  },
+  {
+    "id": "1060",
+    "name": "Minimal saat",
+    "gender": "kadin",
+    "category": "saat",
+    "brand": "pacific-republic",
+    "price": 390,
+    "before": 590,
+    "color": "Gümüş",
+    "sizes": [
+      "Tek"
+    ],
+    "images": [
+      "/img/p194-0.webp",
+      "/img/p194-1.webp"
+    ],
+    "fabric": "Metal kasa",
+    "collection": "gunluk"
+  },
+  {
+    "id": "1061",
+    "name": "Pilot güneş gözlüğü",
+    "gender": "kadin",
+    "category": "gozluk",
+    "brand": "pacific-republic",
+    "price": 690,
+    "before": 0,
+    "color": "Siyah",
+    "sizes": [
+      "Tek"
+    ],
+    "images": [
+      "/img/p154-0.webp",
+      "/img/p154-1.webp"
+    ],
+    "fabric": "Hafif çerçeve",
+    "collection": "party"
+  },
+  {
+    "id": "1062",
+    "name": "Yuvarlak güneş gözlüğü",
+    "gender": "kadin",
+    "category": "gozluk",
+    "brand": "blue-studio",
+    "price": 790,
+    "before": 0,
+    "color": "Mavi",
+    "sizes": [
+      "Tek"
+    ],
+    "images": [
+      "/img/p155-0.webp",
+      "/img/p155-1.webp"
+    ],
+    "fabric": "Hafif çerçeve",
+    "collection": "party"
+  },
+  {
+    "id": "1063",
+    "name": "Renkli camlı gözlük",
+    "gender": "kadin",
+    "category": "gozluk",
+    "brand": "everyday",
+    "price": 690,
+    "before": 890,
+    "color": "Yeşil",
+    "sizes": [
+      "Tek"
+    ],
+    "images": [
+      "/img/p156-0.webp",
+      "/img/p156-1.webp"
+    ],
+    "fabric": "Hafif çerçeve",
+    "collection": "party"
+  },
+  {
+    "id": "1064",
+    "name": "Geometrik gözlük",
+    "gender": "kadin",
+    "category": "gozluk",
+    "brand": "nord",
+    "price": 690,
+    "before": 0,
+    "color": "Ekru",
+    "sizes": [
+      "Tek"
+    ],
+    "images": [
+      "/img/p158-0.webp",
+      "/img/p158-1.webp"
     ],
     "fabric": "Hafif çerçeve",
     "collection": "party"
@@ -1451,6 +1451,75 @@
     "collection": "kis"
   },
   {
+    "id": "1073",
+    "name": "Balon baggy jean",
+    "gender": "erkek",
+    "category": "jean",
+    "brand": "aero",
+    "price": 1890,
+    "before": 0,
+    "color": "Mavi",
+    "sizes": [
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "images": [
+      "/img/m8.webp",
+      "/img/m8.webp#detay"
+    ],
+    "fabric": "Pamuklu denim",
+    "collection": "gunluk"
+  },
+  {
+    "id": "1081",
+    "name": "Kapüşonlu sweatshirt",
+    "gender": "erkek",
+    "category": "sweatshirt",
+    "brand": "blue-studio",
+    "price": 1290,
+    "before": 0,
+    "color": "Gri",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/m12.webp",
+      "/img/m12.webp#detay"
+    ],
+    "fabric": "Şardonlu pamuk",
+    "collection": "kis"
+  },
+  {
+    "id": "1089",
+    "name": "Basic tişört",
+    "gender": "erkek",
+    "category": "tisort",
+    "brand": "nord",
+    "price": 290,
+    "before": 490,
+    "color": "Beyaz",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/m4.webp",
+      "/img/m4.webp#detay"
+    ],
+    "fabric": "Pamuklu jarse",
+    "collection": "gunluk"
+  },
+  {
     "id": "1066",
     "name": "Deri görünümlü ceket",
     "gender": "erkek",
@@ -1474,6 +1543,164 @@
     "collection": "kis"
   },
   {
+    "id": "1074",
+    "name": "Baggy jean",
+    "gender": "erkek",
+    "category": "jean",
+    "brand": "stwd",
+    "price": 1990,
+    "before": 0,
+    "color": "Siyah",
+    "sizes": [
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "images": [
+      "/img/m9.webp",
+      "/img/m9.webp#detay"
+    ],
+    "fabric": "Pamuklu denim",
+    "collection": "party"
+  },
+  {
+    "id": "1082",
+    "name": "Kanguru cepli sweatshirt",
+    "gender": "erkek",
+    "category": "sweatshirt",
+    "brand": "everyday",
+    "price": 1190,
+    "before": 1390,
+    "color": "Bordo",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/m13.webp",
+      "/img/m13.webp#detay"
+    ],
+    "fabric": "Şardonlu pamuk",
+    "collection": "kis"
+  },
+  {
+    "id": "1090",
+    "name": "Düşük omuzlu tişört",
+    "gender": "erkek",
+    "category": "tisort",
+    "brand": "edition-91",
+    "price": 590,
+    "before": 0,
+    "color": "Siyah",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/m5.webp",
+      "/img/m5.webp#detay"
+    ],
+    "fabric": "Pamuklu jarse",
+    "collection": "party"
+  },
+  {
+    "id": "1097",
+    "name": "Pamuklu Basic tişört",
+    "gender": "erkek",
+    "category": "basic",
+    "brand": "stwd",
+    "price": 1190,
+    "before": 0,
+    "color": "Beyaz",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/m4.webp",
+      "/img/m4.webp#detay"
+    ],
+    "fabric": "Pamuklu jarse",
+    "collection": "kis"
+  },
+  {
+    "id": "1105",
+    "name": "Denim pantolon · Balon baggy jean",
+    "gender": "erkek",
+    "category": "pantolon",
+    "brand": "everyday",
+    "price": 1490,
+    "before": 0,
+    "color": "Mavi",
+    "sizes": [
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "images": [
+      "/img/m8.webp",
+      "/img/m8.webp#detay"
+    ],
+    "fabric": "Pamuklu denim",
+    "collection": "party"
+  },
+  {
+    "id": "1113",
+    "name": "Bilekli sneaker",
+    "gender": "erkek",
+    "category": "ayakkabi",
+    "brand": "pacific-republic",
+    "price": 1890,
+    "before": 0,
+    "color": "Kırmızı",
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45"
+    ],
+    "images": [
+      "/img/p88-0.webp",
+      "/img/p88-1.webp"
+    ],
+    "fabric": "Kauçuk taban",
+    "collection": "gunluk"
+  },
+  {
+    "id": "1117",
+    "name": "Şehir çantası",
+    "gender": "erkek",
+    "category": "canta",
+    "brand": "nord",
+    "price": 1190,
+    "before": 0,
+    "color": "Lacivert",
+    "sizes": [
+      "Tek"
+    ],
+    "images": [
+      "/img/p172-0.webp",
+      "/img/p172-1.webp"
+    ],
+    "fabric": "Tekstil astar",
+    "collection": "party"
+  },
+  {
     "id": "1067",
     "name": "Süet bomber ceket",
     "gender": "erkek",
@@ -1495,6 +1722,75 @@
     ],
     "fabric": "Karışım kumaş",
     "collection": "kis"
+  },
+  {
+    "id": "1075",
+    "name": "Wide leg jean",
+    "gender": "erkek",
+    "category": "jean",
+    "brand": "pacific-republic",
+    "price": 1890,
+    "before": 2090,
+    "color": "Lacivert",
+    "sizes": [
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "images": [
+      "/img/m10.webp",
+      "/img/m10.webp#detay"
+    ],
+    "fabric": "Pamuklu denim",
+    "collection": "gunluk"
+  },
+  {
+    "id": "1083",
+    "name": "Bisiklet yaka sweatshirt",
+    "gender": "erkek",
+    "category": "sweatshirt",
+    "brand": "nord",
+    "price": 1490,
+    "before": 0,
+    "color": "Lacivert",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/m14.webp",
+      "/img/m14.webp#detay"
+    ],
+    "fabric": "Şardonlu pamuk",
+    "collection": "kis"
+  },
+  {
+    "id": "1091",
+    "name": "Bisiklet yaka tişört",
+    "gender": "erkek",
+    "category": "tisort",
+    "brand": "district",
+    "price": 690,
+    "before": 0,
+    "color": "Kırmızı",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/m6.webp",
+      "/img/m6.webp#detay"
+    ],
+    "fabric": "Pamuklu jarse",
+    "collection": "gunluk"
   },
   {
     "id": "1068",
@@ -1612,75 +1908,6 @@
     "collection": "kis"
   },
   {
-    "id": "1073",
-    "name": "Balon baggy jean",
-    "gender": "erkek",
-    "category": "jean",
-    "brand": "aero",
-    "price": 1890,
-    "before": 0,
-    "color": "Mavi",
-    "sizes": [
-      "32",
-      "34",
-      "36",
-      "38",
-      "40"
-    ],
-    "images": [
-      "/img/m8.webp",
-      "/img/m8.webp#detay"
-    ],
-    "fabric": "Pamuklu denim",
-    "collection": "gunluk"
-  },
-  {
-    "id": "1074",
-    "name": "Baggy jean",
-    "gender": "erkek",
-    "category": "jean",
-    "brand": "stwd",
-    "price": 1990,
-    "before": 0,
-    "color": "Siyah",
-    "sizes": [
-      "32",
-      "34",
-      "36",
-      "38",
-      "40"
-    ],
-    "images": [
-      "/img/m9.webp",
-      "/img/m9.webp#detay"
-    ],
-    "fabric": "Pamuklu denim",
-    "collection": "party"
-  },
-  {
-    "id": "1075",
-    "name": "Wide leg jean",
-    "gender": "erkek",
-    "category": "jean",
-    "brand": "pacific-republic",
-    "price": 1890,
-    "before": 2090,
-    "color": "Lacivert",
-    "sizes": [
-      "32",
-      "34",
-      "36",
-      "38",
-      "40"
-    ],
-    "images": [
-      "/img/m10.webp",
-      "/img/m10.webp#detay"
-    ],
-    "fabric": "Pamuklu denim",
-    "collection": "gunluk"
-  },
-  {
     "id": "1076",
     "name": "Yıkamalı jean",
     "gender": "erkek",
@@ -1794,75 +2021,6 @@
     ],
     "fabric": "Pamuklu denim",
     "collection": "gunluk"
-  },
-  {
-    "id": "1081",
-    "name": "Kapüşonlu sweatshirt",
-    "gender": "erkek",
-    "category": "sweatshirt",
-    "brand": "blue-studio",
-    "price": 1290,
-    "before": 0,
-    "color": "Gri",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/m12.webp",
-      "/img/m12.webp#detay"
-    ],
-    "fabric": "Şardonlu pamuk",
-    "collection": "kis"
-  },
-  {
-    "id": "1082",
-    "name": "Kanguru cepli sweatshirt",
-    "gender": "erkek",
-    "category": "sweatshirt",
-    "brand": "everyday",
-    "price": 1190,
-    "before": 1390,
-    "color": "Bordo",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/m13.webp",
-      "/img/m13.webp#detay"
-    ],
-    "fabric": "Şardonlu pamuk",
-    "collection": "kis"
-  },
-  {
-    "id": "1083",
-    "name": "Bisiklet yaka sweatshirt",
-    "gender": "erkek",
-    "category": "sweatshirt",
-    "brand": "nord",
-    "price": 1490,
-    "before": 0,
-    "color": "Lacivert",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/m14.webp",
-      "/img/m14.webp#detay"
-    ],
-    "fabric": "Şardonlu pamuk",
-    "collection": "kis"
   },
   {
     "id": "1084",
@@ -1980,75 +2138,6 @@
     "collection": "kis"
   },
   {
-    "id": "1089",
-    "name": "Basic tişört",
-    "gender": "erkek",
-    "category": "tisort",
-    "brand": "nord",
-    "price": 290,
-    "before": 490,
-    "color": "Beyaz",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/m4.webp",
-      "/img/m4.webp#detay"
-    ],
-    "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
-  },
-  {
-    "id": "1090",
-    "name": "Düşük omuzlu tişört",
-    "gender": "erkek",
-    "category": "tisort",
-    "brand": "edition-91",
-    "price": 590,
-    "before": 0,
-    "color": "Siyah",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/m5.webp",
-      "/img/m5.webp#detay"
-    ],
-    "fabric": "Pamuklu jarse",
-    "collection": "party"
-  },
-  {
-    "id": "1091",
-    "name": "Bisiklet yaka tişört",
-    "gender": "erkek",
-    "category": "tisort",
-    "brand": "district",
-    "price": 690,
-    "before": 0,
-    "color": "Kırmızı",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/m6.webp",
-      "/img/m6.webp#detay"
-    ],
-    "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
-  },
-  {
     "id": "1092",
     "name": "Çizgili tişört",
     "gender": "erkek",
@@ -2164,14 +2253,14 @@
     "collection": "gunluk"
   },
   {
-    "id": "1097",
-    "name": "Fitilli kazak",
+    "id": "1098",
+    "name": "Pamuklu Düşük omuzlu tişört",
     "gender": "erkek",
-    "category": "triko",
-    "brand": "stwd",
-    "price": 1190,
+    "category": "basic",
+    "brand": "pacific-republic",
+    "price": 1290,
     "before": 0,
-    "color": "Ekru",
+    "color": "Siyah",
     "sizes": [
       "XS",
       "S",
@@ -2180,19 +2269,88 @@
       "XL"
     ],
     "images": [
-      "/img/b4.webp",
-      "/img/b4.webp#detay"
+      "/img/m5.webp",
+      "/img/m5.webp#detay"
     ],
-    "fabric": "Yumuşak triko",
+    "fabric": "Pamuklu jarse",
     "collection": "kis"
   },
   {
-    "id": "1098",
-    "name": "Düğmeli hırka",
+    "id": "1099",
+    "name": "Pamuklu Bisiklet yaka tişört",
     "gender": "erkek",
-    "category": "triko",
-    "brand": "pacific-republic",
-    "price": 1290,
+    "category": "basic",
+    "brand": "blue-studio",
+    "price": 1190,
+    "before": 1390,
+    "color": "Kırmızı",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/m6.webp",
+      "/img/m6.webp#detay"
+    ],
+    "fabric": "Pamuklu jarse",
+    "collection": "kis"
+  },
+  {
+    "id": "1100",
+    "name": "Pamuklu Çizgili tişört",
+    "gender": "erkek",
+    "category": "basic",
+    "brand": "everyday",
+    "price": 1190,
+    "before": 0,
+    "color": "Gri",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/m7.webp",
+      "/img/m7.webp#detay"
+    ],
+    "fabric": "Pamuklu jarse",
+    "collection": "kis"
+  },
+  {
+    "id": "1101",
+    "name": "Kareli gömlek",
+    "gender": "erkek",
+    "category": "gomlek",
+    "brand": "edition-91",
+    "price": 790,
+    "before": 990,
+    "color": "Mavi",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "images": [
+      "/img/p83-0.webp",
+      "/img/p83-1.webp"
+    ],
+    "fabric": "Dokuma kumaş",
+    "collection": "gunluk"
+  },
+  {
+    "id": "1102",
+    "name": "Ekose gömlek",
+    "gender": "erkek",
+    "category": "gomlek",
+    "brand": "district",
+    "price": 1090,
     "before": 0,
     "color": "Kırmızı",
     "sizes": [
@@ -2203,88 +2361,19 @@
       "XL"
     ],
     "images": [
-      "/img/b5.webp",
-      "/img/b5.webp#detay"
-    ],
-    "fabric": "Yumuşak triko",
-    "collection": "kis"
-  },
-  {
-    "id": "1099",
-    "name": "Örgü kazak",
-    "gender": "erkek",
-    "category": "triko",
-    "brand": "blue-studio",
-    "price": 1190,
-    "before": 1390,
-    "color": "Gri",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/b6.webp",
-      "/img/b6.webp#detay"
-    ],
-    "fabric": "Yumuşak triko",
-    "collection": "kis"
-  },
-  {
-    "id": "1100",
-    "name": "Triko hırka",
-    "gender": "erkek",
-    "category": "triko",
-    "brand": "everyday",
-    "price": 1190,
-    "before": 0,
-    "color": "Kahverengi",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/b7.webp",
-      "/img/b7.webp#detay"
-    ],
-    "fabric": "Yumuşak triko",
-    "collection": "kis"
-  },
-  {
-    "id": "1101",
-    "name": "Poplin gömlek",
-    "gender": "erkek",
-    "category": "gomlek",
-    "brand": "edition-91",
-    "price": 790,
-    "before": 990,
-    "color": "Beyaz",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/b0.webp",
-      "/img/b0.webp#detay"
+      "/img/p85-0.webp",
+      "/img/p85-1.webp"
     ],
     "fabric": "Dokuma kumaş",
-    "collection": "gunluk"
+    "collection": "party"
   },
   {
-    "id": "1102",
-    "name": "Çizgili gömlek",
+    "id": "1103",
+    "name": "Tropik desenli gömlek",
     "gender": "erkek",
     "category": "gomlek",
-    "brand": "district",
-    "price": 1090,
+    "brand": "aero",
+    "price": 1190,
     "before": 0,
     "color": "Mavi",
     "sizes": [
@@ -2295,89 +2384,20 @@
       "XL"
     ],
     "images": [
-      "/img/b1.webp",
-      "/img/b1.webp#detay"
-    ],
-    "fabric": "Dokuma kumaş",
-    "collection": "party"
-  },
-  {
-    "id": "1103",
-    "name": "Saten gömlek",
-    "gender": "erkek",
-    "category": "gomlek",
-    "brand": "aero",
-    "price": 1190,
-    "before": 0,
-    "color": "Siyah",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/b2.webp",
-      "/img/b2.webp#detay"
+      "/img/p86-0.webp",
+      "/img/p86-1.webp"
     ],
     "fabric": "Dokuma kumaş",
     "collection": "gunluk"
   },
   {
     "id": "1104",
-    "name": "Oversize gömlek",
+    "name": "Oduncu gömleği",
     "gender": "erkek",
     "category": "gomlek",
     "brand": "stwd",
     "price": 790,
     "before": 990,
-    "color": "Pembe",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/b3.webp",
-      "/img/b3.webp#detay"
-    ],
-    "fabric": "Dokuma kumaş",
-    "collection": "gunluk"
-  },
-  {
-    "id": "1105",
-    "name": "Chino pantolon",
-    "gender": "erkek",
-    "category": "pantolon",
-    "brand": "everyday",
-    "price": 1490,
-    "before": 0,
-    "color": "Siyah",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "images": [
-      "/img/b8.webp",
-      "/img/b8.webp#detay"
-    ],
-    "fabric": "Dokuma kumaş",
-    "collection": "party"
-  },
-  {
-    "id": "1106",
-    "name": "Kargo pantolon",
-    "gender": "erkek",
-    "category": "pantolon",
-    "brand": "nord",
-    "price": 1390,
-    "before": 1590,
     "color": "Haki",
     "sizes": [
       "XS",
@@ -2387,38 +2407,61 @@
       "XL"
     ],
     "images": [
-      "/img/b9.webp",
-      "/img/b9.webp#detay"
+      "/img/p87-0.webp",
+      "/img/p87-1.webp"
     ],
     "fabric": "Dokuma kumaş",
+    "collection": "gunluk"
+  },
+  {
+    "id": "1106",
+    "name": "Denim pantolon · Baggy jean",
+    "gender": "erkek",
+    "category": "pantolon",
+    "brand": "nord",
+    "price": 1390,
+    "before": 1590,
+    "color": "Siyah",
+    "sizes": [
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "images": [
+      "/img/m9.webp",
+      "/img/m9.webp#detay"
+    ],
+    "fabric": "Pamuklu denim",
     "collection": "party"
   },
   {
     "id": "1107",
-    "name": "Keten pantolon",
+    "name": "Denim pantolon · Wide leg jean",
     "gender": "erkek",
     "category": "pantolon",
     "brand": "edition-91",
     "price": 1690,
     "before": 0,
-    "color": "Ekru",
+    "color": "Lacivert",
     "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
     ],
     "images": [
-      "/img/b10.webp",
-      "/img/b10.webp#detay"
+      "/img/m10.webp",
+      "/img/m10.webp#detay"
     ],
-    "fabric": "Dokuma kumaş",
+    "fabric": "Pamuklu denim",
     "collection": "party"
   },
   {
     "id": "1108",
-    "name": "Jogger pantolon",
+    "name": "Denim pantolon · Yıkamalı jean",
     "gender": "erkek",
     "category": "pantolon",
     "brand": "district",
@@ -2426,144 +2469,120 @@
     "before": 0,
     "color": "Gri",
     "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
     ],
     "images": [
-      "/img/b11.webp",
-      "/img/b11.webp#detay"
+      "/img/m11.webp",
+      "/img/m11.webp#detay"
     ],
-    "fabric": "Dokuma kumaş",
+    "fabric": "Pamuklu denim",
     "collection": "party"
   },
   {
     "id": "1109",
-    "name": "Bermuda şort",
+    "name": "Studio denim · Balon baggy jean",
     "gender": "erkek",
-    "category": "sort",
+    "category": "denim",
     "brand": "district",
     "price": 990,
     "before": 1190,
-    "color": "Siyah",
+    "color": "Mavi",
     "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
     ],
     "images": [
-      "/img/b12.webp",
-      "/img/b12.webp#detay"
+      "/img/m8.webp",
+      "/img/m8.webp#detay"
     ],
-    "fabric": "Dokuma kumaş",
+    "fabric": "Pamuklu denim",
     "collection": "party"
   },
   {
     "id": "1110",
-    "name": "Denim şort",
+    "name": "Studio denim · Baggy jean",
     "gender": "erkek",
-    "category": "sort",
+    "category": "denim",
     "brand": "aero",
     "price": 1290,
     "before": 0,
-    "color": "Mavi",
+    "color": "Siyah",
     "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
     ],
     "images": [
-      "/img/b13.webp",
-      "/img/b13.webp#detay"
+      "/img/m9.webp",
+      "/img/m9.webp#detay"
     ],
-    "fabric": "Dokuma kumaş",
+    "fabric": "Pamuklu denim",
     "collection": "party"
   },
   {
     "id": "1111",
-    "name": "Keten şort",
+    "name": "Studio denim · Wide leg jean",
     "gender": "erkek",
-    "category": "sort",
+    "category": "denim",
     "brand": "stwd",
     "price": 1390,
     "before": 0,
-    "color": "Beyaz",
+    "color": "Lacivert",
     "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
     ],
     "images": [
-      "/img/b14.webp",
-      "/img/b14.webp#detay"
+      "/img/m10.webp",
+      "/img/m10.webp#detay"
     ],
-    "fabric": "Dokuma kumaş",
+    "fabric": "Pamuklu denim",
     "collection": "party"
   },
   {
     "id": "1112",
-    "name": "Kargo şort",
+    "name": "Studio denim · Yıkamalı jean",
     "gender": "erkek",
-    "category": "sort",
+    "category": "denim",
     "brand": "pacific-republic",
     "price": 990,
     "before": 1190,
-    "color": "Kahverengi",
+    "color": "Gri",
     "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
     ],
     "images": [
-      "/img/b15.webp",
-      "/img/b15.webp#detay"
+      "/img/m11.webp",
+      "/img/m11.webp#detay"
     ],
-    "fabric": "Dokuma kumaş",
+    "fabric": "Pamuklu denim",
     "collection": "party"
   },
   {
-    "id": "1113",
-    "name": "Retro spor ayakkabı",
-    "gender": "erkek",
-    "category": "ayakkabi",
-    "brand": "pacific-republic",
-    "price": 1890,
-    "before": 0,
-    "color": "Beyaz",
-    "sizes": [
-      "40",
-      "41",
-      "42",
-      "43",
-      "44",
-      "45"
-    ],
-    "images": [
-      "/img/c0.webp",
-      "/img/c0.webp#detay"
-    ],
-    "fabric": "Kauçuk taban",
-    "collection": "gunluk"
-  },
-  {
     "id": "1114",
-    "name": "Bağcıklı sneaker",
+    "name": "Retro sneaker",
     "gender": "erkek",
     "category": "ayakkabi",
     "brand": "blue-studio",
     "price": 1990,
     "before": 0,
-    "color": "Lacivert",
+    "color": "Mavi",
     "sizes": [
       "40",
       "41",
@@ -2573,21 +2592,21 @@
       "45"
     ],
     "images": [
-      "/img/c1.webp",
-      "/img/c1.webp#detay"
+      "/img/p90-0.webp",
+      "/img/p90-1.webp"
     ],
     "fabric": "Kauçuk taban",
     "collection": "party"
   },
   {
     "id": "1115",
-    "name": "Koşu ayakkabısı",
+    "name": "Spor ayakkabı",
     "gender": "erkek",
     "category": "ayakkabi",
     "brand": "everyday",
     "price": 1890,
     "before": 2090,
-    "color": "Gri",
+    "color": "Beyaz",
     "sizes": [
       "40",
       "41",
@@ -2597,21 +2616,21 @@
       "45"
     ],
     "images": [
-      "/img/c2.webp",
-      "/img/c2.webp#detay"
+      "/img/p91-0.webp",
+      "/img/p91-1.webp"
     ],
     "fabric": "Kauçuk taban",
     "collection": "gunluk"
   },
   {
     "id": "1116",
-    "name": "Düz taban sneaker",
+    "name": "Bağcıklı sneaker",
     "gender": "erkek",
     "category": "ayakkabi",
     "brand": "nord",
     "price": 1890,
     "before": 0,
-    "color": "Siyah",
+    "color": "Ekru",
     "sizes": [
       "40",
       "41",
@@ -2621,34 +2640,15 @@
       "45"
     ],
     "images": [
-      "/img/c3.webp",
-      "/img/c3.webp#detay"
+      "/img/p92-0.webp",
+      "/img/p92-1.webp"
     ],
     "fabric": "Kauçuk taban",
     "collection": "gunluk"
   },
   {
-    "id": "1117",
-    "name": "Omuz çantası",
-    "gender": "erkek",
-    "category": "canta",
-    "brand": "nord",
-    "price": 1190,
-    "before": 0,
-    "color": "Siyah",
-    "sizes": [
-      "Tek"
-    ],
-    "images": [
-      "/img/c4.webp",
-      "/img/c4.webp#detay"
-    ],
-    "fabric": "Tekstil astar",
-    "collection": "party"
-  },
-  {
     "id": "1118",
-    "name": "Süet görünümlü çanta",
+    "name": "Kısa saplı çanta",
     "gender": "erkek",
     "category": "canta",
     "brand": "edition-91",
@@ -2659,189 +2659,75 @@
       "Tek"
     ],
     "images": [
-      "/img/c5.webp",
-      "/img/c5.webp#detay"
+      "/img/p173-0.webp",
+      "/img/p173-1.webp"
     ],
     "fabric": "Tekstil astar",
     "collection": "party"
   },
   {
     "id": "1119",
-    "name": "Mini çanta",
+    "name": "Mini sırt çantası",
     "gender": "erkek",
     "category": "canta",
     "brand": "district",
     "price": 1390,
     "before": 0,
-    "color": "Bordo",
+    "color": "Beyaz",
     "sizes": [
       "Tek"
     ],
     "images": [
-      "/img/c6.webp",
-      "/img/c6.webp#detay"
+      "/img/p175-0.webp",
+      "/img/p175-1.webp"
     ],
     "fabric": "Tekstil astar",
     "collection": "party"
   },
   {
     "id": "1120",
-    "name": "Kanvas çanta",
+    "name": "Kapaklı çanta",
     "gender": "erkek",
     "category": "canta",
     "brand": "aero",
     "price": 1190,
     "before": 0,
-    "color": "Ekru",
+    "color": "Siyah",
     "sizes": [
       "Tek"
     ],
     "images": [
-      "/img/c7.webp",
-      "/img/c7.webp#detay"
+      "/img/p176-0.webp",
+      "/img/p176-1.webp"
     ],
     "fabric": "Tekstil astar",
     "collection": "party"
   },
   {
     "id": "1121",
-    "name": "Yıkamalı şapka",
+    "name": "Klasik kol saati",
     "gender": "erkek",
-    "category": "sapka",
+    "category": "saat",
     "brand": "aero",
     "price": 390,
     "before": 590,
-    "color": "Gri",
-    "sizes": [
-      "Tek"
-    ],
-    "images": [
-      "/img/c8.webp",
-      "/img/c8.webp#detay"
-    ],
-    "fabric": "Pamuklu kanvas",
-    "collection": "gunluk"
-  },
-  {
-    "id": "1122",
-    "name": "Basic şapka",
-    "gender": "erkek",
-    "category": "sapka",
-    "brand": "stwd",
-    "price": 690,
-    "before": 0,
-    "color": "Lacivert",
-    "sizes": [
-      "Tek"
-    ],
-    "images": [
-      "/img/c9.webp",
-      "/img/c9.webp#detay"
-    ],
-    "fabric": "Pamuklu kanvas",
-    "collection": "party"
-  },
-  {
-    "id": "1123",
-    "name": "Spor şapka",
-    "gender": "erkek",
-    "category": "sapka",
-    "brand": "pacific-republic",
-    "price": 790,
-    "before": 0,
-    "color": "Kırmızı",
-    "sizes": [
-      "Tek"
-    ],
-    "images": [
-      "/img/c10.webp",
-      "/img/c10.webp#detay"
-    ],
-    "fabric": "Pamuklu kanvas",
-    "collection": "gunluk"
-  },
-  {
-    "id": "1124",
-    "name": "Pamuklu şapka",
-    "gender": "erkek",
-    "category": "sapka",
-    "brand": "blue-studio",
-    "price": 390,
-    "before": 590,
-    "color": "Ekru",
-    "sizes": [
-      "Tek"
-    ],
-    "images": [
-      "/img/c11.webp",
-      "/img/c11.webp#detay"
-    ],
-    "fabric": "Pamuklu kanvas",
-    "collection": "gunluk"
-  },
-  {
-    "id": "1125",
-    "name": "Spor güneş gözlüğü",
-    "gender": "erkek",
-    "category": "gozluk",
-    "brand": "blue-studio",
-    "price": 690,
-    "before": 0,
-    "color": "Siyah",
-    "sizes": [
-      "Tek"
-    ],
-    "images": [
-      "/img/c12.webp",
-      "/img/c12.webp#detay"
-    ],
-    "fabric": "Hafif çerçeve",
-    "collection": "party"
-  },
-  {
-    "id": "1126",
-    "name": "Pilot güneş gözlüğü",
-    "gender": "erkek",
-    "category": "gozluk",
-    "brand": "everyday",
-    "price": 790,
-    "before": 0,
     "color": "Kahverengi",
     "sizes": [
       "Tek"
     ],
     "images": [
-      "/img/c13.webp",
-      "/img/c13.webp#detay"
+      "/img/p93-0.webp",
+      "/img/p93-1.webp"
     ],
-    "fabric": "Hafif çerçeve",
-    "collection": "party"
+    "fabric": "Metal kasa",
+    "collection": "gunluk"
   },
   {
-    "id": "1127",
-    "name": "Dikdörtgen güneş gözlüğü",
+    "id": "1122",
+    "name": "Kronograf saat",
     "gender": "erkek",
-    "category": "gozluk",
-    "brand": "nord",
-    "price": 690,
-    "before": 890,
-    "color": "Siyah",
-    "sizes": [
-      "Tek"
-    ],
-    "images": [
-      "/img/c14.webp",
-      "/img/c14.webp#detay"
-    ],
-    "fabric": "Hafif çerçeve",
-    "collection": "party"
-  },
-  {
-    "id": "1128",
-    "name": "Oval güneş gözlüğü",
-    "gender": "erkek",
-    "category": "gozluk",
-    "brand": "edition-91",
+    "category": "saat",
+    "brand": "stwd",
     "price": 690,
     "before": 0,
     "color": "Gümüş",
@@ -2849,8 +2735,122 @@
       "Tek"
     ],
     "images": [
-      "/img/c15.webp",
-      "/img/c15.webp#detay"
+      "/img/p94-0.webp",
+      "/img/p94-1.webp"
+    ],
+    "fabric": "Metal kasa",
+    "collection": "party"
+  },
+  {
+    "id": "1123",
+    "name": "Metal kol saati",
+    "gender": "erkek",
+    "category": "saat",
+    "brand": "pacific-republic",
+    "price": 790,
+    "before": 0,
+    "color": "Altın",
+    "sizes": [
+      "Tek"
+    ],
+    "images": [
+      "/img/p193-0.webp",
+      "/img/p193-1.webp"
+    ],
+    "fabric": "Metal kasa",
+    "collection": "gunluk"
+  },
+  {
+    "id": "1124",
+    "name": "Minimal saat",
+    "gender": "erkek",
+    "category": "saat",
+    "brand": "blue-studio",
+    "price": 390,
+    "before": 590,
+    "color": "Gümüş",
+    "sizes": [
+      "Tek"
+    ],
+    "images": [
+      "/img/p194-0.webp",
+      "/img/p194-1.webp"
+    ],
+    "fabric": "Metal kasa",
+    "collection": "gunluk"
+  },
+  {
+    "id": "1125",
+    "name": "Pilot güneş gözlüğü",
+    "gender": "erkek",
+    "category": "gozluk",
+    "brand": "blue-studio",
+    "price": 690,
+    "before": 0,
+    "color": "Siyah",
+    "sizes": [
+      "Tek"
+    ],
+    "images": [
+      "/img/p154-0.webp",
+      "/img/p154-1.webp"
+    ],
+    "fabric": "Hafif çerçeve",
+    "collection": "party"
+  },
+  {
+    "id": "1126",
+    "name": "Yuvarlak güneş gözlüğü",
+    "gender": "erkek",
+    "category": "gozluk",
+    "brand": "everyday",
+    "price": 790,
+    "before": 0,
+    "color": "Mavi",
+    "sizes": [
+      "Tek"
+    ],
+    "images": [
+      "/img/p155-0.webp",
+      "/img/p155-1.webp"
+    ],
+    "fabric": "Hafif çerçeve",
+    "collection": "party"
+  },
+  {
+    "id": "1127",
+    "name": "Renkli camlı gözlük",
+    "gender": "erkek",
+    "category": "gozluk",
+    "brand": "nord",
+    "price": 690,
+    "before": 890,
+    "color": "Yeşil",
+    "sizes": [
+      "Tek"
+    ],
+    "images": [
+      "/img/p156-0.webp",
+      "/img/p156-1.webp"
+    ],
+    "fabric": "Hafif çerçeve",
+    "collection": "party"
+  },
+  {
+    "id": "1128",
+    "name": "Geometrik gözlük",
+    "gender": "erkek",
+    "category": "gozluk",
+    "brand": "edition-91",
+    "price": 690,
+    "before": 0,
+    "color": "Ekru",
+    "sizes": [
+      "Tek"
+    ],
+    "images": [
+      "/img/p158-0.webp",
+      "/img/p158-1.webp"
     ],
     "fabric": "Hafif çerçeve",
     "collection": "party"

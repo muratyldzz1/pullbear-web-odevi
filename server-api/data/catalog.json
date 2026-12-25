@@ -21,24 +21,24 @@
       "name": "Gömlek | Bluz"
     },
     {
-      "slug": "triko",
-      "name": "Kazak | Hırka"
+      "slug": "basic",
+      "name": "Basic"
     },
     {
       "slug": "elbise",
       "name": "Elbise"
     },
     {
-      "slug": "etek",
-      "name": "Etek"
+      "slug": "gece",
+      "name": "Gece elbiseleri"
     },
     {
       "slug": "pantolon",
       "name": "Pantolonlar"
     },
     {
-      "slug": "sort",
-      "name": "Şort"
+      "slug": "denim",
+      "name": "Denim koleksiyonu"
     },
     {
       "slug": "ayakkabi",
@@ -49,8 +49,8 @@
       "name": "Çantalar"
     },
     {
-      "slug": "sapka",
-      "name": "Şapka"
+      "slug": "saat",
+      "name": "Saat"
     },
     {
       "slug": "gozluk",
