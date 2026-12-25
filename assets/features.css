@@ -275,3 +275,133 @@
     padding: 18px;
   }
 }
+
+.paper-background {
+  background: #ededed;
+  padding: 18px 12px 54px;
+}
+.paper-background nav {
+  max-width: 794px;
+  margin: 0 auto 16px;
+  font-size: 13px;
+}
+.policy-paper {
+  background: white;
+  max-width: 794px;
+  min-height: min(1123px, 130vw);
+  padding: 92px 95px;
+  margin: auto;
+  font:
+    14px/1.4 Arial,
+    sans-serif;
+  position: relative;
+  box-shadow: 0 1px 4px #0002;
+}
+.policy-paper footer {
+  position: absolute;
+  bottom: 28px;
+  right: 9%;
+  color: #555;
+  font:
+    11px Arial,
+    sans-serif;
+}
+.policy-paper h1,
+.policy-paper h2,
+.policy-paper h3 {
+  font: inherit;
+  font-weight: bold;
+  margin: 0 0 10px;
+  letter-spacing: 0;
+}
+.policy-paper h1 {
+  text-align: center;
+  margin-bottom: 26px;
+}
+.policy-paper h2 {
+  margin-top: 22px;
+}
+.policy-paper p {
+  line-height: 1.4;
+  margin: 8px 0 18px;
+  text-align: justify;
+}
+.policy-paper.terms,
+.policy-paper.ai {
+  font:
+    16px/1.35 'Times New Roman',
+    serif;
+}
+.policy-paper.terms :is(h1, h2),
+.policy-paper.cookies h2,
+.policy-paper.privacy :is(h1, h2, b) {
+  text-transform: uppercase;
+}
+.policy-paper.ai h1 {
+  text-align: left;
+  margin: 0 0 8px;
+}
+.policy-paper.cookies h3 {
+  text-decoration: underline;
+}
+.policy-paper table {
+  border-collapse: collapse;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.policy-paper :is(td, th) {
+  padding: 10px;
+  border: 1px solid #777;
+  text-align: left;
+}
+.policy-paper.privacy h1 {
+  font-size: 29px;
+  text-decoration: underline;
+  margin-bottom: 80px;
+}
+.policy-paper.privacy h2 {
+  font-size: 23px;
+  text-align: center;
+  border-block: 2px solid;
+  padding: 4px;
+}
+.policy-paper.privacy li {
+  padding: 8px;
+}
+.policy-paper.privacy ol {
+  border-bottom: 2px solid;
+  padding: 10px 0 28px 24px;
+}
+.policy-paper.privacy b {
+  font-size: 18px;
+}
+@media (max-width: 700px) {
+  .policy-paper {
+    padding: 36px 20px 80px;
+  }
+  .policy-paper.privacy h1 {
+    font-size: 22px;
+    margin-bottom: 45px;
+  }
+  .policy-paper.privacy h2 {
+    font-size: 18px;
+  }
+  .policy-paper :is(td, th) {
+    padding: 5px;
+  }
+  .policy-paper p {
+    text-align: left;
+  }
+}
+@media print {
+  body:has(.policy-paper) :is(header, footer, nav, .tools, .skip, .toast, .btn, .country-hint) {
+    display: none !important;
+  }
+  .paper-background,
+  .policy-paper {
+    padding: 0;
+    box-shadow: none;
+    background: white;
+    min-height: 0;
+  }
+}

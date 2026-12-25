@@ -1,20 +1,30 @@
 <script setup lang="ts">
-useMeta('Yapay zekâ kullanımı', 'Ders uygulamasındaki model görsellerinin nasıl hazırlandığını öğren.')
+useMeta('Yapay zekâ kullanımı', 'Ders uygulamasının yapay zekâ kullanımı belgesi.')
+
+function printPage() {
+  window.print()
+}
 </script>
 <template>
-  <article class="info narrow">
-    <PbTitle>Yapay zekâ kullanımı</PbTitle>
-    <p>
-      Bu web programlama ödevinde arayüz kodu, testler ve örnek katalog hazırlanırken yapay zekâ desteği
-      kullanıldı.
-    </p>
-    <SectionFold title="Ürün görselleri"
-      >Önceki taslaktaki yapay zekâ görselleri, ders sürümünde Unsplash fotoğraflarıyla değiştirildi.
-      Stil önerisi etiketli ikinci kareler farklı çekimlerden gelir. Ürün ve fotoğraf kaynakları proje
-      klasöründe listelenmiştir.</SectionFold
-    ><SectionFold title="Ürün bilgileri"
-      >Örnek ölçüler, fiyatlar, stoklar ve siparişler eğitim amacı taşır. Bir satış teklifi
-      oluşturmaz.</SectionFold
-    ><PbLink to="/hakkimizda">Proje hakkında</PbLink>
-  </article>
+  <div class="paper-background">
+    <nav class="between">
+      <PbLink to="/yardim">Yardım merkezi</PbLink
+      ><button class="under" @click="printPage">Yazdır / PDF kaydet</button>
+    </nav>
+    <article class="policy-paper ai">
+      <h1>Yapay zekâ kullanımı</h1>
+      <p>
+        Bu ders projesinde arayüzün hazırlanması, katalog bilgilerinin düzenlenmesi ve testler için yapay
+        zekâ desteği kullanıldı. Yapılan işlemler proje günlüğünde açıklanıyor.
+      </p>
+      <h2>Ürün görselleri</h2>
+      <p>
+        Ders sürümünde ilk taslaktaki üretilmiş görsellerin yerini fotoğraflar aldı. Stil önerisi
+        etiketi, aynı ürünün başka açıdan çekimi yerine farklı bir çekimi gösterir. Kaynak listesi proje
+        klasöründedir. Fiyat, stok ve beden bilgileri örnektir.
+      </p>
+      <PbLink to="/hakkimizda">Proje hakkında</PbLink>
+      <footer>Ders projesi · 1</footer>
+    </article>
+  </div>
 </template>
