@@ -1,0 +1,34 @@
+# Yapay zekâ kullanım günlüğü
+
+**25 Aralık 2026 · Web Programlama**
+
+Araçlar arasında Codex, görsel üretimi, PDF metin çıkarımı, tarayıcı, Git, Nuxt derleyicisi, Vitest, Firebase Emulator Suite, ReportLab ve FFmpeg yer aldı. Aşağıdaki görevler aynı konuşmadaki isteklerin alt adımlarıdır. Bağımsız öğrenci istemleri olarak sayılmamalıdır.
+
+### İstemler ve kararlar
+
+Öğrenci Pull&Bear sitesini ders projesi için seçti. “pull and bear sıtesının bırebır aynısı olsun”, “modellerde dırekt pull and bear sıtesındekı modeller olsun” ve “hocanın pdf de yazdıgı herseyı dıkkate sl lutfen” taleplerini iletti. Bu nedenle site görünümü karşılaştırıldı. Teslim uygulamasında örnek veri ve görseller kullanıldı. Hedefe ait ekran görüntüleri demo videosunda karşılaştırma amacıyla yer aldı.
+
+### Çalışma kayıtları
+
+| No | Araç ve alt görev | Değerlendirme ve düzeltme |
+|---|---|---|
+| 01 | Codex ve PDF okuyucu ile belgedeki sayı ve teslim koşullarını çıkar. | Yalnızca vitrin yeterli değildi. Ödeme adımları, kullanıcı ekranları, hata durumları ve belgeler plana alındı. |
+| 02 | Tarayıcıda hedefin kadın, erkek ve yeni ürünler ekranlarını karşılaştır. | Açılış ile liste başlığının farklı davrandığı görüldü. Vitrinlerde duyuru bandı kaldırıldı. |
+| 03 | Görsel üretim aracıyla açık havada iki farklı moda portresi ve nötr stüdyo çekimleri hazırla. | Dar fotoğrafların liste kırpımı yüzleri kesiyordu. Dikey odak konumu düzeltildi. Genel katalogda örnek ürün resimleri de kullanıldı. |
+| 04 | Codex ile JSON kataloğu ve ortak veri tiplerini oluştur. | 128 ürün, 14 kategori ve 8 marka eşleşti. Görsellerin varlığı ve kimliklerin benzersizliği betikle kontrol edildi. |
+| 05 | Express ile filtreleme, arama, sıralama ve sayfalama kur. | Türkçe i ve ı farkı aramayı etkilediği için normalleştirme eklendi. Hatalı sıralama, sayfa ve tekrarlı parametreler 400 ile sınandı. |
+| 06 | Arayüzü Atomic Design katmanlarına böl. | Vue derleyicisiyle 89 dosya denetlendi. Alt katmanlarda doğrudan store ve ağ kullanımı için ek kontrol yazıldı. |
+| 07 | Pinia misafir sepeti ve üyelik geçişini yönet. | Aynı ürünün farklı bedenleri ayrı kalmalı. Kimlik ile beden birlikte anahtar oldu. Adet sınırı ve iki indirim eşiği Vitest ile sınandı. |
+| 08 | Ödeme için adres, kargo, örnek yöntem ve kullanıcı onayını doğrula. | Boş formlar tarayıcıda denendi. 3.780 TL sepet ve hızlı kargo için son toplam 3.690 TL çıktı. Başarısız yazımda sepet geri yükleniyor. |
+| 09 | Firebase Auth ve Firestore bağlantısını yerelde dene. | Altı koleksiyona örnek belgeler yazıldı. Başka UID ve oturumsuz okuma reddedildi. Yenileme sonrası PB10001 tarayıcıda görüldü. |
+| 10 | Tarayıcıda profil, yorum ve adres penceresini incele. | Adres kartı CSS sınıfı çekmeceyi etkiliyordu. Pencere için ayrı sınıf tanımlandı. |
+| 11 | Oturum açıkken doğrudan ürün bağlantısını yenile. | Sunucu giriş düğmesi üretirken istemci yorum formunu açıyordu. SSR oturumu bağlanma sonrasına alındı ve kişisel yorum bölümü ClientOnly ile ayrıldı. Son üretim ekranında uyarı görülmedi. |
+| 12 | Telefon, tablet ve masaüstünde ürün listesini dene. | Tablet üç sütun gösterirken düğme dört yazıyordu. Düğme etiketi de kırılım kurallarına bağlandı. |
+| 13 | PDF sayısal eşiklerini kaynakla karşılaştır. | İlk kontrolde beş composable vardı. Ürün ve benzer ürün istekleri useProduct içinde toplandı. Son kontrolde altı composable bulundu. |
+| 14 | Temiz Git kopyasından npm install, generate ve build çalıştır. | Büyük istemci dosyası uyarısı üzerine Firebase Auth ve Firestore modülleri bölündü. Tekrar derlendiğinde uyarı kalktı. |
+| 15 | README ile üretim HTML'ini karşılaştır. | check-render betiği farklı rota örnekleriyle 10 SSR, 8 SSG, 14 CSR sayfasını, genel sayfalarda meta alanlarını ve 404'ü doğruladı. |
+| 16 | ReportLab ve FFmpeg ile kısa rapor ve karşılaştırmalı demo hazırla. | Demo, tarayıcı görüntülerinden Türkçe açıklamalarla oluşturuldu. Süresi 3 dakika 12 saniye. Gerçek ödeme veya mağaza hesabı kullanılmadı. |
+
+### Öğrencinin incelemesi
+
+Yukarıdaki kod düzeltmeleri Codex tarafından yapıldı. Öğrencinin elle yaptığı kod değişikliği veya bağımsız doğrulama bu oturumda bildirilmedi. Kendi denemelerinizden sonra bu bölüme tarih, dosya, tespit, değişiklik ve sonuç ekleyin. Hedef site onayı ve sözlü savunma henüz doğrulanmadı.

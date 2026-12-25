@@ -1,0 +1,30 @@
+# Sözlü savunma için uygulamalı çalışma
+
+Projeyi açın ve bir ürünü aramadan sipariş kaydına kadar izleyin. Her durakta ilgili kodu gösterip sonucu tarayıcıda kontrol edin.
+
+## Bir ürünün izlediği yol
+
+1. `components/organisms/SearchPanel.vue` ve `composables/useDelay.ts` üzerinden önerilerin nasıl geciktirildiğini bulun. Hızlı yazıldığında eski zamanlayıcının hangi satırda temizlendiğini gösterin.
+2. `pages/arama.vue` sorguyu `useListing` ile okur. `server-api/catalog.ts` içindeki Türkçe normalleştirmeyi, filtreleri ve fiyat sıralamasını açıklayın. Sayfalama sıralamadan önce yapılsaydı ürünlerin hangi sırada görüneceğini düşünün.
+3. `pages/urun/[id].vue` içindeki rota kimliğini ve `useProduct` içindeki anahtarı gösterin. SSR ile gelen ürün ile tarayıcıda açılan kişisel yorum alanının farkını anlatın.
+4. `ProductBuy` seçili bedeni `stores/cart.ts` dosyasına geçirir. `utils/basket.ts` içinde aynı ürünün 36 ve 38 bedenlerinin neden iki satır olduğunu açıklayın. İki tane 1.890 TL'lik ürünle indirimi elle hesaplayın.
+5. `middleware/auth.ts` oturum açıldıktan sonra dönülecek adresi verir. `middleware/cart.ts` boş sepeti ve sıra dışı ödeme adımlarını engeller. Yeni bir gizli pencerede doğrudan `/odeme/odeme` açın.
+6. `composables/useCheckout.ts` sipariş anındaki ürün ve adres bilgilerini alır. Kayıt başarısız olursa yapılan değişikliklerin nasıl geri alındığını gösterin. `utils/cloud.ts` içindeki writeBatch çağrısını bulun.
+7. `firestore.rules` dosyasında oturum UID'si ile belge kimliğinin karşılaştırıldığı satırı gösterin. Yalnızca yönlendirme kontrolü yapılsaydı başka birinin verisini kim koruyacaktı?
+
+## Sık sorulan teknik sorular
+
+- **Neden dört layout var?** Mağaza, sade hesap girişi, ödeme özeti ve sol menülü profil farklı ortak iskeletlere ihtiyaç duyuyor. Veri yükleme iskeletin dışında kalıyor.
+- **Atomic Design sınırı nerede?** PbInput alanı çizer. FormField etiket ve hata mesajını birleştirir. AuthForm doğrulamayı ve oturumu yönetir. Giriş rotası layout ve middleware seçer.
+- **SSR, SSG ve CSR nasıl ayırt edilir?** Ürün başlığı istek sırasında HTML'e yazılır. Yardım dosyası derleme sırasında oluşur. Kişisel sepet ise tarayıcıda yüklendikten sonra görünür. Üretim çıktısında `node scripts/check-render.mjs` ile denetlenebilir.
+- **Firebase kapalıyken ne olur?** Yerel deneme modu devreye girer. Kişisel veriler bu tarayıcıda kalır. Firebase deneyi için README'deki ayrı komut kullanılır. Ortak örnek parola üretim kimlik doğrulaması sağlamaz.
+- **Hangi hatayı yakaladın?** Oturum açıkken ürün yenilemesinde sunucu ve istemci farklı yorum alanları oluşturuyordu. ClientOnly kullanılan kısmı ve firebase.client eklentisindeki ilk yükleme zamanını gösterin.
+
+## Canlı değişiklik alıştırmaları
+
+- Arama gecikmesini 220 ms'den 400 ms'ye çıkarın. Hızlı yazıp önerileri zamanlayın.
+- Adet sınırını dokuzdan beşe düşürmek için hem satır birleştirme hem adet değiştirme kodunu inceleyin. İlgili testi yeni sınırla güncelleyip `npm test` çalıştırın.
+- Hızlı kargo bedelini değiştirmek için mağaza fiyat hesabını ve kargo seçeneğinin metnini birlikte inceleyin. Tek bir sabitten okumayı deneyin.
+- Yeni kategori eklemek için katalog ve ürün JSON dosyalarında aynı slug değerini kullanın. Ardından `npm run check:structure` ve `npm run check:api` çalıştırın.
+
+Bunlar çalışma alıştırmalarıdır. Teslim öncesinde yalnızca gerçekten denediğiniz adımları kendi sözcüklerinizle AI-LOG.md dosyasına ekleyin.
