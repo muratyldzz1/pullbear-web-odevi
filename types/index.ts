@@ -33,6 +33,7 @@ export interface Product {
   collection: string
 }
 export interface ProductPage {
+  availableCategories: string[]
   items: Product[]
   total: number
   pages: number

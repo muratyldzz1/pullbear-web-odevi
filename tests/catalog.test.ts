@@ -41,3 +41,12 @@ it('fiyat, kumaş ve kampanya filtrelerini sayfalamadan önce uygular', () => {
   expect(list(items, { material: 'denim' }).items.every((p) => p.fabric.includes('denim'))).toBe(true)
   expect(list(items, { max: '0' }).total).toBe(0)
 })
+
+it('marka sekmeleri sayfalama ve seçilen kategoriden bağımsız kalır', () => {
+  const all = list(items, { brand: 'stwd', limit: '1' })
+  const category = all.items[0].category
+  const selected = list(items, { brand: 'stwd', category })
+  expect(all.availableCategories.length).toBeGreaterThan(1)
+  expect(selected.availableCategories).toEqual(all.availableCategories)
+  expect(selected.items.every((p) => p.category === category && p.brand === 'stwd')).toBe(true)
+})
