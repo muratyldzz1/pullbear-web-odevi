@@ -3,14 +3,43 @@ import type { ProductPage } from '~/types'
 const ui = useUiStore(),
   cart = useCartStore(),
   fav = useFavoritesStore(),
+  auth = useAuthStore(),
   tab = ref(0),
   editing = ref(false)
+const { groups, selected, name, warning, current, visible, save, toggle, discard } = useWishLists()
+const action = ref<'' | 'new' | 'rename' | 'edit' | 'remove'>('')
+const sheet = ref<HTMLDialogElement>()
+function openSheet(mode: typeof action.value) {
+  action.value = mode
+  name.value = mode === 'rename' ? current.value?.name || '' : ''
+  warning.value = ''
+  nextTick(() => {
+    sheet.value?.showModal()
+    sheet.value?.querySelector('input')?.focus()
+  })
+}
+function finish() {
+  sheet.value?.close()
+  action.value = ''
+}
 const { data, status, refresh } = useFetch<ProductPage>('/products', {
   baseURL: useRuntimeConfig().public.apiBase,
-  query: { gender: ui.gender, limit: 6 },
+  query: { gender: ui.gender, limit: 12 },
   server: false,
 })
-const empty = computed(() => (tab.value ? !fav.items.length : !cart.items.length))
+const empty = computed(() => (tab.value ? !visible.value.length : !cart.items.length))
+function switchTab(i: number) {
+  tab.value = i
+  editing.value = false
+}
+function moveToLogin() {
+  finish()
+  ui.open('login')
+}
+function removeList() {
+  discard()
+  finish()
+}
 </script>
 <template>
   <div class="bag-tabs">
@@ -19,7 +48,7 @@ const empty = computed(() => (tab.value ? !fav.items.length : !cart.items.length
         v-for="(label, i) in ['Sepet', 'İstek listesi']"
         :key="label"
         :aria-pressed="i === tab"
-        @click="tab = i"
+        @click="switchTab(i)"
       >
         {{ label }}
       </button>
@@ -35,8 +64,19 @@ const empty = computed(() => (tab.value ? !fav.items.length : !cart.items.length
       </button>
       <button aria-label="Kapat" @click="ui.open('')"><PbIcon name="X" :size="19" /></button>
     </nav>
+    <div v-if="tab" class="wish-head between">
+      <select v-if="groups.length" v-model="selected" aria-label="İstek listesi seç">
+        <option :value="-1">Favorilerim</option>
+        <option v-for="(g, i) in groups" :key="g.name" :value="i">{{ g.name }}</option>
+      </select>
+      <b v-else>Favorilerim</b>
+      <button class="wish-new" aria-label="Yeni liste oluştur" @click="openSheet('new')">
+        <PbIcon name="Plus" :size="15" />
+      </button>
+    </div>
+    <p v-if="warning && !action" role="alert">{{ warning }}</p>
     <section v-if="empty" class="empty-bag">
-      <b>{{ tab ? 'İstek listen boş' : 'Sepetin boş' }}</b>
+      <b>{{ tab ? 'Bu liste boş' : 'Sepetin boş' }}</b>
       <p>
         {{
           tab
@@ -46,7 +86,7 @@ const empty = computed(() => (tab.value ? !fav.items.length : !cart.items.length
       </p>
     </section>
     <section v-else-if="tab">
-      <div v-for="p in fav.items" :key="p.id" class="suggest-line">
+      <div v-for="p in visible" :key="p.id" class="suggest-line">
         <NuxtLink :to="'/urun/' + p.id"><PbImage :src="p.images[0]" :alt="p.name" /></NuxtLink
         ><span
           >{{ p.name }}<br /><PbPrice :price="p.price" /><br /><button
@@ -55,7 +95,7 @@ const empty = computed(() => (tab.value ? !fav.items.length : !cart.items.length
           >
             Beden seç
           </button></span
-        ><FavoriteButton active @click="fav.toggle(p)" />
+        ><FavoriteButton active @click="toggle(p)" />
       </div>
       <NuxtLink class="btn" to="/favoriler">İstek listesini aç</NuxtLink>
     </section>
@@ -73,11 +113,118 @@ const empty = computed(() => (tab.value ? !fav.items.length : !cart.items.length
         :failed="status === 'error'"
         :empty="!data?.items.length"
         @retry="refresh()"
-        ><div class="bag-row">
-          <NuxtLink v-for="p in data?.items" :key="p.id" :to="'/urun/' + p.id"
-            ><PbImage :src="p.images[0]" :alt="p.name" />{{ p.name }}<br /><PbPrice :price="p.price"
-          /></NuxtLink></div
-      ></ContentState>
+        ><ProductPicks
+          :items="data?.items || []"
+          :mode="tab ? 'favorites' : 'cart'"
+          :saved="visible.map((p) => p.id)"
+          @save="toggle"
+      /></ContentState>
     </section>
+    <div class="wish-foot" v-if="tab">
+      <PbButton outline @click="openSheet('edit')">Listeyi düzenle</PbButton>
+    </div>
+    <dialog class="wish-sheet" ref="sheet" aria-label="İstek listesi işlemleri" @cancel.prevent="finish">
+      <template v-if="!auth.user && action === 'new'">
+        <h2>Yeni liste oluştur</h2>
+        <p>Favorilerini farklı listelerde düzenlemek için hesabına gir veya kaydol.</p>
+        <PbButton @click="moveToLogin">Hesabına gir</PbButton
+        ><NuxtLink class="btn outline" to="/kayit" @click="finish">Hesap oluştur</NuxtLink>
+      </template>
+      <template v-else-if="action === 'remove'">
+        <h2>Liste silinsin mi?</h2>
+        <p>Ürünler Favorilerim içinde kalacak.</p>
+        <PbButton @click="removeList">Listeyi sil</PbButton>
+      </template>
+      <template v-else-if="action === 'edit'">
+        <h2>{{ current?.name || 'Favorilerim' }}</h2>
+        <p v-if="!fav.items.length">Bir ürünü kaydetmek için kalp simgesini kullan.</p>
+        <p v-else>
+          {{
+            current ? 'Bu liste için ürün seç.' : 'Ürünü tüm listelerden çıkarmak için kalbine dokun.'
+          }}
+        </p>
+        <div v-for="p in fav.items" :key="p.id" class="between wish-edit">
+          <span>{{ p.name }}</span><FavoriteButton
+            :active="visible.some((x) => x.id === p.id)"
+            @click="toggle(p)"
+          />
+        </div>
+        <PbButton v-if="current" outline @click="openSheet('rename')">Adı değiştir</PbButton>
+        <PbButton v-if="current" outline @click="openSheet('remove')">Listeyi sil</PbButton>
+        <PbButton v-else outline @click="openSheet('new')">Yeni liste oluştur</PbButton>
+      </template>
+      <form v-else-if="action" @submit.prevent="save(action === 'rename') && finish()">
+        <h2>{{ action === 'new' ? 'Yeni liste oluştur' : 'Adı değiştir' }}</h2>
+        <p>Ek listeler bu cihazda saklanır.</p>
+        <FormField v-model="name" label="Liste adı" :error="warning" /><PbButton>Kaydet</PbButton>
+      </form>
+      <button class="under" @click="finish">Geri dön</button>
+    </dialog>
   </div>
 </template>
+
+<style scoped>
+.wish-head {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.wish-head select {
+  max-width: 80%;
+  height: 34px;
+  border: 0;
+  padding: 0;
+  font-weight: bold;
+}
+.wish-new {
+  border-radius: 50%;
+  border: 1px solid #333;
+  display: grid;
+  place-items: center;
+  height: 27px;
+  width: 27px;
+}
+.wish-foot {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  margin: 0 -16px;
+  padding: 16px;
+  box-shadow: 0 -1px #ddd;
+}
+.wish-foot .btn {
+  margin: 0;
+  min-height: 40px;
+}
+.wish-sheet {
+  padding: 26px 20px;
+  margin: auto 16px 16px auto;
+  max-height: 75dvh;
+  width: 375px;
+  max-width: 100%;
+  border: 1px solid #222;
+  text-align: center;
+}
+.wish-sheet::backdrop {
+  background: #0004;
+}
+.wish-sheet p {
+  margin: 15px 0;
+}
+.wish-sheet .under {
+  margin: 18px 0 2px;
+}
+.wish-sheet form {
+  text-align: left;
+}
+.wish-edit {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+@media (max-width: 740px) {
+  .wish-sheet {
+    margin: auto 0 0;
+    width: 100%;
+  }
+}
+</style>

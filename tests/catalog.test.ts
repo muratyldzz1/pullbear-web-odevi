@@ -50,3 +50,25 @@ it('marka sekmeleri sayfalama ve seçilen kategoriden bağımsız kalır', () =>
   expect(selected.availableCategories).toEqual(all.availableCategories)
   expect(selected.items.every((p) => p.category === category && p.brand === 'stwd')).toBe(true)
 })
+
+it('STWD vitrininde koleksiyon ürününü öne alır, sıralama seçimine öncelik verir', () => {
+  const base = { ...items[0], brand: 'stwd', gender: 'erkek' as const }
+  const input = [
+    { ...base, name: 'Basic', price: 100 },
+    { ...base, name: 'STWD triko', price: 200 },
+  ]
+  expect(list(input, { brand: 'stwd', limit: '1' }).items[0].name).toBe('STWD triko')
+  expect(list(input, { brand: 'stwd', sort: 'asc' }).items[0].price).toBe(100)
+  expect(input[0].name).toBe('Basic')
+})
+
+it('İstanbul saatinde gece yarısını ve şube stoklarını tutarlı gösterir', async () => {
+  const { branchWeek, branchSlug, demoStock } = await import('../utils/branch')
+  const store = { name: 'İstinye', area: 'Sarıyer', city: 'İstanbul', hours: '10.00 – 22.00' }
+  expect(branchSlug(store)).toBe('istinye')
+  const dates = branchWeek(new Date('2026-12-31T21:01:00Z'))
+  expect(dates[0]).toContain('1 Ocak')
+  expect(new Set(dates).size).toBe(7)
+  expect(demoStock(0, items[0], 'olmayan')).toBe(false)
+  expect([0, 1, 2].filter((i) => demoStock(i, items[0], items[0].sizes[0]))).toHaveLength(2)
+})

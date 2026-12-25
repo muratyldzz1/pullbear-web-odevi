@@ -28,6 +28,7 @@ export interface Product {
   color: string
   sizes: string[]
   images: string[]
+  styling?: boolean
   alternate?: { id: string; color: string; swatch: string }
   fabric: string
   collection: string
@@ -121,3 +122,8 @@ export type Panel =
   | 'access'
   | 'country'
   | ''
+
+export interface WishList {
+  name: string
+  ids: string[]
+}

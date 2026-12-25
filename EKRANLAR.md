@@ -10,6 +10,8 @@
 
 Ölçüm örnekleri masaüstünde 1130 × 720, telefonda 390 × 844. Masaüstünde ürün fotoğrafı, bilgi ve seçim alanları yan yana, telefonda fotoğraf ve satın alma sırası alt alta incelendi. Tablet kontrolü önceki sürümün liste düzenini de kapsar. Her sayfanın her cihaz ve her kullanıcı durumunda yan yana görüntüsü alınmadı.
 
+16 satırda hedefin ekranı veya ilgili bileşeni görüldü. 9 satırda kısmi karşılaştırma yapıldı. 12 satır yalnız yerel test içeriyor. Ayrıca 23 pencere ve ara durum aşağıda listeleniyor.
+
 ## 37 sayfa
 
 | No | Yerel rota | Karşılaştırma | İncelenen davranış ve fark |
@@ -18,12 +20,12 @@
 | 02 | /kadin | Görsel | [Kadın vitrini](https://www.pullandbear.com/tr/kadin-n6417), kolaj, yeni ürünler geçişi, seçim kartları ve bülten. Ders fotoğrafları farklı. |
 | 03 | /erkek | Görsel | [Erkek vitrini](https://www.pullandbear.com/tr/) üst görseli ve alt koleksiyonlar kontrol edildi. Canlı kampanya sırası değişebilir. |
 | 04 | /kategori/[slug] | Görsel | [Yeni ürünler](https://www.pullandbear.com/tr/kadin/yeni-urunler-n6491) için başlık, dört ve iki sütun, görünüm, filtre ve karttan ekleme. Ödevde sayfalama var. |
-| 05 | /arama | Kısmi | Arama alanı, öneriler, jean sonuçları ve sonuçsuz sorgu denendi. Sıralama yerel API'ye ait. |
+| 05 | /arama | Görsel | [Ürün listesi](https://www.pullandbear.com/tr/erkek/giyim/stwd-n7564) üstündeki aramadan jean arandı. Açılışta altı öneri sütunu, sonuçlarda beş sütun, telefonda iki sütun. Öneriler yerel veriden gelir. |
 | 06 | /urun/[id] | Görsel | [Etek örneğinde](https://www.pullandbear.com/tr/aynal%C4%B1-pullu-mini-etek-l07385385?cS=808&pelement=777458288) galeri, bilgi, seçenekler, ölçü, kargo ve mobil sıra incelendi. Hedefteki yedi kareye karşı ders kataloğunda en az iki fotoğraf var. |
 | 07 | /markalar | Yerel | Ders verisindeki sekiz markayı tek ekranda açan dizin. |
-| 08 | /marka/[slug] | Görsel | [STWD](https://www.pullandbear.com/tr/erkek/giyim/stwd-n7564) için özel başlık ve yatay kategori geçişleri. Diğer markalar aynı ızgarayı kullanır. |
+| 08 | /marka/[slug] | Görsel | [STWD](https://www.pullandbear.com/tr/erkek/giyim/stwd-n7564) için özel başlık ve yatay kategori geçişleri. Artı ve eksi ek kategorileri açıp kapatır. Diğer markalar aynı ızgarayı kullanır. |
 | 09 | /kampanya/[slug] | Görsel | [Kampanyalar](https://www.pullandbear.com/tr/kadin/kampanyalar-n6492) şeridi, eski fiyat, kırmızı indirim alanı ve ürün sayısı. Tutarlar ve kampanya kuralları örnektir. |
-| 10 | /magazalar | Kısmi | İl, ilçe ve şube araması. Şubeler örnektir. Canlı harita ve konum verisi kullanılmaz. |
+| 10 | /magazalar | Görsel | [İstinye mağaza detayı](https://www.pullandbear.com/tr/en/stores-locator/istanbul/istinye-s5382) İngilizce görünümünde bölümler, saatler ve harita sekmesi incelendi. Ödevde konum şematiktir, iletişim ve stoklar örnektir. |
 | 11 | /hakkimizda | Görsel | [Şirket](https://www.pullandbear.com/tr/page/company.html) düzeninde yarım sayfa görsel, solda büyük başlık, aşağıda tarihçe ve bilgi bağlantıları. Metin kısaltıldı. |
 | 12 | /yardim | Görsel | [SSS](https://www.pullandbear.com/tr/faqs.html) üstünde arama, sekiz kategori, fiş, iptal, iade ve takip bağlantıları. Soru havuzu örnektir. |
 | 13 | /hizmetler | Görsel | [Hizmetler](https://www.pullandbear.com/tr/page/services.html) ekranında iki sütun, hediye kartı ve bakım bölümleri. Örnek simgeler ve açıklamalar sınırlı. |
@@ -40,8 +42,8 @@
 | 24 | /giris | Görsel | [Oturum açma](https://www.pullandbear.com/tr/login.html) ekranında iki sütun ve e-posta adımı. Ödevin Firebase hesabı e-posta ve parola kullanır. QR, Apple, Google ve Facebook yalnızca görsel önizlemedir. |
 | 25 | /kayit | Yerel | Ad, e-posta, parola ve onay alanları. Hedefte yeni kullanıcı oluşturulmadı. |
 | 26 | /sifremi-unuttum | Yerel | Sıfırlama formu. Bulutta e-postanın alıcıya teslimi denenmedi. |
-| 27 | /favoriler | Kısmi | İstek listesi sekmesi ve bağımsız liste. Sepetten taşıma denendi. |
-| 28 | /sepet | Kısmi | Açılır sepetten tam sayfaya geçiş, adet, indirim, toplam ve satın alma düğmesi. Hedefte dolu sepet karşılaştırması sınırlı. |
+| 27 | /favoriler | Kısmi | Hedefin boş istek çekmecesi ve yeni liste giriş çağrısı görüldü. Bağımsız favoriler sayfası ve üyeye ait listeler yerelde hazırlandı. |
+| 28 | /sepet | Kısmi | Hedefin boş çekmecesi, kalem ve üç sütunlu önerileri incelendi. Açılır sepetten tam sayfaya geçiş, adet, indirim, toplam ve satın alma düğmesi. Hedefte dolu sepet karşılaştırması sınırlı. |
 | 29 | /odeme/adres | Yerel | Örnek adrese geçiş, adres ekleme ve düzenleme. Gerçek mağazaya adres iletilmedi. |
 | 30 | /odeme/kargo | Yerel | Standart, hızlı veya mağazadan teslim. Şube seçilene kadar ilerleme kapalı. |
 | 31 | /odeme/odeme | Yerel | Test kartı veya cüzdan, deneme kodu ve form kontrolü. Gerçek ödeme yok. |
@@ -67,6 +69,9 @@
 | Stok | Ürün bilgi alanı | Beden ve şube araması. Mağazadan canlı stok alınmaz. |
 | Mini sepet | Çanta simgesi | Boş sepet, öneriler, dolu sepet, kalemle düzenleme ve isteklere taşıma. |
 | İstek listesi | Çanta simgesinin ikinci sekmesi | Kalp, beden seç ve önizleme. |
+| Liste işlemleri | İstek listesi sekmesinin altı | Düzenleme, ad değiştirme ve silme. Ana favorilerdeki ürünler ek liste silindiğinde kalır. |
+| Yeni liste | Favorilerim yanındaki artı | Misafir için giriş çağrısı ve geri dönme. Üye için isim alanı. |
+| Mağaza bilgileri | [İstinye](http://127.0.0.1:3000/magazalar?sube=istinye) içindeki çalışma saatleri | Yedi gün, harita sekmesi, iletişim ve kapatma. |
 | Giriş | Ürün değerlendirmeleri | Ziyaretçiye form açılır. Üst hesap simgesi ayrı giriş sayfasına götürür. |
 | Adres | Hesap veya ödeme | Ekleme, düzenleme, eksik alan ve kapatma. |
 | Sipariş değişikliği | Sipariş detayı | İptal, iade ve vazgeç denendi. |

@@ -63,6 +63,14 @@ Beş görsel tablosundan 80 kare dışa aktarıldı. Ön ve ikinci fotoğraflar 
 
 **27 · Tarayıcı, PDF ve Codex.** Son karşılaştırmada çerez tercihleri ortada açılan, iki sütunlu bir pencereye dönüştürüldü. İade ve iptal bağlantıları oturum sonrasında uygun siparişleri gösteriyor. 37 rota ve 20 pencere veya durum EKRANLAR.md dosyasında listelendi. Rapor ve videodaki açıklamalar güncellendi. Video önceki geliştirme aşamalarından görüntüler de içerir.
 
+**28 · Codex ve tarayıcı.** “Bütün gerçek site ekranlarının birebir eşleşmesi” talebiyle STWD, arama, istek listesi ve şube bilgileri incelendi. Ek kategori simgesi filtre açıyordu. İkinci bir kategori satırı eklendi. Arama sonucundaki satır sayısı ve kutunun konumu yenilendi.
+
+**29 · Fotoğraf kaynakları ve Vitest.** “Görseller yapay zeka gözüküyor ve kaliteleri çok düşük” geri bildirimi 1002 üzerinden incelendi. İlk dosya yalnız 186 piksel genişliğindeydi. Ödev kuralına uygun örnek çekimler seçildi. Kaynaklar FOTOGRAFLAR.md içinde. Yeni fotoğraflarda 1080 piksel alt sınırı test edildi. Birbirinden farklı kombinler stil önerisi olarak işaretlendi.
+
+**30 · Nuxt ve Vue derleyicisi.** Boş çekmeceler, alt düzenleme düğmesi ve üyelik çağrısı eklendi. Tip denetimi geçmesine rağmen biçimlendirici çok satırlı tıklama olayını geçersiz kılmıştı. Olaylar adlandırılmış işlevlere alındı. Şablonlar derlendi ve misafir işlemleri tekrar denendi. Ek liste verisi yalnız aynı tarayıcıda saklanıyor.
+
+**31 · PDF, tarayıcı ve FFmpeg.** “Hoca ne istemişse dikkat et” isteği üzerine kontrol listesi tekrar tarandı. Şube sayfası, telefon görünümü, yeni fotoğraflar ve sunum dosyaları güncellendi. Hedefteki tüm hesap durumları ve bağımsız öğrenci savunması doğrulanmadı.
+
 ### Öğrencinin incelemesi
 
 Yukarıdaki kod düzeltmeleri Codex tarafından yapıldı. Öğrencinin elle yaptığı kod değişikliği veya bağımsız doğrulama bu oturumda bildirilmedi. Kendi denemelerinizden sonra bu bölüme tarih, dosya, tespit, değişiklik ve sonuç ekleyin. Hedef site onayı ve sözlü savunma henüz doğrulanmadı.

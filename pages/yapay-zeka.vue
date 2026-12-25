@@ -9,8 +9,9 @@ useMeta('Yapay zekâ kullanımı', 'Ders uygulamasındaki model görsellerinin n
       kullanıldı.
     </p>
     <SectionFold title="Ürün görselleri"
-      >Ders kataloğundaki model pozları yapay zekâyla oluşturuldu. İki görüntü arasında renk, doku ve
-      kesim farkı olabilir.</SectionFold
+      >Önceki taslaktaki yapay zekâ görselleri, ders sürümünde Unsplash fotoğraflarıyla değiştirildi.
+      Stil önerisi etiketli ikinci kareler farklı çekimlerden gelir. Ürün ve fotoğraf kaynakları proje
+      klasöründe listelenmiştir.</SectionFold
     ><SectionFold title="Ürün bilgileri"
       >Örnek ölçüler, fiyatlar, stoklar ve siparişler eğitim amacı taşır. Bir satış teklifi
       oluşturmaz.</SectionFold

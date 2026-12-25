@@ -19,3 +19,24 @@ it('80 giyim ürününün ikinci kareleri birbiriyle ve ilk pozlarla aynı deği
   expect(extras.size).toBe(80)
   for (const p of models) expect(extras.has(digest(p.images[0]))).toBe(false)
 })
+
+it('giysi ve vitrin fotoğraflarının ilk ve ikinci karelerinde 1080 piksel genişliği korur', () => {
+  const paths = new Set([
+    '/img/hero0.webp',
+    '/img/hero1.webp',
+    ...items.filter((p) => p.images[1].startsWith('/gallery/')).flatMap((p) => p.images),
+  ])
+  expect(paths.size).toBe(128)
+  for (const path of paths) {
+    const bytes = readFileSync('public' + path)
+    expect(bytes.toString('ascii', 8, 12)).toBe('WEBP')
+    const code = bytes.toString('ascii', 12, 16)
+    const width =
+      code === 'VP8X'
+        ? bytes.readUIntLE(24, 3) + 1
+        : code === 'VP8L'
+          ? (bytes.readUInt16LE(21) & 0x3fff) + 1
+          : bytes.readUInt16LE(26) & 0x3fff
+    expect(width, path).toBeGreaterThanOrEqual(1080)
+  }
+})

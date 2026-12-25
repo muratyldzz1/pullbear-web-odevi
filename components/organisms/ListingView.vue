@@ -6,10 +6,20 @@ const route = useRoute(),
   ui = useUiStore(),
   compact = ref(false)
 const catalog = useCatalogStore()
-const categories = computed(
-  () =>
-    catalog.data?.categories.filter((c) => props.result?.availableCategories?.includes(c.slug)) || [],
-)
+const expanded = ref(false)
+const search = computed(() => route.path === '/arama')
+const order = ['sweatshirt', 'tisort', 'pantolon', 'ceket', 'gomlek', 'jean', 'denim', 'basic']
+function priority(slug: string) {
+  const i = order.indexOf(slug)
+  return i < 0 ? order.length : i
+}
+const categories = computed(() => {
+  const visible =
+    catalog.data?.categories.filter((c) => props.result?.availableCategories?.includes(c.slug)) || []
+  return route.path === '/marka/stwd'
+    ? visible.sort((a, b) => priority(a.slug) - priority(b.slug))
+    : visible
+})
 const tabbed = computed(() => route.path.startsWith('/kampanya/') || route.path === '/marka/stwd')
 function categoryLink(category?: string) {
   return { path: route.path, query: { ...route.query, category, page: undefined } }
@@ -24,9 +34,9 @@ function page(p: number) {
 }
 </script>
 <template>
-  <section class="listing" :class="{ tabbed }">
+  <section class="listing" :class="{ tabbed, 'search-results': search }">
     <div class="toolbar">
-      <h1 :class="{ offscreen: tabbed }">{{ title }}</h1>
+      <h1 :class="{ offscreen: tabbed || search }">{{ title }}</h1>
       <nav v-if="tabbed" :aria-label="title" class="cat-tabs">
         <NuxtLink :to="categoryLink()" :aria-current="!route.query.category ? 'page' : undefined"
           >Tümünü gör</NuxtLink
@@ -38,15 +48,38 @@ function page(p: number) {
           :aria-current="route.query.category === c.slug ? 'page' : undefined"
           >{{ c.name }}</NuxtLink
         >
-        <button aria-label="Diğer kategoriler" @click="ui.open('filter')"><PbIcon name="Plus" /></button>
+        <button
+          v-if="categories.length > 6"
+          aria-label="Diğer kategoriler"
+          :aria-expanded="expanded"
+          aria-controls="more-tabs"
+          @click="expanded = !expanded"
+        >
+          <PbIcon :name="expanded ? 'Minus' : 'Plus'" />
+        </button>
       </nav>
       <div>
-        <button class="view-switch" @click="compact = !compact">
+        <button v-if="!search" class="view-switch" @click="compact = !compact">
           Görünüm <span>{{ compact ? 2 : 4 }}</span><i>{{ compact ? 1 : 2 }}</i
           ><em>{{ compact ? 2 : 3 }}</em></button
         ><button @click="ui.open('filter')">Filtrele{{ active.length ? ' •' : '' }}</button>
       </div>
     </div>
+    <nav
+      v-if="tabbed && categories.length > 6"
+      v-show="expanded"
+      id="more-tabs"
+      class="cat-tabs extra-tabs"
+      aria-label="Ek kategoriler"
+    >
+      <NuxtLink
+        v-for="c in categories.slice(6)"
+        :key="c.slug"
+        :to="categoryLink(c.slug)"
+        :aria-current="route.query.category === c.slug ? 'page' : undefined"
+        >{{ c.name }}</NuxtLink
+      >
+    </nav>
     <div v-if="active.length" class="options">
       <button
         v-for="key in active"
@@ -114,6 +147,11 @@ function page(p: number) {
   scrollbar-width: none;
   padding: 5px 0;
   font-size: 13px;
+}
+.extra-tabs {
+  margin: -4px auto 12px;
+  width: fit-content;
+  min-height: 32px;
 }
 .cat-tabs a[aria-current='page'] {
   font-weight: bold;

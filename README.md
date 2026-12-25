@@ -46,12 +46,12 @@ Giriş ekranında görünen açıklama hangi veri kaynağının kullanıldığı
 | /kadin | SSR | Güncel kadın kataloğunu getirir. |
 | /erkek | SSR | Güncel erkek kataloğunu getirir. |
 | /kategori/[slug] | SSR | Paylaşılan URL'nin filtreleri ilk HTML'e yansır. |
-| /arama | SSR | İlk sonuçlar sorguyla gelir. |
+| /arama | SSR | Sorgu kutusu, öneriler ve filtreler korunur. İlk sonuçlar sunucudan gelir. |
 | /urun/[id] | SSR | Ürün, fiyat ve Open Graph bilgileri sunucuda oluşur. |
 | /markalar | SSR | Marka dizini katalogdan gelir. |
 | /marka/[slug] | SSR | Marka seçkisi güncellenebilir. |
 | /kampanya/[slug] | SSR | İndirim ve koleksiyon listesi değişebilir. |
-| /magazalar | SSR | Mağaza dizini API'den gelir. |
+| /magazalar | SSR | Şehir dizini ve seçili şube API verisinden gelir. [İstinye örneği](http://127.0.0.1:3000/magazalar?sube=istinye) çalışma saatleri, örnek konum ve stok gösterir. |
 | /hakkimizda | SSG | Sabit proje tanıtımı. |
 | /yardim | SSG | Sık sorulan sorular sabit, açılır alanlar etkileşimli. |
 | /hizmetler | SSG | Hizmet bağlantıları ve giysi bakımı rehberi. |
@@ -88,17 +88,17 @@ Tüm sayfalar `useMeta` ile başlık, açıklama ve Open Graph alanlarını tan�
 |---|---|
 | components/atoms | 17 küçük görsel öğe. Store ve veri isteği içermez. |
 | components/molecules | 15 bileşen. Prop ve olaylarla iletişim kurar. |
-| components/organisms | 27 arayüz bölümü. PanelHost, MegaMenu, ProductGrid, PaymentForm ve diğerleri. |
+| components/organisms | 29 arayüz bölümü. PanelHost, MegaMenu, ProductGrid, PaymentForm ve diğerleri. |
 | layouts, pages | default, account, checkout, auth iskeletleri ve dosya tabanlı sayfalar. |
 | stores | Pinia ile auth, cart, favorites, catalog ve ui. |
-| composables | useProduct, useListing, useCheckout, useDelay, useMeta, useReference. |
+| composables | useProduct, useListing, useCheckout, useDelay, useMeta, useReference, useWishLists. |
 | middleware | auth oturum ister, guest üye olmayanları kabul eder, cart sepet ve ödeme sırasını kontrol eder. |
 | types, utils, plugins | Ortak TypeScript tipleri, sepet ve giriş kuralları, örnek veriler, Firebase istemci bağlantısı. |
 | server-api, server-api/data | Express, arama ve sıralama kodu, products.json ve catalog.json. |
 | assets, public | CSS, örnek görseller ve sekme ikonu. |
 | scripts, tests | Başlatıcılar, yapısal kontroller, Firebase deneyi ve Vitest testleri. |
 
-Menü, mobil filtreler, mini sepet, adres düzenleme, giriş, hızlı ürün önizleme ve arama panellerini `ui` yönetir. Ayrıca beden rehberi, mağaza stok örneği, çerez, konum, erişilebilirlik ayarları ve bildirimler bulunur. Ürün görselleri büyütülebilir.
+Menü, mobil filtreler, mini sepet, adres düzenleme, giriş, hızlı ürün önizleme ve arama panellerini `ui` yönetir. Ayrıca beden rehberi, mağaza stok örneği, çerez, konum, erişilebilirlik ayarları ve bildirimler bulunur. Ürün görselleri büyütülebilir. Sepette İstek listesi sekmesini açın. Kalp simgesiyle ana favorileri, artı düğmesiyle ek listeleri yönetin. Oturumla eşitlenen favoriler Firestore içinde kalır. Ek liste adları ve ürün kimlikleri yalnız bu tarayıcıda, hesaba ve sürüme göre ayrı saklanır.
 
 ## Yerel API
 
@@ -128,8 +128,8 @@ Tam akışı denemek için `dev` veya `build` ardından `preview` kullanın. `ge
 
 ## Kaynaklar ve bilinen sınırlar
 
-- Ekran düzeni için Pull&Bear Türkiye referans alındı. Ders kataloğunda özgün örnek veriler, yapay zekâyla hazırlanan vitrin ve model görselleri ile [DummyJSON ürün örnekleri](https://dummyjson.com/products) kullanıldı. Metin biçiminde marka adı gösterilir. Teslim deposunda hedef mağazanın logo dosyası, model çekimleri veya gerçek API bağlantısı bulunmaz.
-- Her kampanya, ülke sürümü, yan sayfa ve hesabın tüm durumları için birebir eşleşme doğrulanmadı. 128 ürünün her birinde en az iki farklı fotoğraf vardır. 80 model pozunun ikinci görselleri ürün kimliğiyle `public/gallery` altında tutulur. Dört ürün kaydında bağlantılı renk seçeneği vardır. Beden seçenekleri ürüne göre değişir. Gerçek stok, ödeme, kargo, destek, hediye kartı veya iade hizmeti yoktur. Yorumlar kullanıcıya özeldir.
+- Ekran düzeni için Pull&Bear Türkiye referans alındı. Ders kataloğunda özgün örnek veriler, [Unsplash fotoğrafları](FOTOGRAFLAR.md) ile [DummyJSON ürün örnekleri](https://dummyjson.com/products) kullanıldı. Metin biçiminde marka adı gösterilir. Teslim deposunda hedef mağazanın logo dosyası, model çekimleri veya gerçek API bağlantısı bulunmaz.
+- Her kampanya, ülke sürümü, yan sayfa ve hesabın tüm durumları için birebir eşleşme doğrulanmadı. 128 ürünün her birinde en az iki farklı fotoğraf vardır. İki vitrin, 46 giysi görseli ve 80 ek fotoğraf 1080 piksel genişliğindedir. [Denim ceket](http://127.0.0.1:3000/urun/1002) aynı modelin iki pozuyla gösterilir. 77 üründe ek fotoğraf farklı bir çekimdir ve stil önerisi olarak etiketlenir. Giyim ürünlerinin ek kareleri ürün kimliğiyle `public/gallery` altında tutulur. Dört ürün kaydında bağlantılı renk seçeneği vardır. Beden seçenekleri ürüne göre değişir. Gerçek stok, ödeme, kargo, destek, hediye kartı veya iade hizmeti yoktur. Yorumlar kullanıcıya özeldir.
 - Mobil, tablet ve masaüstü tarayıcı boyutlarında kontrol yapıldı. Tüm cihazlarda test yapılmadı. Firebase entegrasyonu emülatörde ve gerçek projede denendi. Şifre sıfırlama e-postasının teslimi denenmedi.
 - Çalışma yayımlanmadı. Özel depo erişimi, ders onayı ve sözlü savunma öğrenci tarafından tamamlanır. Kullanım günlüğü [AI-LOG.md](AI-LOG.md), sunum alıştırmaları [SAVUNMA.md](SAVUNMA.md) içindedir.
 
@@ -137,4 +137,4 @@ Yardım ve hizmet gezintisinde [Türkiye SSS](https://www.pullandbear.com/tr/faq
 
 ## Sunum dosyaları
 
-[İki sayfalık rapor](rapor.pdf) karşılaşılan sorunları ve çözüm yollarını özetler. [3 dakika 24 saniyelik demo](Demo.mp4) tarayıcı görüntülerinden hazırlanmış, Türkçe açıklamalı sessiz bir videodur. İlk bölümde hedef site ile ders projesi yan yana gösterilir. Karşılaştırma amaçlı hedef site ekranları uygulamanın örnek kataloğunda kullanılmaz. Videoda ilk sürüme ait ekran görüntüleri, güncel galeri örnekleri ve Firebase testinin özeti vardır. Kampanya yazısı, karttan beden seçimi, giriş adımları, ürün yerleşimi ve bazı paneller ilk kayıttan sonra değişti. İndirim oranları aynı kaldı.
+[İki sayfalık rapor](rapor.pdf) karşılaşılan sorunları ve çözüm yollarını özetler. [3 dakika 24 saniyelik demo](Demo.mp4) tarayıcı görüntülerinden hazırlanmış, Türkçe açıklamalı sessiz bir videodur. İlk bölümde hedef site ile ders projesi yan yana gösterilir. Karşılaştırma amaçlı hedef site ekranları uygulamanın örnek kataloğunda kullanılmaz. Videoda ilk sürüme ait ekran görüntüleri, 13. sahnede yeni fotoğraflar ve Firebase testinin özeti vardır. Kampanya yazısı, karttan beden seçimi, giriş adımları, ürün yerleşimi ve bazı paneller ilk kayıttan sonra değişti. İndirim oranları aynı kaldı.

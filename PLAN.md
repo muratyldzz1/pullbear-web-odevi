@@ -23,3 +23,11 @@ Hedef ve örnek uygulamanın kampanya duyurularını karşılaştır. Aynı ifad
 - Ürün, ölçüler, teslimat, mağaza, stil, kategori, filtre, hızlı ekleme, sepet, arama, menü ve alt bilgiyi ölçülen ekranlara uyarla.
 - Üyelik, ödemeler, bülten ve fiş işlemlerinin ders kapsamında kalmasını sağla. Gerçek sitede oturum, sipariş, abonelik veya kişisel veri işlemi yapma.
 - Telefon, tablet ve masaüstünde önemli akışları dene. Sayfa tablosunu, testleri, raporu ve arşivi güncelle.
+
+## Ek görsel karşılaştırma
+
+STWD sırası ve ek kategoriler, arama katmanı ve sonuçları, sepet ve istek listesi çekmeceleri, mağaza bilgi ekranı ve saatler. Gerçek hizmetleri taklit eden işlemler yalnız yerel örnek verilerle sınanacak. İki sürümü ayrı tut ve ekran tablosunda yalnız görülen durumları işaretle.
+
+## Yüksek çözünürlüklü teslim fotoğrafları
+
+Küçük üretilmiş model görsellerinin yerine kullanım izni olan fotoğraf seç. Aynı çekimden gelmeyen ek fotoğrafları stil önerisi olarak işaretle. Fotoğrafçıları, özgün bağlantıları ve çözünürlükleri kontrol et. Teslime marka varlıklarını ekleme.

@@ -1,85 +1,100 @@
 <script setup lang="ts">
-import type { Product } from '~/types'
+import type { ProductPage } from '~/types'
+const props = defineProps<{ results?: boolean }>()
 const ui = useUiStore(),
+  route = useRoute(),
   q = ref(''),
   term = useDelay(q),
-  baseURL = useRuntimeConfig().public.apiBase
-const { data, status, refresh } = useAsyncData(
-  'suggestions',
-  () => $fetch<Product[]>('/suggestions', { baseURL, query: { q: term.value, gender: ui.gender } }),
-  { watch: [term, () => ui.gender] },
+  queries = ref<string[]>([])
+const submitted = computed(() =>
+  props.results && typeof route.query.q === 'string' ? route.query.q : '',
 )
-const queries = ref<string[]>([])
+watch(
+  submitted,
+  (v) => {
+    q.value = v
+  },
+  { immediate: true },
+)
+const { data, status, refresh } = useFetch<ProductPage>('/products', {
+  baseURL: useRuntimeConfig().public.apiBase,
+  key: props.results ? 'search-options' : 'search-preview',
+  query: computed(() => ({
+    q: term.value.trim(),
+    gender: props.results ? route.query.gender : ui.gender,
+    limit: 12,
+  })),
+  server: false,
+})
+const terms = computed(() => {
+  const word = q.value.trim()
+  if (!word) return queries.value
+  const options = [
+    word,
+    ...(data.value?.items || [])
+      .map((p) => p.name)
+      .filter((s) => normalizeSearch(s).includes(normalizeSearch(word))),
+  ]
+  return [...new Map(options.map((s) => [normalizeSearch(s), s])).values()].slice(0, 5)
+})
+function parts(label: string) {
+  const start = normalizeSearch(label).indexOf(normalizeSearch(q.value))
+  if (start < 0 || !q.value.trim()) return [label, '', '']
+  const end = start + q.value.trim().length
+  return [label.slice(0, start), label.slice(start, end), label.slice(end)]
+}
 onMounted(() => {
   try {
-    const old = JSON.parse(localStorage.getItem('pb-search') || '[]')
+    const old: unknown = JSON.parse(localStorage.getItem('pb-search') || '[]')
     if (Array.isArray(old)) queries.value = old.filter((x) => typeof x === 'string').slice(0, 5)
   } catch {
     queries.value = []
   }
 })
-function clear() {
-  queries.value = []
-  localStorage.removeItem('pb-search')
+function save(words: string[]) {
+  queries.value = words
+  try {
+    if (words.length) localStorage.setItem('pb-search', JSON.stringify(words))
+    else localStorage.removeItem('pb-search')
+  } catch {
+    /* Oturum boyunca bellekte kalır. */
+  }
 }
 function search(word = q.value) {
   const query = word.trim()
-  if (query)
-    localStorage.setItem(
-      'pb-search',
-      JSON.stringify([query, ...queries.value.filter((x) => x !== query)].slice(0, 5)),
-    )
+  if (query) save([query, ...queries.value.filter((x) => x !== query)].slice(0, 5))
+  q.value = query
   ui.open('')
-  navigateTo({ path: '/arama', query: { q: query, gender: ui.gender } })
+  navigateTo({
+    path: '/arama',
+    query: { q: query, gender: props.results ? route.query.gender : ui.gender },
+  })
 }
 </script>
 <template>
-  <section class="search-page">
-    <div class="search-top">
-      <SearchBar v-model="q" @search="search()" /><button v-if="q" class="under" @click="q = ''">
-        Temizle</button
-      ><button aria-label="Kapat" @click="ui.open('')"><PbIcon name="X" :size="21" /></button>
-    </div>
+  <StoreHeader v-if="!results" />
+  <section :class="['search-page', { submitted: results }]">
+    <div class="search-top"><SearchBar v-model="q" :focus="!results" @search="search()" /></div>
     <div class="search-terms">
-      <button
-        v-for="g in ['kadin', 'erkek'] as const"
-        :key="g"
-        :aria-pressed="g === ui.gender"
-        @click="ui.gender = g"
-      >
-        {{ g === 'kadin' ? 'KADIN' : 'ERKEK' }}
+      <button v-for="s in terms" :key="s" @click="search(s)">
+        {{ parts(s)[0] }}<b>{{ parts(s)[1] }}</b
+        >{{ parts(s)[2] }}
       </button>
-      <template v-if="!q"
-        ><button
-          v-for="s in queries.length ? queries : ['Jean', 'Ceket', 'Tişört', 'Sweatshirt']"
-          :key="s"
-          @click="search(s)"
-        >
-          {{ s }}</button
-        ><button v-if="queries.length" class="under" @click="clear">Geçmişi sil</button></template
-      >
-      <template v-else
-        ><button
-          v-for="s in [...new Set([q, ...(data || []).map((x) => x.name)])].slice(0, 5)"
-          :key="s"
-          @click="search(s)"
-        >
-          {{ s }}
-        </button></template
-      >
+      <button v-if="!q && queries.length" class="under" @click="save([])">Geçmişi sil</button>
     </div>
-    <div class="between">
-      <b>Sana özel önerimiz</b><button class="under" @click="search()">Tüm sonuçları gör</button>
-    </div>
-    <ContentState
-      :busy="status === 'pending'"
-      :failed="status === 'error'"
-      :empty="!data?.length"
-      @retry="refresh()"
-      ><div class="suggest-grid">
-        <NuxtLink v-for="p in data" :key="p.id" :to="'/urun/' + p.id"
-          ><PbImage :src="p.images[0]" :alt="p.name" />{{ p.name }}<br /><PbPrice :price="p.price"
-        /></NuxtLink></div
-    ></ContentState>
+    <template v-if="!results">
+      <div class="between">
+        <b>Sana özel önerimiz</b
+        ><button v-if="q" class="under" @click="search()">Tüm sonuçları gör</button>
+      </div>
+      <ContentState
+        :busy="status === 'pending'"
+        :failed="status === 'error'"
+        :empty="!data?.items.length"
+        @retry="refresh()"
+      >
+        <ProductPicks :items="data?.items || []" mode="search" />
+      </ContentState>
+    </template>
   </section>
 </template>
