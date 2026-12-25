@@ -14,6 +14,7 @@
     "test": "vitest run",
     "typecheck": "nuxt typecheck && tsc --project server-api/tsconfig.json",
     "postinstall": "nuxt prepare",
+    "check:delivery": "node scripts/check-delivery.mjs",
     "check:structure": "node scripts/check-structure.mjs",
     "check:api": "node --import tsx scripts/check-api.mjs",
     "check:firebase": "node scripts/verify-firebase.mjs",

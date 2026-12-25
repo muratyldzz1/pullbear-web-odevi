@@ -96,3 +96,23 @@ Son turda masaüstü ve telefon genişliğinde [Türkiye yardım ekranı](https:
 4. Tam alışveriş akışını [README](README.md) içindeki deneme ile çalıştır. Harici mağazada oturum açma, ödeme veya sipariş işlemi gerekmez.
 
 Bu liste proje ekranlarının denetimidir. Canlı mağazanın üyelik gerektiren adımları, her bölgesel sürümü, dönemsel kampanyaları ve tüm geçici durumları gözlemlenmedi. Ders metinleri, logo gösterimi ve fotoğrafları gereksinim belgesindeki eğitim koşullarına göre düzenlendi.
+
+## Son demodaki 11 ekran
+
+Aşağıdaki zamanlar 3 dakika 28 saniyelik kayıtta (`Demo.mp4`) sahnenin başladığı saniyeyi gösterir. 1360 × 800 boyutunda örnek hesap ve yerel veri kullanıldı. İlk bölümdeki iki karşılaştırmanın sol tarafı daha önce kaydedilen Pull&Bear Türkiye ekranlarıdır. Sağ taraf ve sonraki tüm uygulama görüntüleri güncel ders sürümüne aittir.
+
+| Zaman | Ekran | Yeni yerel denemede gözlenen sonuç | Karşılaştırma sınırı |
+|---|---|---|---|
+| 00:26 | Markalar | Sekiz markanın ürün sayılarıyla görsel dizin açıldı. | Hedefte aynı dizin doğrulanmadı. |
+| 01:50 | Kargo | Hızlı seçenek toplamı 99 TL artırdı. | Hedefin adres adımındaki seçenekleri biliniyor. |
+| 01:57 | Ödeme | Boş form engellendi. Test cüzdanı, kod ve onay ile devam edildi. | Kart veya gerçek ödeme kullanılmadı. |
+| 02:16 | Onay | İki ürün için 3.690 TL ve yeni sipariş numarası göründü. | Hedefte sipariş verilmedi. |
+| 02:23 | Sipariş detayı | Yeni kayıt yenilemeden sonra da aynı toplamla açıldı. | Gerçek hesapta detay görüntülenmedi. |
+| 02:29 | Siparişler | Yeni sipariş ve teslim edilmiş örnek sipariş birlikte listelendi. | Hedefte yalnızca takip yardımı incelendi. |
+| 02:36 | Profil | Kişisel bilgiler ve üye kısayolları açıldı. | Gerçek profil kullanılmadı. |
+| 02:42 | Adresler | Adres defteri ve kayıtlı adresi düzenleme penceresi açıldı. | Hedefte hesabın adres defteri görülmedi. |
+| 02:55 | Yorumlar | Ürün sayfasında yazılan örnek değerlendirme hesapta göründü. | Hedefin yorum geçmişi görülmedi. |
+| 03:02 | Kayıt | Ad, e-posta, parola ölçütleri ve onay alanları görüntülendi. | Hedefin ortak e-posta adımından sonra hesap açılmadı. |
+| 03:08 | Şifre yardımı | E-posta formu ve girişe dönme bağlantısı görüntülendi. | Hedefte şifre talebi gönderilmedi. |
+
+Telefon (390 × 844) ve tablette (820 × 1060) menü, liste, filtre, ürün ve sipariş geçişleri ayrıca denendi. Üç boyutta kaydedilen 41 görünümde yatay sayfa taşması, tarayıcı hatası veya hidrasyon uyarısı saptanmadı. Bu gözlem yalnızca test edilen akış için geçerlidir.

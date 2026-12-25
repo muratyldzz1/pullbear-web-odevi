@@ -36,3 +36,33 @@ Bunlar çalışma alıştırmalarıdır. Teslim öncesinde yalnızca gerçekten 
 - STWD sayfasında tek kategori seçiliyken diğer kategorilerin neden görünür kaldığını ve sayfalamanın ne zaman yapıldığını anlatın.
 - Mağazadan teslimi seçip şube seçmeden ödeme adımını deneyin. Sepet deposundaki readyToShip hesabını ve yönlendirme korumasını gösterin.
 - Ürünü sepete ekleyip sayfayı yenileyin. Kişisel verilerin sunucu HTML’inden sonra nasıl görüntülendiğini açıklayın. Karşılaştırma sınırlarını [ekran tablosundan](EKRANLAR.md) inceleyin.
+
+## Beş dakikalık kişisel prova
+
+Önce yanıtı kapalı tutun. İlgili dosyayı bulup tahmininizi söyleyin ve uygulamada sınayın. Denemeyi kendi yerel kopyanızda, örnek hesapla yapın.
+
+<details>
+<summary>1. İki jean için ödenecek tutar neden 3.690 TL?</summary>
+
+[Sepet kuralları](utils/basket.ts) ve [sepet deposu](stores/cart.ts) üzerinden hesaplayın. İki adet 1.890 TL, 3.780 TL tutar. %5 indirimle 189 TL çıkar. Hızlı teslimat 99 TL ekler. Kampanya kodunu da denerseniz iki indirimin birlikte uygulanmadığını gösterin.
+</details>
+
+<details>
+<summary>2. Ürün sayfasında ilk HTML nereden geliyor? Siparişim neden farklı?</summary>
+
+[Nuxt kurallarını](nuxt.config.ts) açın. Ürün detayında Express verisi sunucuda alınır. Siparişlerde önce kullanıcı oturumu gerekir. Bu yüzden sipariş gövdesi tarayıcıda hazırlanır. [Yardım](pages/yardim.vue) ise derlemede statik çıktı alır. Derlemeden sonra önizleme açıkken başka bir terminalde <code>node scripts/check-render.mjs</code> ile test edin.
+</details>
+
+<details>
+<summary>3. Başkasının siparişini görmemi hangi iki katman engelliyor?</summary>
+
+[Oturum kontrolü](middleware/auth.ts) giriş yapmayan kişiyi yönlendirir. Bu tek başına veri koruması sağlamaz. [Firestore kuralları](firestore.rules) istek yapan kullanıcının UID değerini belge kimliğiyle karşılaştırır. Onaylı bir test için yalnızca yerel emülatörü kullanın.
+</details>
+
+<details>
+<summary>4. Canlı değişiklik olarak hızlı teslimat ücretini 99 TL’den 79 TL’ye indirirsen hangi değerler değişir?</summary>
+
+Önce [sepet deposunda](stores/cart.ts) ve [kargo ekranında](pages/odeme/kargo.vue) ücreti bulun. Hesap ve görünen etiket aynı olmalı. Yeni toplamı 3.670 TL olarak öngörün. İlgili [testleri](tests/cart.test.ts) inceleyin ve <code>npm test</code> çalıştırın. Bu bir alıştırmadır. Ödevdeki özgün senaryo 99 TL kullanır.
+</details>
+
+Kendi denemenizi [kullanım günlüğünün](AI-LOG.md) sonuna yazın. Bir hata bulursanız ilk sonucu ve düzeltmenin ardından elde ettiğiniz sonucu ayrı belirtin. Gerçek kullanıcı verisi veya parola kaydetmeyin.

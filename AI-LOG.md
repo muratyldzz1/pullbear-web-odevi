@@ -79,6 +79,18 @@ Beş görsel tablosundan 80 kare dışa aktarıldı. Ön ve ikinci fotoğraflar 
 
 **35 · Yardım ve belge düzenleri.** Dört PDF ilk sayfası, iletişim, iade ve teslimat ekranları incelendi. İletişimin ayrı sayfasında yardım kartları yerine iki sütun bulundu. Buna göre görünüm düzeltildi. Kapalı hesap ekranları ve gerçek ödeme doğrulanamadı.
 
+### Güncel teslim
+
+**36 · Codex ve npm.** “Hocanın istediği her şeyi yaptık mı?” sorusu üzerine kaynaklar boş bir dizine açıldı ve bağımlılıklar sıfırdan kuruldu. 17 test, 14 API ucu, derlemeler ve katalog bağlantıları kontrol edildi. README'deki dokuz test ve dokuz statik sayfa bilgileri eskiydi. Sayılar 17 ve 13 olarak düzeltildi.
+
+**37 · Yerel tarayıcı testi ve FFmpeg.** “Eksikleri gider” isteği üzerine mağaza görselleri ile ders uygulamasının güncel ekranları karşılaştırıldı. Yerel deneme hesabında aramadan siparişe kadar akış yeniden yürütüldü. 41 görünümden seçilen ekranlarla 32 sahnelik demo ve altyazı hazırlandı. Gerçek mağazaya giriş veya gerçek ödeme yapılmadı.
+
+**38 · Nuxt ve Vite.** Aynı anda iki geliştirme kopyası çalıştığında canlı yenileme portu çakışıyordu. İlk ayar bağlantıyı düzeltmedi. İkinci denemede TypeScript bir yapılandırma alanını reddetti. Son çözümde yalnızca sunucu derleyicisinin ek WebSocket dinleyicisi kapatıldı. İlk açılışta manifest hazır olmadan yapılan ön yükleme Nuxt'un derleme sonuna bırakıldı. Tip denetimi, geliştirme ve üretim açılışları tekrar sınandı.
+
+**39 · Codex ve teslim kontrolü.** Öğrenci, hedef seçiminin onaylandığını belirtti ve UBS'nin üç dosyalı paket tarifini iletti. Kaynak arşivi, video ve GitHub adresi ayrı tutuldu. `npm run check:delivery` ile dokümanlardaki rota ve test sayıları, video ile altyazı süreleri ve günlük kayıtları karşılaştırılır. Bu kontroller öğrencinin sözlü yeterliliğini ölçmez.
+
 ### Öğrencinin incelemesi
 
-Yukarıdaki kod düzeltmeleri Codex tarafından yapıldı. Öğrencinin elle yaptığı kod değişikliği veya bağımsız doğrulama bu oturumda bildirilmedi. Kendi denemelerinizden sonra bu bölüme tarih, dosya, tespit, değişiklik ve sonuç ekleyin. Hedef site onayı ve sözlü savunma henüz doğrulanmadı.
+Öğrenci, Pull&Bear seçiminin öğretim üyesi tarafından onaylandığını bildirdi. Yukarıdaki kod değişikliklerini ve denetimleri Codex gerçekleştirdi. Öğrencinin kendi denemesi veya elle yaptığı düzeltme henüz kaydedilmedi.
+
+Bir kontrolü kendiniz yaptıktan sonra tarih, dosya, beklediğiniz davranış, gözleminiz, varsa değişikliğiniz ve tekrar deneme sonucunu kendi sözcüklerinizle ekleyin. [Kısa prova](SAVUNMA.md) için örnek sorular hazırlandı.
