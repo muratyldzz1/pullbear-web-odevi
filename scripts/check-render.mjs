@@ -1,0 +1,35 @@
+import { strict as assert } from 'node:assert'
+import { readFileSync, readdirSync, existsSync } from 'node:fs'
+
+const table = readFileSync('README.md', 'utf8')
+const pages = [...table.matchAll(/^\| (\/[^ ]*) \| (SSR|SSG|CSR) \|/gm)]
+const files = readdirSync('pages', { recursive: true }).filter((name) => name.endsWith('.vue'))
+const pathFor = (name) => '/' + name.replace(/\.vue$/, '').replace(/(^|\/)index$/, '')
+assert.deepEqual(pages.map((row) => row[1]).sort(), files.map(pathFor).sort())
+const counts = { SSR: 0, SSG: 0, CSR: 0 }
+for (const [, path, mode] of pages) {
+  const route = path
+    .replace('[id]', path.startsWith('/urun') ? '1009' : 'PB10001')
+    .replace('/kategori/[slug]', '/kategori/yeni')
+    .replace('/marka/[slug]', '/marka/stwd')
+    .replace('/kampanya/[slug]', '/kampanya/party')
+  const res = await fetch('http://127.0.0.1:3000' + route)
+  assert.equal(res.status, 200, path)
+  const html = await res.text()
+  assert.equal(existsSync('.output/public' + route + '/index.html'), mode === 'SSG', path)
+  assert.equal(html.includes('<main'), mode !== 'CSR', path)
+  if (mode !== 'CSR') {
+    for (const key of [
+      '<title>',
+      'property="og:title"',
+      'property="og:description"',
+      'property="og:image"',
+      'name="description"',
+    ])
+      assert.ok(html.includes(key), path + ' ' + key)
+  }
+  counts[mode]++
+}
+const missing = await fetch('http://127.0.0.1:3000/bilinmeyen-sayfa')
+assert.equal(missing.status, 404)
+console.log('Tablo, sayfa dosyaları, HTML, meta etiketleri ve 404 doğrulandı.', counts)

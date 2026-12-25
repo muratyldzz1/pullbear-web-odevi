@@ -1,0 +1,125 @@
+# Pull&Bear Türkiye · Web Programlama dönem projesi
+
+[Pull&Bear Türkiye](https://www.pullandbear.com/tr/) iki parçalı giriş vitrini, yoğun görsel kullanımı, kategorileri, farklı cihazlardaki filtre panelleri ve çok adımlı satın alma akışı nedeniyle seçildi. Bu bağımsız sınıf çalışması yalnızca yerelde kullanılır. Marka ile bağlantısı yoktur. Ödeme, stok, kargo ve iadeler örnektir.
+
+## Kurulum
+
+Node.js 22.18 veya üzeri ve npm gerekir. Test ortamında Node.js 24 kullanıldı. Depo kökünde iki komut yeterli.
+
+```sh
+npm install
+npm run dev
+```
+
+[Mağazayı aç](http://127.0.0.1:3000). Başlatıcı Nuxt için 3000, Express için 3001 portunu kullanır. Ayrı bir API süreci açmayın. Durdurmak için terminalde Ctrl+C kullanın. Derleme, önizleme veya başka mod başlatmadan önce bu iki portu boşaltın.
+
+### Hızlı deneme
+
+1. **Ara** alanına **jean** yazın. Tüm sonuçları açıp **Balon baggy jean** ürününü seçin.
+2. Bedensiz eklemeyi deneyin. Uyarıdan sonra 38 bedeni seçin. Ürünü sepete ekleyip adedi iki yapın.
+3. Sepette **Satın al** düğmesine basıp **Örnek hesapla giriş yap** seçeneğini kullanın. Yerel hesap e-postası `demo@example.com`, örnek parola `Demo1234`.
+4. Kayıtlı adresi ve hızlı teslimatı seçin. Test cüzdanını, `123456` kodunu ve onay kutusunu kullanın. 3.780 TL tutardan 189 TL düşülüp 99 TL kargo eklendiğinde sonuç 3.690 TL olmalı.
+5. Onay ekranından sipariş detaylarına geçin. Hesabım içinde adresleri, yorumları ve siparişleri inceleyin. Hazırlanan sipariş iptal edilebilir. Teslim edilmiş örnek siparişte iade talebi açılabilir.
+
+## Oturum ve veri saklama
+
+- **Hızlı yerel deneme.** Yapılandırma verilmezse e-posta, profil ve alışveriş verileri yalnızca tarayıcıdaki örnek kayıtlarda saklanır. Bu modda tüm kayıtlar ortak örnek parolayla çalışır ve sıfırlama e-posta göndermez. Gerçek kişisel bilgi, kart veya parola girmeyin.
+- **Firebase ile değerlendirme.** JDK 21 ve Firebase CLI kuruluysa `npm run demo:firebase` çalıştırın. Testte Firebase CLI 14.24.2 kullanıldı. Gerekirse `npm install --global firebase-tools@14.24.2` ile kurulur. İlk kurulumda emülatör indirmesi internet gerektirebilir. Bu modda uygulama Auth ve Firestore SDK'larını yerel emülatörlere bağlar. Giriş formuna yukarıdaki örnek e-postayı ve parolayı yazın. Başlangıçta tek kullanımlık demo projesi için PB10001 siparişi oluşturulur, altı koleksiyon ve iki izinsiz okuma reddi sınanır. Kapatınca emülatör verileri silinir.
+- **Ayrı Firebase projesi.** E-posta/parola sağlayıcısını ve Firestore'u etkinleştirin. Kendi projenizde `firestore.rules` içeriğini uygulayın. `.env.example` dosyasını `.env` olarak kopyalayın, Firebase web uygulamasının dört alanını doldurun ve emülatörü kapalı bırakın. Uygulamayı yeniden başlatın. Kendi test hesabınızı oluşturun. Örnek hesap otomatik olarak bulutta açılmaz. İstemciye servis hesabı veya yönetici anahtarı vermeyin.
+- Firestore'da `users`, `carts`, `favorites`, `addresses`, `orders` ve `reviews` koleksiyonlarının her birinde belge kimliği kullanıcının UID değeridir. Kurallar yalnızca sahibinin kendi belgesine erişimine izin verir. Sipariş ve sepet birlikte yazılır. Bir hesap için tek belge yaklaşımı küçük ders veri kümesi içindir.
+
+## Sayfalar ve render seçimi
+
+32 ayrı sayfa, 6 dinamik dosya ve ayrıca `error.vue` bulunur. Rota grupları `nuxt.config.ts` içindeki `routeRules` ile belirlenir. Dinamik parçalarda örneğin `/urun/1009`, `/kategori/yeni`, `/marka/stwd` veya `/kampanya/party` kullanılabilir.
+
+| Rota | Mod | Neden |
+|---|---|---|
+| / | SSR | İlk çizimde iki vitrin bağlantısını hazırlar. |
+| /kadin | SSR | Güncel kadın kataloğunu getirir. |
+| /erkek | SSR | Güncel erkek kataloğunu getirir. |
+| /kategori/[slug] | SSR | Paylaşılan URL'nin filtreleri ilk HTML'e yansır. |
+| /arama | SSR | İlk sonuçlar sorguyla gelir. |
+| /urun/[id] | SSR | Ürün, fiyat ve Open Graph bilgileri sunucuda oluşur. |
+| /markalar | SSR | Marka dizini katalogdan gelir. |
+| /marka/[slug] | SSR | Marka seçkisi güncellenebilir. |
+| /kampanya/[slug] | SSR | İndirim ve koleksiyon listesi değişebilir. |
+| /magazalar | SSR | Mağaza dizini API'den gelir. |
+| /hakkimizda | SSG | Sabit proje tanıtımı. |
+| /yardim | SSG | Sık sorulan sorular sabit, açılır alanlar etkileşimli. |
+| /iletisim | SSG | Sabit yardım bağlantıları. |
+| /gizlilik | SSG | Sabit veri açıklaması. |
+| /iade | SSG | Örnek iade koşulları. |
+| /kosullar | SSG | Örnek kullanım koşulları. |
+| /hediye-karti | SSG | Sabit tanıtım, tutar seçimi tarayıcıda. |
+| /teslimat | SSG | Örnek teslimat bilgileri. |
+| /giris | CSR | Oturum ve yönlendirme bilgisi tarayıcıda. |
+| /kayit | CSR | Hesap formu istemcide doğrulanır. |
+| /sifremi-unuttum | CSR | Auth işlemi istemcide yapılır. |
+| /favoriler | CSR | Misafire veya kullanıcıya özel liste. |
+| /sepet | CSR | Kişisel adet ve fiyat hesabı. |
+| /odeme/adres | CSR | Kullanıcının kayıtlı adresleri. |
+| /odeme/kargo | CSR | Seçili adres ve sepet gerekir. |
+| /odeme/odeme | CSR | Form ve kargo seçimi tarayıcıya özeldir. |
+| /onay/[id] | CSR | Yalnızca hesap sahibinin siparişi. |
+| /hesabim | CSR | Özel profil. |
+| /hesabim/adresler | CSR | Kişisel adres defteri. |
+| /hesabim/siparisler | CSR | Özel sipariş geçmişi. |
+| /hesabim/siparisler/[id] | CSR | Tek sipariş, iptal ve iade işlemleri. |
+| /hesabim/yorumlar | CSR | Kişisel değerlendirmeler. |
+
+Tüm sayfalar `useMeta` ile başlık, açıklama ve Open Graph alanlarını tanımlar. Eğitim sürümünde indeksleme kapalıdır. Nuxt hata yüzeyi 404 ve genel hata mesajlarını ayırır. Veri isteyen listeler ve ürün ekranları yükleme, boş sonuç ve yeniden deneme davranışlarını `ContentState` ile paylaşır.
+
+## Klasörler ve sorumluluklar
+
+| Dizin | İçerik |
+|---|---|
+| components/atoms | 17 küçük görsel öğe. Store ve veri isteği içermez. |
+| components/molecules | 15 bileşen. Prop ve olaylarla iletişim kurar. |
+| components/organisms | 19 arayüz bölümü. PanelHost, MegaMenu, ProductGrid, PaymentForm ve diğerleri. |
+| layouts, pages | default, account, checkout, auth iskeletleri ve dosya tabanlı sayfalar. |
+| stores | Pinia ile auth, cart, favorites, catalog ve ui. |
+| composables | useProduct, useListing, useCheckout, useDelay, useMeta, useReference. |
+| middleware | auth oturum ister, guest üye olmayanları kabul eder, cart sepet ve ödeme sırasını kontrol eder. |
+| types, utils, plugins | Ortak TypeScript tipleri, sepet ve giriş kuralları, örnek veriler, Firebase istemci bağlantısı. |
+| server-api, server-api/data | Express, arama ve sıralama kodu, products.json ve catalog.json. |
+| assets, public | CSS, örnek görseller ve sekme ikonu. |
+| scripts, tests | Başlatıcılar, yapısal kontroller, Firebase deneyi ve Vitest testleri. |
+
+Menü, mobil filtreler, mini sepet, adres düzenleme, giriş, hızlı ürün önizleme ve arama panellerini `ui` yönetir. Ayrıca beden rehberi, mağaza stok örneği, çerez, konum, erişilebilirlik ayarları ve bildirimler bulunur. Ürün görselleri büyütülebilir.
+
+## Yerel API
+
+`http://127.0.0.1:3001` altında 14 GET rotası bulunur. Express iki JSON dosyasından 128 ürün, 14 kategori ve 8 markayı okur. Yerel CORS, 400, 404 ve 500 yanıtları tanımlıdır.
+
+- `/health`, `/catalog`, `/categories`, `/brands`, `/campaigns`, `/banners`, `/stores`
+- `/products`, `/search`, `/suggestions`, `/products/:id`, `/products/:id/similar`, `/brands/:slug`, `/campaigns/:slug`
+
+Örnek istek olarak [kadın jean aramasının ikinci sayfasını](http://127.0.0.1:3001/search?q=jean&gender=kadin&sort=asc&limit=2&page=2) açın. Filtreler `q`, `gender`, `category`, `brand`, `campaign`, `color`, `size`, `sort` (asc/desc), `limit` ve `page` alanlarıdır.
+
+## Kontroller
+
+| Komut | İşlev |
+|---|---|
+| npm test | Altı Vitest testi. |
+| npm run typecheck | Nuxt ve Express için strict TypeScript. |
+| npm run check:structure | Dosya sayıları, temel katman denetimi ve JSON ilişkileri. |
+| npm run check:api | Geçici portta 14 uç, arama, sıralama, sayfalama, CORS ve hatalar. |
+| npm run demo:firebase | Yerel Auth ve Firestore'u test verisiyle çalıştırır. |
+| npm run generate | Statik çıktı örneği. Sekiz bilgi rotası ve altı katalog girişini üretir. |
+| npm run build | SSR ve CSR ile statik sayfaları birleştiren üretim derlemesi. |
+| npm run preview | En son build çıktısını ve API'yi başlatır. |
+
+Üretim önizlemesi açıkken ikinci terminalden `node scripts/check-render.mjs` komutunu çalıştırın. Dosya ve tablo eşleşmesini, HTML türlerini, statik dosyaları, meta alanlarını ve 404 durumunu kontrol eder.
+
+Tam akışı denemek için `dev` veya `build` ardından `preview` kullanın. `generate` aynı çıktı klasörüne yazdığı için sonrasında `preview` öncesi tekrar `build` çalıştırın. Statik dosyalar tek başına API'yi içermez.
+
+## Kaynaklar ve bilinen sınırlar
+
+- Ekran düzeni için Pull&Bear Türkiye referans alındı. Ders kataloğunda özgün örnek veriler, yapay zekâyla hazırlanan vitrin ve model görselleri ile [DummyJSON ürün örnekleri](https://dummyjson.com/products) kullanıldı. Metin biçiminde marka adı gösterilir. Teslim deposunda hedef mağazanın logo dosyası, model çekimleri veya gerçek API bağlantısı bulunmaz.
+- Her kampanya, ülke sürümü, yan sayfa ve hesabın tüm durumları için birebir eşleşme doğrulanmadı. Bazı ürünlerde ikinci fotoğraf yakın plan olarak sunulur. Gerçek stok, ödeme, kargo, destek, hediye kartı veya iade hizmeti yoktur. Yorumlar kullanıcıya özeldir.
+- Mobil, tablet ve masaüstü tarayıcı boyutlarında kontrol yapıldı. Tüm cihazlarda test yapılmadı. Firebase entegrasyonu yerel emülatörle doğrulandı. Canlı projeye bağlantı ve bulut e-postası denenmedi.
+- Çalışma yayımlanmadı. Özel depo erişimi, ders onayı ve sözlü savunma öğrenci tarafından tamamlanır. Kullanım günlüğü [AI-LOG.md](AI-LOG.md), sunum alıştırmaları [SAVUNMA.md](SAVUNMA.md) içindedir.
+
+## Sunum dosyaları
+
+[İki sayfalık rapor](rapor.pdf) karşılaşılan sorunları ve çözüm yollarını özetler. [3 dakika 12 saniyelik demo](Demo.mp4) tarayıcı görüntülerinden hazırlanmış, Türkçe açıklamalı sessiz bir videodur. İlk bölümde hedef site ile ders projesi yan yana gösterilir. Karşılaştırma amaçlı hedef site ekranları uygulamanın örnek kataloğunda kullanılmaz.
