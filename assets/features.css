@@ -138,3 +138,140 @@
   background: #0005;
   backdrop-filter: none;
 }
+
+.topic-body {
+  width: min(920px, 90%);
+  margin: 60px auto 110px;
+  font-size: 13px;
+}
+.topic-body h1,
+.topic-body h2,
+.topic-body h3 {
+  font-size: 15px;
+  letter-spacing: 0;
+  margin: 0 0 30px;
+  font-weight: 650;
+}
+.topic-body h1 {
+  text-align: center;
+  margin-bottom: 39px;
+}
+.topic-search {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: min(100%, 50vw);
+  margin: 0 auto 62px;
+  padding: 0 16px;
+  height: 50px;
+  border: 1px solid #888;
+}
+.topic-search input {
+  min-width: 0;
+  flex: 1;
+}
+.topic-body nav {
+  justify-content: center;
+  margin-bottom: 42px;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+.topic-body nav span {
+  color: #606060;
+}
+.topic-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.94fr) minmax(0, 1fr);
+  gap: 32px;
+}
+.topic-box,
+.topic-content aside > a {
+  border: 1px solid var(--line);
+}
+.topic-content aside > a {
+  margin-top: -1px;
+  padding: 20px 22px;
+}
+.topic-box h3 {
+  border-bottom: 1px solid var(--line);
+  padding: 20px 24px;
+  margin: 0;
+}
+.topic-box > div {
+  padding: 23px 24px 30px;
+}
+.topic-box p {
+  line-height: 1.4;
+  margin: 0 0 14px;
+}
+.topic-box {
+  margin-bottom: 30px;
+}
+.topic-box .row {
+  gap: 0;
+  margin-bottom: 24px;
+}
+.topic-box .row a {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 6px;
+  text-align: center;
+  border: 1px solid var(--line);
+}
+.topic-content .feedback {
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+.help-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 1px;
+}
+.help-tiles > * {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid #e6e6e6;
+  margin: -1px 0 0 -1px;
+  height: 158px;
+  text-align: center;
+  padding: 8px;
+  font-size: 13px;
+}
+.help-tiles > *:hover,
+.help-tiles > *[aria-pressed='true'] {
+  position: relative;
+  border-color: #111;
+  z-index: 1;
+  opacity: 1;
+}
+.help-tiles svg {
+  stroke-width: 1;
+}
+@media (max-width: 740px) {
+  .topic-body {
+    margin: 32px auto 72px;
+  }
+  .topic-search {
+    width: 100%;
+    margin-bottom: 34px;
+  }
+  .topic-content {
+    grid-template-columns: 1fr;
+  }
+  .help-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .help-tiles > * {
+    height: 128px;
+  }
+  .topic-box > div,
+  .topic-box h3 {
+    padding: 18px;
+  }
+}

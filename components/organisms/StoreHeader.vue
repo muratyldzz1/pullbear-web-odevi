@@ -29,7 +29,7 @@ const promo = computed(
   () =>
     (searching.value ||
       (!landing.value &&
-        route.path !== '/magazalar' &&
+        !['/teslimat', '/iade', '/iletisim', '/magazalar'].includes(route.path) &&
         !feature.value &&
         !receipt.value &&
         !['/kadin', '/erkek'].includes(route.path))) &&

@@ -1,6 +1,22 @@
 <script setup lang="ts">
 useMeta('Yardım', 'Alışveriş, ödeme, teslimat, iadeler ve hesabın hakkında sık sorulan sorular.')
-const query = ref('')
+const route = useRoute()
+const query = ref(String(route.query.q || ''))
+const icons = [
+  'Store',
+  'Package',
+  'RotateCcw',
+  'Truck',
+  'CreditCard',
+  'Gift',
+  'UserRound',
+  'Shirt',
+] as const
+function category(name: string) {
+  if (name === 'Teslimat') return navigateTo('/teslimat')
+  if (name === 'İade ve değişim') return navigateTo('/iade')
+  selected.value = selected.value === name ? '' : name
+}
 const selected = ref('')
 const categories = [
   'Mağazalar',
@@ -117,7 +133,10 @@ const matching = computed(() =>
     </div>
     <div class="help-body">
       <section v-if="!query">
-        <h2>Kişiselleştirilmiş yardım</h2>
+        <h2>
+          Kişiselleştirilmiş yardım
+          <span class="muted">Hızlı işlem için <PbLink to="/giris">oturum aç</PbLink></span>
+        </h2>
         <div class="help-links">
           <NuxtLink to="/magaza-fisi">Mağaza fişi</NuxtLink>
           <NuxtLink to="/hesabim/siparisler?islem=iptal">Sipariş iptali</NuxtLink>
@@ -126,14 +145,14 @@ const matching = computed(() =>
         </div>
       </section>
       <h2>Kategoriler</h2>
-      <div class="help-links">
+      <div class="help-tiles">
         <button
-          v-for="name in categories"
+          v-for="(name, i) in categories"
           :key="name"
           :aria-pressed="selected === name"
-          @click="selected = selected === name ? '' : name"
+          @click="category(name)"
         >
-          {{ name }}
+          <PbIcon :name="icons[i]" :size="42" />{{ name === 'İade ve değişim' ? 'İadeler' : name }}
         </button>
       </div>
       <h2>{{ selected || 'Sık sorulan sorular' }}</h2>
@@ -192,31 +211,39 @@ const matching = computed(() =>
   font-size: 13px;
 }
 .help-body {
-  max-width: 1050px;
+  width: min(920px, 90%);
   margin: auto;
-  padding: 16px 5vw 70px;
+  padding: 0 0 70px;
 }
 .help-body h2 {
   margin: 50px 0 24px;
 }
+.help-body h2 {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.help-body h2 span {
+  font-weight: 400;
+  font-size: 12px;
+  margin-left: 14px;
+}
 .help-links {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
 }
-.help-links > * {
-  padding: 22px 6px;
-  background: #f6f6f6;
-  text-align: center;
+.help-links a {
+  padding: 12px 22px;
+  border: 1px solid #111;
   font-size: 13px;
-}
-.help-links button[aria-pressed='true'] {
-  background: #111;
-  color: #fff;
 }
 @media (max-width: 740px) {
   .help-links {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .help-body h2 span {
+    display: block;
+    margin: 8px 0;
   }
   .help-banner {
     height: 320px;

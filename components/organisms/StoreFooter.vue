@@ -25,7 +25,7 @@ const socials = [
         <b>Şirket</b><NuxtLink to="/hakkimizda">Biz kimiz?</NuxtLink
         ><a href="https://www.inditexpeople.com/tr/tr/joinus" target="_blank" rel="noopener noreferrer"
           >Bizimle çalış</a
-        ><NuxtLink to="/iade#cayma">Cayma hakkı</NuxtLink
+        ><NuxtLink to="/iade?konu=Nasıl%20iade%20edilir#cayma">Cayma hakkı</NuxtLink
         ><NuxtLink to="/hakkimizda#bilgiler">Resmî bilgiler</NuxtLink
         ><NuxtLink to="/magazalar">Mağazalar</NuxtLink><NuxtLink to="/hizmetler">Hizmetler</NuxtLink>
       </section>
