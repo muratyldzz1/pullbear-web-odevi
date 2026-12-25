@@ -1,9 +1,34 @@
 <script setup lang="ts">
 useMeta('Yardım', 'Alışveriş, ödeme, teslimat, iadeler ve hesabın hakkında sık sorulan sorular.')
 const query = ref('')
+const selected = ref('')
+const categories = [
+  'Mağazalar',
+  'Teslimat',
+  'İade ve değişim',
+  'Siparişler',
+  'Ödeme',
+  'Hediye kartı',
+  'Hesabım',
+  'Ürün',
+]
 const topics = [
   [
-    'Alışveriş',
+    'Mağazalar',
+    'Mağaza fişimi nasıl bulurum?',
+    'Örnek kayıt numaran ile alışverişinin detaylarına ulaşabilirsin.',
+    '/magaza-fisi',
+    'Fişimi bul',
+  ],
+  [
+    'Mağazalar',
+    'En yakın mağazayı nasıl bulurum?',
+    'İl ya da ilçeyi yazarak örnek şubeleri listele.',
+    '/magazalar',
+    'Mağaza ara',
+  ],
+  [
+    'Siparişler',
     'Sepet indirimi nasıl uygulanır?',
     'İki üründe %5, üç veya daha çok üründe %10 indirim otomatik olarak uygulanır.',
     '/sepet',
@@ -31,7 +56,7 @@ const topics = [
     'İade adımları',
   ],
   [
-    'Hesabım',
+    'Siparişler',
     'Siparişimi nereden takip ederim?',
     'Giriş yaptıktan sonra Siparişlerim sayfasında ürünlerini ve son durumu görebilirsin.',
     '/hesabim/siparisler',
@@ -67,34 +92,139 @@ const topics = [
   ],
 ]
 const matching = computed(() =>
-  topics.filter((row) =>
-    normalizeSearch(row.slice(0, 3).join(' ')).includes(normalizeSearch(query.value)),
+  topics.filter(
+    (row) =>
+      (!selected.value || row[0] === selected.value) &&
+      normalizeSearch(row.slice(0, 3).join(' ')).includes(normalizeSearch(query.value)),
   ),
 )
 </script>
 <template>
-  <article class="info narrow">
-    <PbTitle>Yardım</PbTitle>
-    <FormField
-      v-model="query"
-      label="Sıkça sorulan sorularda ara"
-      type="search"
-      placeholder="Örneğin kargo veya beden"
-    />
-    <p v-if="!matching.length" role="status">
-      Bu konuda sonuç yok. <button class="under" @click="query = ''">Aramayı temizle</button>
-    </p>
-    <SectionFold v-for="[topic, title, answer, url, link] in matching" :key="title" :title="title">
-      <b>{{ topic }}</b>
-      <p>{{ answer }}</p>
-      <PbLink :to="url">{{ link }}</PbLink>
-    </SectionFold>
-    <div class="between links">
-      <PbLink to="/hizmetler">Hizmetler</PbLink><PbLink to="/iletisim">Bize ulaş</PbLink>
+  <article>
+    <div class="help-banner">
+      <div class="help-img">
+        <img v-for="n in [0, 1]" :key="n" :src="'/img/hero' + n + '.webp'" alt="" />
+      </div>
+      <h1>Yardım</h1>
+      <label
+        ><PbIcon name="Search" :size="20" /><input
+          v-model="query"
+          @input="selected = ''"
+          placeholder="Nasıl yardımcı olabiliriz?"
+          type="search"
+          aria-label="Yardımda ara"
+      /></label>
+    </div>
+    <div class="help-body">
+      <section v-if="!query">
+        <h2>Kişiselleştirilmiş yardım</h2>
+        <div class="help-links">
+          <NuxtLink to="/hesabim/siparisler">Sipariş takibi</NuxtLink
+          ><NuxtLink to="/iade">İade işlemleri</NuxtLink
+          ><NuxtLink to="/magaza-fisi">Mağaza fişi</NuxtLink>
+        </div>
+      </section>
+      <h2>Kategoriler</h2>
+      <div class="help-links">
+        <button
+          v-for="name in categories"
+          :key="name"
+          :aria-pressed="selected === name"
+          @click="selected = selected === name ? '' : name"
+        >
+          {{ name }}
+        </button>
+      </div>
+      <h2>{{ selected || 'Sık sorulan sorular' }}</h2>
+      <p v-if="!matching.length" role="status">
+        Bu konuda sonuç yok. <button class="under" @click="query = ''">Aramayı temizle</button>
+      </p>
+      <SectionFold v-for="[topic, title, answer, url, link] in matching" :key="title" :title="title">
+        <b>{{ topic }}</b>
+        <p>{{ answer }}</p>
+        <PbLink :to="url">{{ link }}</PbLink>
+      </SectionFold>
+      <div class="between links">
+        <PbLink to="/hizmetler">Hizmetler</PbLink><PbLink to="/iletisim">Bize ulaş</PbLink>
+      </div>
     </div>
   </article>
 </template>
 <style scoped>
+.help-banner {
+  position: relative;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 36px;
+}
+.help-img {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  filter: brightness(0.56);
+  background: #333;
+  overflow: hidden;
+}
+.help-img img {
+  width: 50%;
+  object-position: 50% 25%;
+}
+.help-banner h1 {
+  position: relative;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+.help-banner label {
+  position: relative;
+  display: flex;
+  background: white;
+  gap: 14px;
+  padding: 15px 18px;
+  width: min(655px, 90%);
+}
+.help-banner input {
+  width: 100%;
+  font-size: 13px;
+}
+.help-body {
+  max-width: 1050px;
+  margin: auto;
+  padding: 16px 5vw 70px;
+}
+.help-body h2 {
+  margin: 50px 0 24px;
+}
+.help-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.help-links > * {
+  padding: 22px 6px;
+  background: #f6f6f6;
+  text-align: center;
+  font-size: 13px;
+}
+.help-links button[aria-pressed='true'] {
+  background: #111;
+  color: #fff;
+}
+@media (max-width: 740px) {
+  .help-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .help-banner {
+    height: 320px;
+  }
+  .help-banner h1 {
+    margin-top: 84px;
+  }
+}
+
 .links {
   margin-top: 26px;
 }

@@ -37,7 +37,7 @@ Giriş ekranında görünen açıklama hangi veri kaynağının kullanıldığı
 
 ## Sayfalar ve render seçimi
 
-33 ayrı sayfa, 6 dinamik dosya ve ayrıca `error.vue` bulunur. Rota grupları `nuxt.config.ts` içindeki `routeRules` ile belirlenir. Dinamik parçalarda örneğin `/urun/1009`, `/kategori/yeni`, `/marka/stwd` veya `/kampanya/party` kullanılabilir.
+37 ayrı sayfa, 6 dinamik dosya ve ayrıca `error.vue` bulunur. Rota grupları `nuxt.config.ts` içindeki `routeRules` ile belirlenir. Dinamik parçalarda örneğin `/urun/1009`, `/kategori/yeni`, `/marka/stwd` veya `/kampanya/party` kullanılabilir.
 
 | Rota | Mod | Neden |
 |---|---|---|
@@ -54,6 +54,10 @@ Giriş ekranında görünen açıklama hangi veri kaynağının kullanıldığı
 | /hakkimizda | SSG | Sabit proje tanıtımı. |
 | /yardim | SSG | Sık sorulan sorular sabit, açılır alanlar etkileşimli. |
 | /hizmetler | SSG | Hizmet bağlantıları ve giysi bakımı rehberi. |
+| /magaza-fisi | SSG | Yerel örnek fiş sorgusu. |
+| /uygulama | SSG | Mobil kullanım ve mağaza bağlantısı. |
+| /cerez-politikasi | SSG | Tarayıcı verileri ve tercihler. |
+| /yapay-zeka | SSG | Örnek görseller hakkında bilgi. |
 | /iletisim | SSG | Sabit yardım bağlantıları. |
 | /gizlilik | SSG | Sabit veri açıklaması. |
 | /iade | SSG | Örnek iade koşulları. |

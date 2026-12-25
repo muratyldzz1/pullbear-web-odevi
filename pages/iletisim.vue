@@ -1,14 +1,41 @@
 <script setup lang="ts">
-useMeta('İletişim', 'Önce konuyu seç, ardından ilgili yardım sayfasına ulaş.')
+useMeta('İletişim', 'İade, teslimat ve ürünler için örnek destek ekranı.')
+const channel = ref(''),
+  topic = ref(''),
+  answers = [
+    ['Kargom nerede?', '/hesabim/siparisler'],
+    ['İade yapmak istiyorum', '/iade'],
+    ['Mağaza bilgileri', '/magazalar'],
+    ['Hesabıma erişemiyorum', '/sifremi-unuttum'],
+  ]
 </script>
 <template>
   <article class="info narrow">
-    <PbTitle>İletişim</PbTitle>
-    <p>Önce konuyu seç, ardından ilgili yardım sayfasına ulaş.</p>
-    <p>Bu eğitim uygulaması müşteri hizmetlerine mesaj göndermez.</p>
-    <NuxtLink class="list-link" to="/teslimat">Kargom nerede?</NuxtLink
-    ><NuxtLink class="list-link" to="/iade">Ürünümü iade etmek istiyorum</NuxtLink
-    ><NuxtLink class="list-link" to="/magazalar">Mağaza bilgileri</NuxtLink
-    ><NuxtLink class="list-link" to="/sifremi-unuttum">Hesabıma erişemiyorum</NuxtLink>
+    <PbTitle>Bizimle iletişime geç</PbTitle>
+    <p>Demo destek ekranı. Mesajlar dışarı gönderilmez.</p>
+    <div class="options">
+      <PbChoice
+        v-for="name in ['WhatsApp', 'Sohbet', 'E-posta']"
+        :key="name"
+        :selected="channel === name"
+        @click="channel = name"
+        >{{ name }}</PbChoice
+      >
+    </div>
+    <section v-if="channel" class="hint">
+      <b>{{ channel }} · Örnek destek</b>
+      <p>Bir konu seçerek ilgili işlem ekranına ulaşabilirsin.</p>
+    </section>
+    <button
+      v-for="[title] in answers"
+      :key="title"
+      class="list-link wide between"
+      @click="topic = title"
+    >
+      {{ title }}<PbIcon name="ChevronRight" />
+    </button>
+    <NuxtLink class="btn" v-if="topic" :to="answers.find((a) => a[0] === topic)?.[1] || '/yardim'"
+      >{{ topic }} · Devam et</NuxtLink
+    ><PbLink to="/yardim">Yardım merkezi</PbLink>
   </article>
 </template>

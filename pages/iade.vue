@@ -13,6 +13,9 @@ useMeta(
       izleyebilirsin. Başka bir beden için yeni bir demo siparişi oluştur. Fiziksel teslimat ve para
       iadesi yapılmaz.
     </p>
-    <PbLink to="/hesabim/siparisler">Siparişlerime git</PbLink>
+    <SectionFold id="cayma" title="Cayma hakkı"
+      >Bu örnek siparişi iptal etmek için hazırlık aşamasındaki siparişini seç. Teslim edilmişse iade
+      adımını kullan.</SectionFold
+    ><PbLink to="/hesabim/siparisler">Siparişlerime git</PbLink>
   </article>
 </template>
