@@ -6,14 +6,18 @@ const comparison = process.env.NUXT_PUBLIC_REFERENCE === '1'
 // Önceden derlenmiş bilgi sayfaları ders projesinin ayarlarını içerir.
 // Ayrı karşılaştırma her zaman kendi ortamında, statik çıktı kullanmadan açılır.
 const mode = comparison && requested === 'preview' ? 'dev' : requested
-if (comparison && mode !== 'dev') throw Error('Karşılaştırma yalnız yerel geliştirme modunda açılır.')
+if (comparison && mode !== 'dev')
+  throw Error('Karşılaştırma yalnız yerel geliştirme modunda açılır.')
 if (comparison && !existsSync('../Karsilastirma/selection.json')) {
   throw Error(
     'Karşılaştırma dosyaları bulunamadı. Normal mod için NUXT_PUBLIC_REFERENCE değişkenini kaldır.',
   )
 }
 const port = process.env.PORT || (comparison ? '3100' : '3000')
-const apiPort = comparison ? '3101' : '3001'
+const apiPort = process.env.PB_API_PORT || (comparison ? '3101' : '3001')
+const ports = [port, apiPort].map(Number)
+if (ports.some((n) => !Number.isInteger(n) || n < 1 || n > 65535) || new Set(ports).size !== 2)
+  throw Error('Web ile katalog için iki farklı geçerli port seç.')
 const apiUrl = 'http://127.0.0.1:' + apiPort
 const env = {
   ...process.env,
@@ -22,10 +26,12 @@ const env = {
   HOST: '127.0.0.1',
   PORT: port,
   PB_API_PORT: apiPort,
-  NUXT_PUBLIC_API_BASE: comparison ? apiUrl : process.env.NUXT_PUBLIC_API_BASE || apiUrl,
-  NUXT_PUBLIC_SITE_URL: comparison
-    ? 'http://127.0.0.1:' + port
-    : process.env.NUXT_PUBLIC_SITE_URL || 'http://127.0.0.1:' + port,
+  NUXT_PUBLIC_API_BASE:
+    comparison || process.env.PB_API_PORT ? apiUrl : process.env.NUXT_PUBLIC_API_BASE || apiUrl,
+  NUXT_PUBLIC_SITE_URL:
+    comparison || process.env.PORT
+      ? 'http://127.0.0.1:' + port
+      : process.env.NUXT_PUBLIC_SITE_URL || 'http://127.0.0.1:' + port,
 }
 // Yerel karşılaştırma ve emülatör, ders projesinin gerçek hesabını kullanmamalı.
 if (comparison || env.NUXT_PUBLIC_EMULATOR === '1') {
@@ -46,10 +52,10 @@ function stop() {
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, stop)
 try {
   let running = false
-  for (let i = 0; i < 80 && !running; i++) {
+  for (let i = 0; i < 240 && !running; i++) {
     await new Promise((r) => setTimeout(r, 125))
     if (api.exitCode !== null) throw Error(apiPort + ' portunu kontrol et.')
-    running = await fetch(apiUrl + '/health')
+    running = await fetch(apiUrl + '/health', { signal: AbortSignal.timeout(1000) })
       .then((r) => r.ok)
       .catch(() => false)
   }

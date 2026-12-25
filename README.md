@@ -4,6 +4,10 @@
 
 [Sayfa ve pencerelerin karşılaştırması](EKRANLAR.md) · [Teslim denetimi ve açık maddeler](DENETIM.md)
 
+## UBS paketini açma
+
+Dış klasörde yalnızca `Kaynak.zip`, `Demo.mp4` ve `GitHub.txt` bulunur. Kaynak arşivini aynı konumda açın. Terminalde `package.json` bulunan `Kaynak` klasörüne geçin. Rapor, teknik belgeler, altyazı, görseller ve JSON örnekleri bu klasörün içindedir. Git kopyasında video doğrudan depo kökünde yer alır.
+
 ## Örnek alışveriş
 
 **Misafir olarak devam et** seçeneği, sepetten giriş ekranına geçildiğinde görünür. Eğitim örneği sabit deneme bilgileri kullanır. Misafir siparişi yalnızca bellekte kalır. Üyelikte adres ve sipariş kayıtları hesapla ilişkilendirilir. **DERS15** deneme kodu bu alışverişte adet indiriminin yerine %15 uygular. Aşağıdaki tutar örneğini denerken kampanya kodunu kaldırın.
@@ -18,6 +22,8 @@ npm run dev
 ```
 
 [Mağazayı aç](http://127.0.0.1:3000). Başlatıcı Nuxt için 3000, Express için 3001 portunu kullanır. Ayrı bir API süreci açmayın. Durdurmak için terminalde Ctrl+C kullanın. Derleme, önizleme veya başka mod başlatmadan önce bu iki portu boşaltın.
+
+İkinci bir yerel kopyayı açmak için boş web ve katalog portları seçilebilir. Örneğin macOS ve Linux üzerinde `PORT=3280 PB_API_PORT=3281 npm run dev` ile mağaza `http://127.0.0.1:3280` adresinde açılır. Ders projesinin ilk açılışı için ek ayar gerekmez.
 
 ### Bağlantıyı kontrol etme
 
@@ -117,12 +123,13 @@ Menü, mobil filtreler, mini sepet, adres düzenleme, giriş, hızlı ürün ön
 
 | Komut | İşlev |
 |---|---|
-| npm test | Dokuz Vitest testi. |
+| npm test | 17 Vitest testi. |
 | npm run typecheck | Nuxt ve Express için strict TypeScript. |
+| npm run check:delivery | Vitest sonuçlarını, sayfa listelerini, günlük kayıtlarını, video süresini ve altyazıyı belgelerle karşılaştırır. |
 | npm run check:structure | Dosya sayıları, temel katman denetimi ve JSON ilişkileri. |
 | npm run check:api | Geçici portta 14 uç, arama, sıralama, sayfalama, CORS ve hatalar. |
 | npm run demo:firebase | Yerel Auth ve Firestore'u test verisiyle çalıştırır. |
-| npm run generate | Statik çıktı örneği. Dokuz bilgi rotası ve altı katalog girişini üretir. |
+| npm run generate | Statik çıktı örneği. 13 bilgi rotası ve altı katalog girişini üretir. |
 | npm run build | SSR ve CSR ile statik sayfaları birleştiren üretim derlemesi. |
 | npm run preview | En son build çıktısını ve API'yi başlatır. |
 
@@ -135,10 +142,21 @@ Tam akışı denemek için `dev` veya `build` ardından `preview` kullanın. `ge
 - Ekran düzeni için Pull&Bear Türkiye referans alındı. Ders kataloğunda özgün örnek veriler, [Unsplash fotoğrafları](FOTOGRAFLAR.md) ile [DummyJSON ürün örnekleri](https://dummyjson.com/products) kullanıldı. Metin biçiminde marka adı gösterilir. Teslim deposunda hedef mağazanın logo dosyası, model çekimleri veya gerçek API bağlantısı bulunmaz.
 - Her kampanya, ülke sürümü, yan sayfa ve hesabın tüm durumları için birebir eşleşme doğrulanmadı. 128 ürünün her birinde en az iki farklı fotoğraf vardır. İki vitrin, 46 giysi görseli ve 80 ek fotoğraf 1080 piksel genişliğindedir. [Denim ceket](http://127.0.0.1:3000/urun/1002) aynı modelin iki pozuyla gösterilir. 77 üründe ek fotoğraf farklı bir çekimdir ve stil önerisi olarak etiketlenir. Giyim ürünlerinin ek kareleri ürün kimliğiyle `public/gallery` altında tutulur. Dört ürün kaydında bağlantılı renk seçeneği vardır. Beden seçenekleri ürüne göre değişir. Gerçek stok, ödeme, kargo, destek, hediye kartı veya iade hizmeti yoktur. Yorumlar kullanıcıya özeldir.
 - Mobil, tablet ve masaüstü tarayıcı boyutlarında kontrol yapıldı. Tüm cihazlarda test yapılmadı. Firebase entegrasyonu emülatörde ve gerçek projede denendi. Şifre sıfırlama e-postasının teslimi denenmedi.
-- Çalışma yayımlanmadı. Öğretim üyesine özel depo erişimi, hedef seçimi onayı ve sözlü savunma ayrıca doğrulanmalıdır. Kullanım günlüğü [AI-LOG.md](AI-LOG.md), sunum alıştırmaları [SAVUNMA.md](SAVUNMA.md) içindedir.
+- Çalışma yayımlanmadı. Öğrenci, Pull&Bear seçiminin öğretim üyesi tarafından onaylandığını bildirdi. Özel depoya öğretim üyesi daveti bekliyor. Sözlü savunma öğrencinin sorumluluğunda. Kullanım günlüğü [AI-LOG.md](AI-LOG.md), sunum alıştırmaları [SAVUNMA.md](SAVUNMA.md) içindedir.
 
 Yardım ve hizmet gezintisinde [Türkiye SSS](https://www.pullandbear.com/tr/faqs.html) ve [Hizmetler](https://www.pullandbear.com/tr/page/services.html) başlıkları örnek alındı. Bakım işaretlerinin anlamları [GINETEX](https://www.ginetex.net/GB/labelling/care-symbols.asp) ile kontrol edildi.
 
 ## Sunum dosyaları
 
-[İki sayfalık rapor](rapor.pdf) karşılaşılan sorunları ve çözüm yollarını özetler. [3 dakika 24 saniyelik demo](Demo.mp4) tarayıcı görüntülerinden hazırlanmış, Türkçe açıklamalı sessiz bir videodur. İlk bölümde hedef site ile ders projesi yan yana gösterilir. Karşılaştırma amaçlı hedef site ekranları uygulamanın örnek kataloğunda kullanılmaz. Videoda ilk sürüme ait ekran görüntüleri, 13. sahnede yeni fotoğraflar ve Firebase testinin özeti vardır. Kampanya yazısı, karttan beden seçimi, giriş adımları, ürün yerleşimi, sepet, teslimat, hesap ve bazı paneller ilk kayıttan sonra değişti. İndirim oranları aynı kaldı.
+[İki sayfalık rapor](rapor.pdf) mimariyi ve karşılaşılan sorunları anlatır. 3 dakika 28 saniyelik demo (`Demo.mp4`) 32 sahneden oluşur. Güncel ders sürümü, yerel örnek hesap ve Türkçe ekran açıklamaları kullanıldı. Video sessizdir. [Ayrı altyazı dosyası](Demo.srt) aynı metinleri içerir.
+
+| Zaman | İçerik |
+|---|---|
+| 00:00 | Vitrin, gerçek mağaza ile iki yan yana karşılaştırma, filtre ve telefon görünümü |
+| 00:45 | Jean araması, sonuçlar, galeri ve beden seçimi |
+| 01:18 | Mini sepet, adet değişimi ve indirim |
+| 01:37 | Örnek giriş, adres, hızlı teslimat ve ödeme kontrolü |
+| 02:16 | Sipariş onayı, sipariş geçmişi ve hesap |
+| 02:49 | Adres düzenleme, yorum, kayıt, şifre yardımı, tablet ve destek |
+
+Karşılaştırma için önceden kaydedilmiş iki hedef görüntüsü yalnızca videoda kullanılır. [Ekran tablosunda](EKRANLAR.md) gerçek mağazada incelenebilen bölümler ve yalnızca yerelde denenenler ayrı belirtilmiştir.

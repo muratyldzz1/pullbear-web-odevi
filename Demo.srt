@@ -1,0 +1,159 @@
+1
+00:00:00,000 --> 00:00:06,500
+Pull&Bear Türkiye
+Kadın ve erkek vitrinlerinden başlayan yolculuk, örnek siparişle tamamlanıyor.
+
+2
+00:00:06,500 --> 00:00:13,000
+Kadın koleksiyonu
+Her iki vitrinde altı sütun var. Ödevde farklı fotoğraflar ve örnek ürünler kullanıldı.
+
+3
+00:00:13,000 --> 00:00:19,500
+Yeni ürünler
+Ortadaki başlığı, dört ürün sütununu ve sağdaki filtre düğmesini karşılaştırın.
+
+4
+00:00:19,500 --> 00:00:26,000
+Koleksiyon menüsü
+Kadın ve erkek bölümlerinden kategorilere ve koleksiyonlara geçilebiliyor.
+
+5
+00:00:26,000 --> 00:00:32,500
+Marka dizini
+Sekiz örnek markanın her biri kendi ürün listesine açılıyor.
+
+6
+00:00:32,500 --> 00:00:39,000
+Filtre paneli
+Beden, renk ve fiyat aralığı birlikte seçilebiliyor. Ürün listesi arkada kalıyor.
+
+7
+00:00:39,000 --> 00:00:45,500
+Telefonda alışveriş
+390 piksel genişlikte menü, ürün listesi, filtreler ve ürün detayı.
+
+8
+00:00:45,500 --> 00:00:52,000
+“jean” araması
+Arama kutusuna jean yazınca eşleşen ürünler ve öneriler geliyor.
+
+9
+00:00:52,000 --> 00:00:58,500
+Arama sonuçları
+Tüm sonuçlarda ilk sıradaki Balon baggy jean ürününe geçiyoruz.
+
+10
+00:00:58,500 --> 00:01:05,000
+Ürün detayları
+Ürün 1009 için fiyat 1.890 TL. Beden seçimi sağda, bakım bilgileri solda.
+
+11
+00:01:05,000 --> 00:01:11,500
+Galeri
+İkinci karede jean kumaşı yakından görülüyor. Oklarla iki fotoğraf arasında geçilebiliyor.
+
+12
+00:01:11,500 --> 00:01:18,000
+Beden kontrolü
+Beden seçmeden Ekle düğmesine basınca seçenekler açılıyor. 38 bedeni seçiyoruz.
+
+13
+00:01:18,000 --> 00:01:24,500
+Sepete eklendi
+Eklenen ürünün fotoğrafı, fiyatı ve bedeni sağdaki pencerede görünüyor.
+
+14
+00:01:24,500 --> 00:01:31,000
+Mini sepet
+Sepete git düğmesiyle sepet satırına, kampanya alanına ve önerilere ulaşıyoruz.
+
+15
+00:01:31,000 --> 00:01:37,500
+İki ürün için indirim
+Adedi ikiye çıkardık. 3.780 TL üzerinden %5 indirim tutarı 189 TL.
+
+16
+00:01:37,500 --> 00:01:44,000
+Siparişi işle
+Örnek hesapla devam ediyoruz. Bu kayıt yalnızca yerel deneme verilerini kullanıyor.
+
+17
+00:01:44,000 --> 00:01:50,500
+Teslimat adresi
+Adrese teslim için kayıtlı adresi seçtik. Mağaza ve teslimat noktası da seçenekler arasında.
+
+18
+00:01:50,500 --> 00:01:57,000
+Hızlı teslimat
+Standart kargo ücretsiz. Hızlı seçenekte 99 TL eklenince toplam 3.690 TL oluyor.
+
+19
+00:01:57,000 --> 00:02:03,500
+Ödeme adımı
+Teslimat ve sepet özetini kontrol ediyoruz. Bu form gerçek ödeme bilgisi istemiyor.
+
+20
+00:02:03,500 --> 00:02:10,000
+Eksik bilgi uyarıları
+Yöntem, kod ve onay eksik olduğunda sipariş oluşturulmuyor.
+
+21
+00:02:10,000 --> 00:02:16,500
+Test cüzdanı
+Örnek kodu girdik, koşulları onayladık. Sağdaki özet ve son toplam aynı.
+
+22
+00:02:16,500 --> 00:02:23,000
+Sipariş onayı
+Örnek sipariş alındı. Karttan para çekilmedi ve kargo oluşturulmadı.
+
+23
+00:02:23,000 --> 00:02:29,500
+Sipariş detayları
+Durum çizelgesi, beden ve ürün bilgileri sayfa yenilendiğinde de korunuyor.
+
+24
+00:02:29,500 --> 00:02:36,000
+Siparişlerim
+Yeni kayıt ile daha önce teslim edilen örnek sipariş aynı hesapta görünüyor.
+
+25
+00:02:36,000 --> 00:02:42,500
+Profil
+Kişisel bilgiler ve hesap kısayolları üye bölümünde yer alıyor.
+
+26
+00:02:42,500 --> 00:02:49,000
+Adres defteri
+Kayıtlı adresler siparişte yeniden kullanılabiliyor. Silme işlemi ayrıca onay istiyor.
+
+27
+00:02:49,000 --> 00:02:55,500
+Adres düzenleme
+Kayıtlı adres alanlarını ayrı bir pencerede güncellemek mümkün.
+
+28
+00:02:55,500 --> 00:03:02,000
+Ürün değerlendirmesi
+Ürün sayfasında yazdığımız yorum, yıldızlarıyla birlikte hesapta görünüyor.
+
+29
+00:03:02,000 --> 00:03:08,500
+Kayıt
+Form ad, e-posta, parola kuralları ve koşul onayını denetliyor.
+
+30
+00:03:08,500 --> 00:03:15,000
+Şifre yardımı
+Yerel mod örnek parolayı açıklıyor. Firebase modunda sıfırlama isteği gönderilebiliyor.
+
+31
+00:03:15,000 --> 00:03:21,500
+Tablette alışveriş
+820 piksel genişlikte listeyi, filtreyi ve üye siparişlerini birlikte inceledik.
+
+32
+00:03:21,500 --> 00:03:28,000
+Yardım merkezi
+Teslimat, iade ve hesap soruları konu başlıklarına ayrılıyor.
