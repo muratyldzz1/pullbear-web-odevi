@@ -47,7 +47,7 @@ const collection = computed(() =>
         ['Uzun kollu t-shirt', find('Uzun kollu STWD')],
         ['Kazak | Hırka', category('triko')],
         ['Gömlekler', category('gomlek')],
-        ['Şort', find('Şort')],
+        ['Şort', category('sort')],
       ],
 )
 </script>
@@ -104,11 +104,11 @@ const collection = computed(() =>
       <b>AYAKKABI | ÇANTA</b>
       <NuxtLink :to="category('ayakkabi')">Ayakkabı</NuxtLink>
       <NuxtLink :to="category('canta')">{{ women ? 'Çantalar' : 'Çanta | Sırt çantası' }}</NuxtLink>
-      <NuxtLink v-if="!women" :to="find('Çorap')">İç giyim | Çorap</NuxtLink>
+      <NuxtLink v-if="!women" :to="category('ic-giyim')">İç giyim | Çorap</NuxtLink>
       <NuxtLink :to="find(women ? 'Şapka' : 'Atkı')">{{ women ? 'Kışlık aksesuarlar' : 'Kışlık Aksesuarlar' }}</NuxtLink>
       <NuxtLink :to="category('aksesuar')">{{ women ? 'Aksesuar | Takı' : 'Aksesuarlar' }}</NuxtLink>
       <b>BEAUTY</b>
-      <NuxtLink to="/arama?q=Parf%C3%BCm">{{ women ? 'Parfüm | Makyaj' : 'Parfüm' }}</NuxtLink>
+      <NuxtLink :to="category('parfum')">{{ women ? 'Parfüm | Makyaj' : 'Parfüm' }}</NuxtLink>
       <b>SPECIAL EDITION</b>
       <template v-if="women">
         <NuxtLink :to="find('Creatives')">Creatives</NuxtLink>

@@ -93,6 +93,8 @@ Beş görsel tablosundan 80 kare dışa aktarıldı. Ön ve ikinci fotoğraflar 
 
 **41 · Menü karşılaştırması.** Kadın ve erkek menüleri Türkiye vitriniyle tekrar karşılaştırıldı. Yerel liste, arama ve koleksiyon bağlantıları düzenlendi. Mağazanın tüm stokları örnek katalogda bulunmadığı için bazı bağlantılarda ürün bulunamadığı açıkça belirtilir.
 
+**42 · Kategori kapsamı.** Menü denemesinde seçkide eksik gruplar bulundu. Kadın ve erkek listelerinden 12 ürün ve 28 farklı fotoğraf eklendi. Küçük önizlemeler yerine büyük galeri dosyaları seçildi. Katalogda 140 ürün, 326 farklı fotoğraf ve 18 kategori var. Bağlantı, filtre, galeri ve sayı denetimleri tekrarlandı.
+
 ### Öğrencinin incelemesi
 
 Öğrenci, Pull&Bear seçiminin öğretim üyesi tarafından onaylandığını bildirdi. Yukarıdaki kod değişikliklerini ve denetimleri Codex gerçekleştirdi. Öğrencinin kendi denemesi veya elle yaptığı düzeltme henüz kaydedilmedi.

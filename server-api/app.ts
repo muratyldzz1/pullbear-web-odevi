@@ -26,7 +26,13 @@ if (packed || (process.env.NUXT_PUBLIC_REFERENCE === '1' && existsSync(new URL(l
     for (const banner of data.banners)
       banner.image = banner.gender === 'kadin' ? '/yerel/woman.jpg' : '/yerel/man.jpg'
     data.categories = data.categories.filter(c => !['saat', 'gozluk'].includes(c.slug))
-    data.categories.splice(-2, 0, { slug: 'triko', name: 'Triko' })
+    data.categories.splice(
+      -2, 0,
+      { slug: 'triko', name: 'Triko' },
+      { slug: 'sort', name: 'Şort' },
+      { slug: 'ic-giyim', name: 'İç giyim | Çorap' },
+      { slug: 'parfum', name: 'Parfüm' },
+    )
   }
   products.splice(0, products.length, ...selection)
   data.categories.splice(

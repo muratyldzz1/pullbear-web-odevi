@@ -4,6 +4,7 @@ const route = useRoute(),
   ui = useUiStore(),
   catalog = useCatalogStore()
 const base = useRuntimeConfig().public.apiBase
+const packed = useRuntimeConfig().public.reference === 'local'
 const fields = ['sort', 'size', 'color', 'min', 'max', 'sale', 'category', 'material'] as const
 const fixedCategory = route.path.startsWith('/kategori/') && route.params.slug !== 'yeni'
 const filters = reactive(
@@ -13,7 +14,7 @@ const filters = reactive(
   >,
 )
 const sections = [
-  ['Giysi', ['XS', 'S', 'M', 'L', 'XL', '32', '34', '36', '38', '40', '42', '44']],
+  ['Giysi', [...(packed ? ['XXS'] : []), 'XS', 'S', 'M', 'L', 'XL', '32', '34', '36', '38', '40', '42', '44']],
   ['Ayakkabı', ['35', '36', '37', '38', '39', '40', '41', '42', '43', '44', '45']],
   ['Aksesuarlar', ['Tek', 'S', 'M']],
 ] as const
@@ -22,7 +23,7 @@ const colors = [
   'Beyaz',
   'Ekru',
   'Mavi',
-  ...(useRuntimeConfig().public.reference === 'local' ? ['Orta mavi', 'Orta gri', 'Antrasit', 'Mor'] : []),
+  ...(packed ? ['Orta mavi', 'Orta gri', 'Antrasit', 'Mor', 'Lila', 'Çok renkli'] : []),
   'Gri',
   'Haki',
   'Bej',

@@ -51,6 +51,13 @@ if (existsSync('public/yerel/selection.json')) {
     expect(new Set(rows.map(p => p.reference)).size).toBe(rows.length)
     expect(new Set(rows.map(p => p.category)).size).toBeGreaterThanOrEqual(10)
     expect(new Set(rows.map(p => p.brand)).size).toBeGreaterThanOrEqual(8)
+    const photos = new Set(rows.flatMap(p => [...p.images, ...(p.gallery || [])]))
+    expect(new Set([...photos].map(digest)).size).toBe(photos.size)
+    for (const gender of ['kadin', 'erkek'] as const) {
+      const menu = rows.filter(p => p.gender === gender)
+      for (const group of ['triko', 'sweatshirt', 'parfum', 'tisort', 'ayakkabi', 'canta'])
+        expect(menu.some(p => p.category === group), gender + '/' + group).toBe(true)
+    }
     for (const p of rows) {
       expect(p.reference).toBeTruthy()
       if (p.alternate) expect(rows.find(q => q.id === p.alternate?.id)?.name).toBe(p.name)

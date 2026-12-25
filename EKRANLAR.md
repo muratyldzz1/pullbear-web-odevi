@@ -4,7 +4,7 @@
 
 ## Denetimin kapsamı
 
-37 yerel sayfa tarayıcıda açıldı. Dinamik sayfalarda örnek bağlantılar kullanıldı. [Ders uygulaması](http://127.0.0.1:3000) için ayrıca 128 ürün, 15 kategori görünümü, 8 marka ve 4 kampanyanın HTML çıktıları incelendi. Aynı şablondan gelen farklı kayıtlar ayrı sayfa dosyası sayılmadı.
+37 yerel sayfa tarayıcıda açıldı. Dinamik sayfalarda örnek bağlantılar kullanıldı. [Ders uygulaması](http://127.0.0.1:3000) için ayrıca 140 ürün, 18 kategori görünümü, 8 marka ve 4 kampanyanın HTML çıktıları incelendi. Aynı şablondan gelen farklı kayıtlar ayrı sayfa dosyası sayılmadı.
 
 **Görsel** satırlarında herkese açık hedef ekran veya ilgili bileşen tarayıcıda incelendi. **Kısmi** satırlarında ilgili menü, kısayol veya aynı işlevin başka bir görünümü incelendi. **Yerel** satırlarında projenin kendi ekranı denendi. Bu son gruptaki hedef ekranın görünümü doğrulanmadı. Hiçbir etiket piksel eşitliğini ifade etmez.
 

@@ -49,3 +49,4 @@ Her rota için görülen akışı ve doğrulanamayan durumları ayrı kaydet. T�
 - Ürünleri ve alternatif çekimleri kontrol et. Kadın ve erkek vitrini, liste, filtre ve ürün detayını aynı pencere boyutunda incele.
 - Örnek ödeme ve oturum sınırını koru. Kayıt için kullanılan adresi, anlatımdaki fiyatları ve katalog sayılarını yeni görüntülerle uyumlu hale getir. Eski teslimi koru.
 - Karşılaştırmadan sonra menüdeki kadın ve erkek kategorilerinin sırasını, yazı boyutunu ve kapatma işaretini eşleştir. Seçkiye dahil olmayan ürünlerde gerçek stok bilgisi vermeden aramaya dönüş sun.
+- Türkiye kataloğunda eksik kalan menü gruplarına doğrulanmış ürünler ekle. İlk kartların sırasını koru. Küçük önizlemeleri dışarıda bırak, her ürün için ayrı galeri dosyalarını ve kategori geçişlerini sınayıp kayıt notlarını güncelle.

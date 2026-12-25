@@ -6,7 +6,7 @@
 
 ## Türkiye vitrini
 
-Yerel çekim sürümünü başlatmak için Node.js 22.18 veya daha yeni bir sürümle `npm ci` ve ardından `npm run dev` çalıştırın. `public/yerel/selection.json` varsa başlatıcı Türkiye paketini kendiliğinden seçer. 64 kadın ve 64 erkek ürünü, 15 kategori, 8 örnek marka grubu vardır. Fotoğraflar ve vitrinde kullanılan dosyalar önceden yerel olarak kaydedilmiştir. Canlı mağazadan ürün, stok veya ödeme servisi çağrılmaz. 18 Vitest testi arasında bu paketin ürün kimliklerini, farklı fotoğraflarını ve renk bağlantılarını kontrol eden bir test bulunur.
+Yerel çekim sürümünü başlatmak için Node.js 22.18 veya daha yeni bir sürümle `npm ci` ve ardından `npm run dev` çalıştırın. `public/yerel/selection.json` varsa başlatıcı Türkiye paketini kendiliğinden seçer. 71 kadın ve 69 erkek ürünü, 326 farklı fotoğraf, 18 kategori, 8 örnek marka grubu vardır. Fotoğraflar ve vitrinde kullanılan dosyalar önceden yerel olarak kaydedilmiştir. Canlı mağazadan ürün, stok veya ödeme servisi çağrılmaz. 18 Vitest testi arasında bu paketin ürün kimliklerini, farklı fotoğraflarını ve renk bağlantılarını kontrol eden bir test bulunur.
 
 Görsel paketi herkese açık Git deposunun dışında tutulur. Paket yokken örnek katalog ve 17 Vitest testi çalışır. Örnek katalogdaki jean 1.890 TL'dir. Bu sürümde iki adet jean ve hızlı teslimat toplamı 3.690 TL olur. Aşağıdaki hızlı denemede Türkiye paketinin tutarları kullanılır. Katalog değişiminden sonra önizleme kullanacaksanız `npm run build` komutunu yeniden çalıştırın.
 
@@ -118,7 +118,7 @@ Menü, mobil filtreler, mini sepet, adres düzenleme, giriş, hızlı ürün ön
 
 ## Yerel API
 
-`http://127.0.0.1:3001` altında 14 GET rotası bulunur. Express örnek katalogda 128 ürün, 14 kategori ve 8 marka sunar. Türkiye paketinde 15 kategori vardır. Yerel CORS, 400, 404 ve 500 yanıtları tanımlıdır.
+`http://127.0.0.1:3001` altında 14 GET rotası bulunur. Express örnek katalogda 128 ürün, 14 kategori ve 8 marka sunar. Türkiye paketinde 140 ürün ve 18 kategori vardır. Yerel CORS, 400, 404 ve 500 yanıtları tanımlıdır.
 
 - `/health`, `/catalog`, `/categories`, `/brands`, `/campaigns`, `/banners`, `/stores`
 - `/products`, `/search`, `/suggestions`, `/products/:id`, `/products/:id/similar`, `/brands/:slug`, `/campaigns/:slug`
@@ -146,7 +146,7 @@ Tam akışı denemek için `dev` veya `build` ardından `preview` kullanın. `ge
 ## Kaynaklar ve bilinen sınırlar
 
 - Ekran düzeni için Pull&Bear Türkiye referans alındı. Açık depodaki örnek katalogda özgün örnek veriler, [Unsplash fotoğrafları](FOTOGRAFLAR.md) ile [DummyJSON ürün örnekleri](https://dummyjson.com/products) kullanıldı. Metin biçiminde marka adı gösterilir. Herkese açık depoda hedef mağazanın logo dosyası, model çekimleri veya gerçek API bağlantısı bulunmaz.
-- Her kampanya, ülke sürümü, yan sayfa ve hesabın tüm durumları için birebir eşleşme doğrulanmadı. 128 ürünün her birinde en az iki farklı fotoğraf vardır. Örnek katalogdaki iki vitrin, 46 giysi görseli ve 80 ek fotoğraf 1080 piksel genişliğindedir. [Denim ceket](http://127.0.0.1:3000/urun/1002) aynı modelin iki pozuyla gösterilir. 77 üründe ek fotoğraf farklı bir çekimdir ve stil önerisi olarak etiketlenir. Giyim ürünlerinin ek kareleri ürün kimliğiyle `public/gallery` altında tutulur. Dört ürün kaydında bağlantılı renk seçeneği vardır. Beden seçenekleri ürüne göre değişir. Gerçek stok, ödeme, kargo, destek, hediye kartı veya iade hizmeti yoktur. Yorumlar kullanıcıya özeldir.
+- Her kampanya, ülke sürümü, yan sayfa ve hesabın tüm durumları için birebir eşleşme doğrulanmadı. Her iki katalogdaki her üründe en az iki farklı fotoğraf vardır. Örnek katalogdaki iki vitrin, 46 giysi görseli ve 80 ek fotoğraf 1080 piksel genişliğindedir. Örnek katalogda [denim ceket](http://127.0.0.1:3000/urun/1002) aynı modelin iki pozuyla gösterilir. 77 üründe ek fotoğraf farklı bir çekimdir ve stil önerisi olarak etiketlenir. Giyim ürünlerinin ek kareleri ürün kimliğiyle `public/gallery` altında tutulur. Dört ürün kaydında bağlantılı renk seçeneği vardır. Beden seçenekleri ürüne göre değişir. Gerçek stok, ödeme, kargo, destek, hediye kartı veya iade hizmeti yoktur. Yorumlar kullanıcıya özeldir.
 - Mobil, tablet ve masaüstü tarayıcı boyutlarında kontrol yapıldı. Tüm cihazlarda test yapılmadı. Firebase entegrasyonu emülatörde ve gerçek projede denendi. Şifre sıfırlama e-postasının teslimi denenmedi.
 - Çalışma yayımlanmadı. Öğrenci, Pull&Bear seçiminin öğretim üyesi tarafından onaylandığını bildirdi. Özel depoya öğretim üyesi daveti bekliyor. Sözlü savunma öğrencinin sorumluluğunda. Kullanım günlüğü [AI-LOG.md](AI-LOG.md), sunum alıştırmaları [SAVUNMA.md](SAVUNMA.md) içindedir.
 

@@ -5,7 +5,7 @@ export function list(products: Product[], params: Filter): ProductPage {
   const words = normalize(q).split(/\s+/)
   const categories = new Set<string>()
   const items = products.filter((p) => {
-    const title = normalize([p.name, p.color, p.brand, p.category, p.gender, p.fabric].join(' '))
+    const title = normalize([p.name, p.color, p.brand, p.category, p.gender, p.fabric, ...(p.tags || [])].join(' '))
     const match =
       (!params.min || p.price >= Number(params.min)) &&
       (!params.max || p.price <= Number(params.max)) &&
