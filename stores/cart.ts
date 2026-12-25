@@ -36,7 +36,9 @@ export const useCartStore = defineStore('cart', () => {
   function add(product: Product, size: string) {
     if (!product.sizes.includes(size)) return
     items.value = mergeLines(items.value, [{ product, qty: 1, size }])
-    useUiStore().open('cart')
+    const ui = useUiStore()
+    ui.open('cart')
+    ui.added = { product, qty: 1, size }
   }
   function change(row: CartItem, qty: number) {
     if (qty > 0) row.qty = Math.min(qty, 9)

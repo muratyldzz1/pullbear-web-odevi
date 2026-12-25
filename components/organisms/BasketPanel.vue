@@ -3,6 +3,8 @@ import type { CartItem } from '~/types'
 defineProps<{ page?: boolean; editing?: boolean }>()
 const fav = useFavoritesStore(),
   cart = useCartStore()
+const fieldId = useId(),
+  titleId = useId()
 const couponDialog = ref<HTMLDialogElement>(),
   code = ref(''),
   invalid = ref(false)
@@ -43,7 +45,7 @@ function apply() {
     <dialog
       class="coupon-dialog"
       ref="couponDialog"
-      aria-labelledby="coupon-title"
+      :aria-labelledby="titleId"
       @click.self="couponDialog?.close()"
     >
       <section>
@@ -51,13 +53,13 @@ function apply() {
           <button aria-label="Geri dön" @click="couponDialog?.close()">
             <PbIcon name="ArrowLeft" :size="20" />
           </button>
-          <h2 id="coupon-title">Mevcut kampanyalar</h2>
+          <h2 :id="titleId">Mevcut kampanyalar</h2>
         </div>
         <form @submit.prevent="apply">
-          <label for="promo-code">Kampanya kodu</label>
+          <label :for="fieldId">Kampanya kodu</label>
           <div class="row">
             <input
-              id="promo-code"
+              :id="fieldId"
               v-model="code"
               :readonly="cart.coupon"
               @input="invalid = false"

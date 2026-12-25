@@ -14,7 +14,10 @@ const search = ref('')
 const current = computed(() => props.topics?.find((t) => t.title === route.query.konu))
 const rest = computed(() => props.topics?.filter((t) => t !== current.value))
 const answer = ref('')
-watch(current, () => (answer.value = ''))
+watch(current, () => {
+  answer.value = ''
+  if (!route.hash) window.scrollTo(0, 0)
+})
 </script>
 <template>
   <article class="topic-body">
@@ -54,7 +57,9 @@ watch(current, () => (answer.value = ''))
             {{
               current.title === topics?.[0]?.title && category === 'İadeler'
                 ? 'Ürünü nereye bırakabilirim?'
-                : current.title
+                : current.title === 'Teslimat yöntemleri'
+                  ? 'Süre ve ücretler'
+                  : current.title
             }}
           </h3>
           <div>

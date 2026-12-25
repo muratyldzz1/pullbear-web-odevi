@@ -44,7 +44,21 @@ function removeList() {
 }
 </script>
 <template>
-  <div class="bag-tabs">
+  <div v-if="!page && ui.added" class="just-added">
+    <h2>Sepete eklendi</h2>
+    <BasketLine :line="ui.added" fixed />
+    <div class="row">
+      <NuxtLink class="btn outline" to="/odeme/adres" @click="ui.open('')">Şimdi satın al</NuxtLink
+      ><PbButton @click="ui.added = undefined">Sepete git</PbButton>
+    </div>
+    <button class="under" @click="ui.open('')">Alışverişe devam et</button>
+    <PbRule /><b>Bunu beğenebilirsin</b>
+    <ProductPicks
+      mode="cart"
+      :items="(data?.items || []).filter((p) => p.id !== ui.added?.product.id)"
+    />
+  </div>
+  <div v-else class="bag-tabs">
     <nav class="row sticky-bag">
       <button
         v-for="(label, i) in ['Sepet', 'İstek listesi']"
@@ -178,6 +192,29 @@ function removeList() {
 </template>
 
 <style scoped>
+.just-added {
+  padding: 25px 31px;
+  font-size: 13px;
+}
+.just-added h2 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.just-added :deep(.basket-line .thumb) {
+  width: 60px;
+}
+.just-added .btn {
+  min-height: 32px;
+  padding: 7px 3px;
+  margin: 8px 0;
+  font-size: 12px;
+}
+.just-added > .under {
+  display: block;
+  margin: 4px auto 32px;
+  font-size: 12px;
+}
+
 .pay-foot {
   font-size: 13px;
   border-top: 1px solid #111;

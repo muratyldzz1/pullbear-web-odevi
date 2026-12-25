@@ -7,14 +7,14 @@ const pick = ref(''),
 function add(item: Product, size: string) {
   pick.value = ''
   cart.add(item, size)
-  useUiStore().toast('Sepete eklendi')
+  nextTick(() => document.querySelector('dialog.cart')?.scrollTo(0, 0))
 }
 const ui = useUiStore(),
   fav = useFavoritesStore()
 </script>
 <template>
   <div :class="['product-picks', mode]">
-    <article v-for="p in items" :key="p.id" @keydown.esc.stop="pick = ''">
+    <article v-for="p in items" :key="p.id" @keydown.esc="pick = ''">
       <div class="pick-photo">
         <NuxtLink :to="'/urun/' + p.id" @click="ui.open('')"
           ><PbImage :src="p.images[0]" :alt="p.name" loading="lazy"

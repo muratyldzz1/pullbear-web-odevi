@@ -15,12 +15,10 @@ defineProps<{ basket?: boolean }>()
       Sepet indirimi<PbPrice :price="-cart.money.discount" />
     </p>
     <p v-if="!basket && cart.shipping" class="between">
-      Gönderi<span v-if="!cart.shipping">Henüz seçilmedi</span
-      ><PbPrice v-else-if="cart.fee" :price="cart.fee" /><span v-else>Ücretsiz</span>
+      Gönderi<PbPrice v-if="cart.fee" :price="cart.fee" /><span v-else>Ücretsiz</span>
     </p>
     <p v-if="!basket && cart.collecting && cart.pickup">
-      <b>{{ cart.shipping }}</b
-      ><br />{{ cart.pickup }}
+      <b>{{ cart.shipping }}</b><br />{{ cart.pickup }}
     </p>
     <PbRule />
     <p class="between bold">Toplam<PbPrice :price="basket ? cart.money.net : cart.total" /></p>

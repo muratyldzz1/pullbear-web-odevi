@@ -208,6 +208,7 @@
   margin-bottom: 30px;
 }
 .topic-box .row {
+  align-items: stretch;
   gap: 0;
   margin-bottom: 24px;
 }

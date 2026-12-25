@@ -102,7 +102,7 @@ function proceed() {
               'Cep telefonu': cart.guestAddress.phone,
             }"
             :key="k"
-            >{{ k }}<input class="text-input" :value="v" readonly
+            >{{ k }}<input class="text-input" :value="v" readonly aria-readonly="true"
           /></label>
         </div>
         <h2>Gönderi bilgileri</h2>
@@ -115,7 +115,7 @@ function proceed() {
               Ülke: 'Türkiye',
             }"
             :key="k"
-            >{{ k }}<input class="text-input" :value="v" readonly
+            >{{ k }}<input class="text-input" :value="v" readonly aria-readonly="true"
           /></label>
         </div>
         <p class="muted">
