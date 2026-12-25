@@ -1,0 +1,104 @@
+.account,
+.checkout {
+  display: grid;
+  grid-template-columns: 225px minmax(0, 1fr);
+  gap: 6vw;
+}
+.checkout {
+  grid-template-columns: minmax(0, 1.6fr) minmax(330px, 1fr);
+}
+.account-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 22px;
+}
+.account-nav .router-link-exact-active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+.list-link {
+  display: block;
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+}
+.list-link.between {
+  display: flex;
+}
+.address {
+  border: 1px solid var(--line);
+  padding: 20px;
+  margin: 18px 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.address .under {
+  margin-right: 18px;
+}
+.address.selected {
+  border-color: #111;
+}
+.summary {
+  border: 1px solid var(--line);
+  align-self: start;
+  padding: 26px;
+}
+.steps {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  margin: 20px 0;
+}
+.steps a {
+  text-decoration: underline;
+}
+.short {
+  max-width: 420px;
+}
+.basket-line {
+  display: flex;
+  gap: 18px;
+  margin: 16px 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.basket-line .thumb {
+  width: 27%;
+  max-width: 140px;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+  align-self: start;
+}
+.basket-line .flex1 {
+  overflow-wrap: anywhere;
+}
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.qty button {
+  padding: 4px;
+}
+.mini-bottom {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 15px 0 1px;
+}
+.gift {
+  background: #121212;
+  color: #fff;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 1.8;
+  max-width: 350px;
+  font-weight: 700;
+  font-size: 22px;
+}
+.gift .price {
+  font-size: 18px;
+  font-weight: 400;
+}

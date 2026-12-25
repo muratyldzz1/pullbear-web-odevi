@@ -1,0 +1,227 @@
+.listing {
+  padding: 0 var(--gutter) 42px;
+}
+.toolbar {
+  min-height: 66px;
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20% 7px;
+  text-align: center;
+}
+.toolbar h1 {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.toolbar > div {
+  position: absolute;
+  right: 0;
+  display: flex;
+  gap: 25px;
+}
+.view-switch i {
+  display: none;
+  font-style: normal;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 54px 12px;
+}
+.grid.compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.card-img {
+  display: block;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 2/3;
+  background: #f4f4f4;
+}
+.card-img img + img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.28s;
+}
+@media (hover: hover) {
+  .card-img:hover img + img {
+    opacity: 1;
+  }
+}
+.card-img img:not(.pack) {
+  object-position: center 34%;
+}
+.card-text {
+  padding: 11px 8px 0;
+  font-size: 13px;
+}
+.card-text .row {
+  gap: 5px;
+}
+.card-text .price-line {
+  margin-top: 3px;
+}
+.filters {
+  padding: 23px 0 65px;
+}
+.filters > .options,
+.filters > div > .options {
+  margin: 18px 0 48px;
+}
+.filter-foot {
+  position: fixed;
+  bottom: 0;
+  background: #fff;
+  right: 0;
+  width: min(100%, 409px);
+  display: flex;
+  gap: 14px;
+  border-top: 1px solid #999;
+  padding: 0 16px;
+}
+.filters .choice {
+  min-width: 28px;
+  padding: 6px;
+}
+.editorial {
+  display: block;
+  padding-top: 16px;
+}
+.editorial > span,
+.editorial h1 {
+  margin-left: 2.2vw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.editorial h1 {
+  font-size: clamp(36px, 6.7vw, 128px);
+  margin-bottom: 12px;
+}
+.editorial > span {
+  font-size: clamp(12px, 1.35vw, 23px);
+}
+.lookbook {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.lookbook img {
+  aspect-ratio: 2/3;
+  min-height: 0;
+  height: auto;
+}
+.enter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: underline;
+  font-size: 16px;
+  gap: 10px;
+  margin: 30px auto;
+}
+.collection-links {
+  display: flex;
+  justify-content: center;
+  gap: 4vw;
+  padding: 58px 0;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-size: 3vw;
+}
+.product-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  align-items: start;
+  gap: 5vw;
+  padding: 0 var(--gutter) 100px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.gallery button {
+  aspect-ratio: 2/3;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #f4f4f4;
+}
+.gallery button:hover {
+  opacity: 1;
+}
+.product-layout aside {
+  position: sticky;
+  top: 24px;
+  padding-top: 26px;
+}
+.buy h1 {
+  font-size: 18px;
+}
+.buy .price-line {
+  margin: 10px 0 28px;
+}
+.buy p {
+  margin: 25px 0;
+}
+.buy .btn {
+  margin: 25px 0;
+}
+.buy > .under {
+  margin: 20px 0;
+}
+.fold {
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.fold summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 20px 0;
+}
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+.fold[open] summary svg {
+  transform: rotate(45deg);
+}
+.fold > div {
+  padding: 0 0 20px;
+}
+.quick-image {
+  display: block;
+  overflow: hidden;
+  height: 40vh;
+  background: #f6f6f6;
+  margin-bottom: 22px;
+}
+.quick-image img {
+  object-position: center 28%;
+  object-fit: contain;
+}
+.zoom {
+  padding: 0;
+  margin: auto;
+  border: none;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-out;
+}
+.zoom button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 3;
+  background: white;
+  padding: 5px;
+}
+.zoom img {
+  object-fit: contain;
+  min-height: 130vh;
+  height: auto;
+  max-width: 990px;
+  margin: auto;
+}
