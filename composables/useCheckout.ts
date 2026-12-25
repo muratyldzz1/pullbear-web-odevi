@@ -3,7 +3,9 @@ export function useCheckout() {
   const auth = useAuthStore(),
     cart = useCartStore(),
     { $account } = useNuxtApp()
-  const address = computed(() => auth.addresses.find((a) => a.id === cart.addressId))
+  const address = computed(
+    () => cart.guestAddress ?? auth.addresses.find((a) => a.id === cart.addressId),
+  )
   const busy = ref(false),
     error = ref('')
   async function finish() {
@@ -19,6 +21,12 @@ export function useCheckout() {
       fee: cart.fee,
       total: cart.total,
       status: 'Hazırlanıyor',
+    }
+    if (!auth.user) {
+      cart.guestOrder = order
+      cart.clear()
+      await navigateTo('/onay/' + order.id, { replace: true })
+      return
     }
     const previous = cart.items
     auth.orders.unshift(order)
