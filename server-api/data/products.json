@@ -7,7 +7,7 @@
     "brand": "stwd",
     "price": 2590,
     "before": 0,
-    "color": "Kahverengi",
+    "color": "Siyah",
     "sizes": [
       "XS",
       "S",
@@ -20,7 +20,8 @@
       "/gallery/1001.webp"
     ],
     "fabric": "Karışım kumaş",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1009",
@@ -43,7 +44,8 @@
       "/gallery/1009.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1017",
@@ -53,7 +55,7 @@
     "brand": "pacific-republic",
     "price": 1290,
     "before": 0,
-    "color": "Gri",
+    "color": "Beyaz",
     "sizes": [
       "XS",
       "S",
@@ -69,9 +71,10 @@
     "collection": "kis",
     "alternate": {
       "id": "1018",
-      "color": "Bordo",
-      "swatch": "#c9c9cb"
-    }
+      "color": "Pembe",
+      "swatch": "#e8b4b8"
+    },
+    "styling": true
   },
   {
     "id": "1025",
@@ -98,8 +101,9 @@
     "alternate": {
       "id": "1026",
       "color": "Siyah",
-      "swatch": "#fcfcfc"
-    }
+      "swatch": "#151515"
+    },
+    "styling": true
   },
   {
     "id": "1002",
@@ -126,7 +130,7 @@
   },
   {
     "id": "1010",
-    "name": "Baggy jean",
+    "name": "Yüksek bel jean",
     "gender": "kadin",
     "category": "jean",
     "brand": "aero",
@@ -145,7 +149,8 @@
       "/gallery/1010.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "party"
+    "collection": "party",
+    "styling": true
   },
   {
     "id": "1018",
@@ -155,7 +160,7 @@
     "brand": "blue-studio",
     "price": 1190,
     "before": 1390,
-    "color": "Bordo",
+    "color": "Pembe",
     "sizes": [
       "XS",
       "S",
@@ -171,9 +176,10 @@
     "collection": "kis",
     "alternate": {
       "id": "1017",
-      "color": "Gri",
-      "swatch": "#681f30"
-    }
+      "color": "Beyaz",
+      "swatch": "#fdfdfd"
+    },
+    "styling": true
   },
   {
     "id": "1026",
@@ -200,8 +206,9 @@
     "alternate": {
       "id": "1025",
       "color": "Beyaz",
-      "swatch": "#161616"
-    }
+      "swatch": "#fdfdfd"
+    },
+    "styling": true
   },
   {
     "id": "1033",
@@ -224,7 +231,8 @@
       "/gallery/1033.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1041",
@@ -313,7 +321,8 @@
       "/gallery/1003.webp"
     ],
     "fabric": "Karışım kumaş",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1011",
@@ -323,7 +332,7 @@
     "brand": "stwd",
     "price": 1890,
     "before": 2090,
-    "color": "Lacivert",
+    "color": "Mavi",
     "sizes": [
       "32",
       "34",
@@ -336,17 +345,18 @@
       "/gallery/1011.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1019",
-    "name": "Bisiklet yaka sweatshirt",
+    "name": "Kapüşonlu sweatshirt",
     "gender": "kadin",
     "category": "sweatshirt",
     "brand": "everyday",
     "price": 1490,
     "before": 0,
-    "color": "Lacivert",
+    "color": "Siyah",
     "sizes": [
       "XS",
       "S",
@@ -363,7 +373,7 @@
   },
   {
     "id": "1027",
-    "name": "Bisiklet yaka tişört",
+    "name": "Baskılı tişört",
     "gender": "kadin",
     "category": "tisort",
     "brand": "edition-91",
@@ -382,7 +392,8 @@
       "/gallery/1027.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1004",
@@ -405,7 +416,8 @@
       "/gallery/1004.webp"
     ],
     "fabric": "Karışım kumaş",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1005",
@@ -415,7 +427,7 @@
     "brand": "nord",
     "price": 2490,
     "before": 2690,
-    "color": "Kahverengi",
+    "color": "Siyah",
     "sizes": [
       "XS",
       "S",
@@ -428,7 +440,8 @@
       "/gallery/1005.webp"
     ],
     "fabric": "Karışım kumaş",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1006",
@@ -451,7 +464,8 @@
       "/gallery/1006.webp"
     ],
     "fabric": "Karışım kumaş",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1007",
@@ -474,7 +488,8 @@
       "/gallery/1007.webp"
     ],
     "fabric": "Karışım kumaş",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1008",
@@ -497,7 +512,8 @@
       "/gallery/1008.webp"
     ],
     "fabric": "Karışım kumaş",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1012",
@@ -520,7 +536,8 @@
       "/gallery/1012.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1013",
@@ -543,11 +560,12 @@
       "/gallery/1013.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1014",
-    "name": "Urban Baggy jean",
+    "name": "Urban Yüksek bel jean",
     "gender": "kadin",
     "category": "jean",
     "brand": "everyday",
@@ -566,7 +584,8 @@
       "/gallery/1014.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "party"
+    "collection": "party",
+    "styling": true
   },
   {
     "id": "1015",
@@ -576,7 +595,7 @@
     "brand": "nord",
     "price": 1890,
     "before": 0,
-    "color": "Lacivert",
+    "color": "Mavi",
     "sizes": [
       "32",
       "34",
@@ -589,7 +608,8 @@
       "/gallery/1015.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1016",
@@ -612,7 +632,8 @@
       "/gallery/1016.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1020",
@@ -622,7 +643,7 @@
     "brand": "nord",
     "price": 1290,
     "before": 0,
-    "color": "Ekru",
+    "color": "Gri",
     "sizes": [
       "XS",
       "S",
@@ -635,7 +656,8 @@
       "/gallery/1020.webp"
     ],
     "fabric": "Şardonlu pamuk",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1021",
@@ -645,7 +667,7 @@
     "brand": "edition-91",
     "price": 1190,
     "before": 1390,
-    "color": "Gri",
+    "color": "Beyaz",
     "sizes": [
       "XS",
       "S",
@@ -658,7 +680,8 @@
       "/gallery/1021.webp"
     ],
     "fabric": "Şardonlu pamuk",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1022",
@@ -668,7 +691,7 @@
     "brand": "district",
     "price": 1490,
     "before": 0,
-    "color": "Bordo",
+    "color": "Pembe",
     "sizes": [
       "XS",
       "S",
@@ -681,17 +704,18 @@
       "/gallery/1022.webp"
     ],
     "fabric": "Şardonlu pamuk",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1023",
-    "name": "Vintage Bisiklet yaka sweatshirt",
+    "name": "Vintage Kapüşonlu sweatshirt",
     "gender": "kadin",
     "category": "sweatshirt",
     "brand": "aero",
     "price": 1290,
     "before": 0,
-    "color": "Lacivert",
+    "color": "Siyah",
     "sizes": [
       "XS",
       "S",
@@ -704,7 +728,8 @@
       "/gallery/1023.webp"
     ],
     "fabric": "Şardonlu pamuk",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1024",
@@ -714,7 +739,7 @@
     "brand": "stwd",
     "price": 1190,
     "before": 1390,
-    "color": "Ekru",
+    "color": "Gri",
     "sizes": [
       "XS",
       "S",
@@ -727,17 +752,18 @@
       "/gallery/1024.webp"
     ],
     "fabric": "Şardonlu pamuk",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1028",
-    "name": "Çizgili tişört",
+    "name": "Bisiklet yaka tişört",
     "gender": "kadin",
     "category": "tisort",
     "brand": "district",
     "price": 290,
     "before": 490,
-    "color": "Gri",
+    "color": "Beyaz",
     "sizes": [
       "XS",
       "S",
@@ -750,7 +776,8 @@
       "/gallery/1028.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1029",
@@ -773,7 +800,8 @@
       "/gallery/1029.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1030",
@@ -796,11 +824,12 @@
       "/gallery/1030.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "party"
+    "collection": "party",
+    "styling": true
   },
   {
     "id": "1031",
-    "name": "Vintage Bisiklet yaka tişört",
+    "name": "Vintage Baskılı tişört",
     "gender": "kadin",
     "category": "tisort",
     "brand": "pacific-republic",
@@ -819,17 +848,18 @@
       "/gallery/1031.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1032",
-    "name": "Relaxed Çizgili tişört",
+    "name": "Relaxed Bisiklet yaka tişört",
     "gender": "kadin",
     "category": "tisort",
     "brand": "blue-studio",
     "price": 590,
     "before": 0,
-    "color": "Gri",
+    "color": "Beyaz",
     "sizes": [
       "XS",
       "S",
@@ -842,7 +872,8 @@
       "/gallery/1032.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1034",
@@ -865,11 +896,12 @@
       "/gallery/1034.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1035",
-    "name": "Pamuklu Bisiklet yaka tişört",
+    "name": "Pamuklu Baskılı tişört",
     "gender": "kadin",
     "category": "basic",
     "brand": "pacific-republic",
@@ -888,17 +920,18 @@
       "/gallery/1035.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1036",
-    "name": "Pamuklu Çizgili tişört",
+    "name": "Pamuklu Bisiklet yaka tişört",
     "gender": "kadin",
     "category": "basic",
     "brand": "blue-studio",
     "price": 1190,
     "before": 0,
-    "color": "Gri",
+    "color": "Beyaz",
     "sizes": [
       "XS",
       "S",
@@ -911,7 +944,8 @@
       "/gallery/1036.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1037",
@@ -1468,7 +1502,8 @@
       "/gallery/1065.webp"
     ],
     "fabric": "Karışım kumaş",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1073",
@@ -1501,7 +1536,7 @@
     "brand": "blue-studio",
     "price": 1290,
     "before": 0,
-    "color": "Gri",
+    "color": "Beyaz",
     "sizes": [
       "XS",
       "S",
@@ -1514,7 +1549,8 @@
       "/gallery/1081.webp"
     ],
     "fabric": "Şardonlu pamuk",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1089",
@@ -1537,7 +1573,8 @@
       "/gallery/1089.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1066",
@@ -1560,7 +1597,8 @@
       "/gallery/1066.webp"
     ],
     "fabric": "Karışım kumaş",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1074",
@@ -1583,7 +1621,8 @@
       "/gallery/1074.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "party"
+    "collection": "party",
+    "styling": true
   },
   {
     "id": "1082",
@@ -1593,7 +1632,7 @@
     "brand": "everyday",
     "price": 1190,
     "before": 1390,
-    "color": "Bordo",
+    "color": "Kahverengi",
     "sizes": [
       "XS",
       "S",
@@ -1606,7 +1645,8 @@
       "/gallery/1082.webp"
     ],
     "fabric": "Şardonlu pamuk",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1090",
@@ -1629,7 +1669,8 @@
       "/gallery/1090.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "party"
+    "collection": "party",
+    "styling": true
   },
   {
     "id": "1097",
@@ -1652,7 +1693,8 @@
       "/gallery/1097.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1105",
@@ -1675,7 +1717,8 @@
       "/gallery/1105.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "party"
+    "collection": "party",
+    "styling": true
   },
   {
     "id": "1113",
@@ -1722,13 +1765,13 @@
   },
   {
     "id": "1067",
-    "name": "Süet bomber ceket",
+    "name": "Kürklü yaka ceket",
     "gender": "erkek",
     "category": "ceket",
     "brand": "everyday",
     "price": 2790,
     "before": 0,
-    "color": "Kahverengi",
+    "color": "Siyah",
     "sizes": [
       "XS",
       "S",
@@ -1741,11 +1784,12 @@
       "/gallery/1067.webp"
     ],
     "fabric": "Karışım kumaş",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1075",
-    "name": "Wide leg jean",
+    "name": "Düz kesim jean",
     "gender": "erkek",
     "category": "jean",
     "brand": "pacific-republic",
@@ -1764,17 +1808,18 @@
       "/gallery/1075.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1083",
-    "name": "Bisiklet yaka sweatshirt",
+    "name": "Basic hoodie",
     "gender": "erkek",
     "category": "sweatshirt",
     "brand": "nord",
     "price": 1490,
     "before": 0,
-    "color": "Lacivert",
+    "color": "Siyah",
     "sizes": [
       "XS",
       "S",
@@ -1787,17 +1832,18 @@
       "/gallery/1083.webp"
     ],
     "fabric": "Şardonlu pamuk",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1091",
-    "name": "Bisiklet yaka tişört",
+    "name": "Kontrast yakalı tişört",
     "gender": "erkek",
     "category": "tisort",
     "brand": "district",
     "price": 690,
     "before": 0,
-    "color": "Kırmızı",
+    "color": "Lacivert",
     "sizes": [
       "XS",
       "S",
@@ -1810,17 +1856,18 @@
       "/gallery/1091.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1068",
-    "name": "Cepli ceket",
+    "name": "Cepli denim ceket",
     "gender": "erkek",
     "category": "ceket",
     "brand": "nord",
     "price": 2590,
     "before": 0,
-    "color": "Haki",
+    "color": "Mavi",
     "sizes": [
       "XS",
       "S",
@@ -1833,7 +1880,8 @@
       "/gallery/1068.webp"
     ],
     "fabric": "Karışım kumaş",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1069",
@@ -1856,7 +1904,8 @@
       "/gallery/1069.webp"
     ],
     "fabric": "Karışım kumaş",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1070",
@@ -1879,17 +1928,18 @@
       "/gallery/1070.webp"
     ],
     "fabric": "Karışım kumaş",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1071",
-    "name": "Vintage Süet bomber ceket",
+    "name": "Vintage Kürklü yaka ceket",
     "gender": "erkek",
     "category": "ceket",
     "brand": "aero",
     "price": 2590,
     "before": 0,
-    "color": "Kahverengi",
+    "color": "Siyah",
     "sizes": [
       "XS",
       "S",
@@ -1902,17 +1952,18 @@
       "/gallery/1071.webp"
     ],
     "fabric": "Karışım kumaş",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1072",
-    "name": "Relaxed Cepli ceket",
+    "name": "Relaxed Cepli denim ceket",
     "gender": "erkek",
     "category": "ceket",
     "brand": "stwd",
     "price": 2490,
     "before": 2690,
-    "color": "Haki",
+    "color": "Mavi",
     "sizes": [
       "XS",
       "S",
@@ -1925,17 +1976,18 @@
       "/gallery/1072.webp"
     ],
     "fabric": "Karışım kumaş",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1076",
-    "name": "Yıkamalı jean",
+    "name": "Yırtık jean",
     "gender": "erkek",
     "category": "jean",
     "brand": "blue-studio",
     "price": 1890,
     "before": 0,
-    "color": "Gri",
+    "color": "Mavi",
     "sizes": [
       "32",
       "34",
@@ -1948,7 +2000,8 @@
       "/gallery/1076.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1077",
@@ -1971,7 +2024,8 @@
       "/gallery/1077.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1078",
@@ -1994,11 +2048,12 @@
       "/gallery/1078.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "party"
+    "collection": "party",
+    "styling": true
   },
   {
     "id": "1079",
-    "name": "Vintage Wide leg jean",
+    "name": "Vintage Düz kesim jean",
     "gender": "erkek",
     "category": "jean",
     "brand": "edition-91",
@@ -2017,17 +2072,18 @@
       "/gallery/1079.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1080",
-    "name": "Relaxed Yıkamalı jean",
+    "name": "Relaxed Yırtık jean",
     "gender": "erkek",
     "category": "jean",
     "brand": "district",
     "price": 1990,
     "before": 0,
-    "color": "Gri",
+    "color": "Mavi",
     "sizes": [
       "32",
       "34",
@@ -2040,7 +2096,8 @@
       "/gallery/1080.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1084",
@@ -2050,7 +2107,7 @@
     "brand": "edition-91",
     "price": 1290,
     "before": 0,
-    "color": "Ekru",
+    "color": "Beyaz",
     "sizes": [
       "XS",
       "S",
@@ -2063,7 +2120,8 @@
       "/gallery/1084.webp"
     ],
     "fabric": "Şardonlu pamuk",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1085",
@@ -2073,7 +2131,7 @@
     "brand": "district",
     "price": 1190,
     "before": 1390,
-    "color": "Gri",
+    "color": "Beyaz",
     "sizes": [
       "XS",
       "S",
@@ -2086,7 +2144,8 @@
       "/gallery/1085.webp"
     ],
     "fabric": "Şardonlu pamuk",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1086",
@@ -2096,7 +2155,7 @@
     "brand": "aero",
     "price": 1490,
     "before": 0,
-    "color": "Bordo",
+    "color": "Kahverengi",
     "sizes": [
       "XS",
       "S",
@@ -2109,17 +2168,18 @@
       "/gallery/1086.webp"
     ],
     "fabric": "Şardonlu pamuk",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1087",
-    "name": "Vintage Bisiklet yaka sweatshirt",
+    "name": "Vintage Basic hoodie",
     "gender": "erkek",
     "category": "sweatshirt",
     "brand": "stwd",
     "price": 1290,
     "before": 0,
-    "color": "Lacivert",
+    "color": "Siyah",
     "sizes": [
       "XS",
       "S",
@@ -2132,7 +2192,8 @@
       "/gallery/1087.webp"
     ],
     "fabric": "Şardonlu pamuk",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1088",
@@ -2142,7 +2203,7 @@
     "brand": "pacific-republic",
     "price": 1190,
     "before": 1390,
-    "color": "Ekru",
+    "color": "Beyaz",
     "sizes": [
       "XS",
       "S",
@@ -2155,17 +2216,18 @@
       "/gallery/1088.webp"
     ],
     "fabric": "Şardonlu pamuk",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1092",
-    "name": "Çizgili tişört",
+    "name": "Bisiklet yaka tişört",
     "gender": "erkek",
     "category": "tisort",
     "brand": "aero",
     "price": 290,
     "before": 490,
-    "color": "Gri",
+    "color": "Beyaz",
     "sizes": [
       "XS",
       "S",
@@ -2178,7 +2240,8 @@
       "/gallery/1092.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1093",
@@ -2201,7 +2264,8 @@
       "/gallery/1093.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1094",
@@ -2224,17 +2288,18 @@
       "/gallery/1094.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "party"
+    "collection": "party",
+    "styling": true
   },
   {
     "id": "1095",
-    "name": "Vintage Bisiklet yaka tişört",
+    "name": "Vintage Kontrast yakalı tişört",
     "gender": "erkek",
     "category": "tisort",
     "brand": "blue-studio",
     "price": 290,
     "before": 490,
-    "color": "Kırmızı",
+    "color": "Lacivert",
     "sizes": [
       "XS",
       "S",
@@ -2247,17 +2312,18 @@
       "/gallery/1095.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1096",
-    "name": "Relaxed Çizgili tişört",
+    "name": "Relaxed Bisiklet yaka tişört",
     "gender": "erkek",
     "category": "tisort",
     "brand": "everyday",
     "price": 590,
     "before": 0,
-    "color": "Gri",
+    "color": "Beyaz",
     "sizes": [
       "XS",
       "S",
@@ -2270,7 +2336,8 @@
       "/gallery/1096.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "gunluk"
+    "collection": "gunluk",
+    "styling": true
   },
   {
     "id": "1098",
@@ -2293,17 +2360,18 @@
       "/gallery/1098.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1099",
-    "name": "Pamuklu Bisiklet yaka tişört",
+    "name": "Pamuklu Kontrast yakalı tişört",
     "gender": "erkek",
     "category": "basic",
     "brand": "blue-studio",
     "price": 1190,
     "before": 1390,
-    "color": "Kırmızı",
+    "color": "Lacivert",
     "sizes": [
       "XS",
       "S",
@@ -2316,17 +2384,18 @@
       "/gallery/1099.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1100",
-    "name": "Pamuklu Çizgili tişört",
+    "name": "Pamuklu Bisiklet yaka tişört",
     "gender": "erkek",
     "category": "basic",
     "brand": "everyday",
     "price": 1190,
     "before": 0,
-    "color": "Gri",
+    "color": "Beyaz",
     "sizes": [
       "XS",
       "S",
@@ -2339,7 +2408,8 @@
       "/gallery/1100.webp"
     ],
     "fabric": "Pamuklu jarse",
-    "collection": "kis"
+    "collection": "kis",
+    "styling": true
   },
   {
     "id": "1101",
@@ -2454,11 +2524,12 @@
       "/gallery/1106.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "party"
+    "collection": "party",
+    "styling": true
   },
   {
     "id": "1107",
-    "name": "Denim pantolon · Wide leg jean",
+    "name": "Denim pantolon · Düz kesim jean",
     "gender": "erkek",
     "category": "pantolon",
     "brand": "edition-91",
@@ -2477,17 +2548,18 @@
       "/gallery/1107.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "party"
+    "collection": "party",
+    "styling": true
   },
   {
     "id": "1108",
-    "name": "Denim pantolon · Yıkamalı jean",
+    "name": "Denim pantolon · Yırtık jean",
     "gender": "erkek",
     "category": "pantolon",
     "brand": "district",
     "price": 1490,
     "before": 0,
-    "color": "Gri",
+    "color": "Mavi",
     "sizes": [
       "32",
       "34",
@@ -2500,7 +2572,8 @@
       "/gallery/1108.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "party"
+    "collection": "party",
+    "styling": true
   },
   {
     "id": "1109",
@@ -2523,7 +2596,8 @@
       "/gallery/1109.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "party"
+    "collection": "party",
+    "styling": true
   },
   {
     "id": "1110",
@@ -2546,11 +2620,12 @@
       "/gallery/1110.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "party"
+    "collection": "party",
+    "styling": true
   },
   {
     "id": "1111",
-    "name": "Studio denim · Wide leg jean",
+    "name": "Studio denim · Düz kesim jean",
     "gender": "erkek",
     "category": "denim",
     "brand": "stwd",
@@ -2569,17 +2644,18 @@
       "/gallery/1111.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "party"
+    "collection": "party",
+    "styling": true
   },
   {
     "id": "1112",
-    "name": "Studio denim · Yıkamalı jean",
+    "name": "Studio denim · Yırtık jean",
     "gender": "erkek",
     "category": "denim",
     "brand": "pacific-republic",
     "price": 990,
     "before": 1190,
-    "color": "Gri",
+    "color": "Mavi",
     "sizes": [
       "32",
       "34",
@@ -2592,7 +2668,8 @@
       "/gallery/1112.webp"
     ],
     "fabric": "Pamuklu denim",
-    "collection": "party"
+    "collection": "party",
+    "styling": true
   },
   {
     "id": "1114",

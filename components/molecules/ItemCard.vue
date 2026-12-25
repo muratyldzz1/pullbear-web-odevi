@@ -32,7 +32,8 @@ function toggleSize() {
         :src="src"
         :alt="i ? '' : item.name + ' · ' + item.color"
         :loading="eager && !i ? 'eager' : 'lazy'"
-    /></NuxtLink>
+      /><span v-if="item.styling" class="style-note">Stil önerisi</span></NuxtLink
+    >
     <div class="card-sizes" v-if="activeSize">
       <div class="between">
         <button class="under" @click="$emit('preview')">Hızlı önizle</button

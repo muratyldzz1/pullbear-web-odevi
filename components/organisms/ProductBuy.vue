@@ -15,6 +15,7 @@ const colors: Record<string, string> = {
   Gümüş: '#bbb',
   Kahverengi: '#51332b',
   Siyah: '#111',
+  Pembe: '#e8b4b8',
   Bordo: '#662531',
   Gri: '#969392',
   Ekru: '#f3efe2',

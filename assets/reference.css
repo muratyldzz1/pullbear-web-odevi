@@ -127,3 +127,41 @@
     margin-inline: 16px;
   }
 }
+
+.style-note {
+  position: absolute;
+  bottom: 30px;
+  left: 12px;
+  background: #fffe;
+  padding: 5px 9px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: #222;
+}
+.card-img .style-note {
+  bottom: 10px;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .card-img:hover .style-note {
+    opacity: 1;
+  }
+}
+.hero a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0004, transparent 30%, #0002 55%, transparent);
+}
+.hero img {
+  object-position: center 25%;
+}
+.photos .zoom img {
+  min-height: 0;
+  max-width: 1080px;
+  object-fit: contain;
+  width: 100%;
+  height: auto;
+  min-height: 100dvh;
+}

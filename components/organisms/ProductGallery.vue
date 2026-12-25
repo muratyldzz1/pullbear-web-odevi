@@ -5,7 +5,16 @@ const index = ref(0),
   strip = ref<HTMLElement>(),
   zoom = ref<HTMLDialogElement>()
 const count = computed(() => props.item.images.length)
-const label = computed(() => index.value + 1 + ' / ' + count.value)
+function info(i: number) {
+  return props.item.styling && i === 1 ? 'Stil önerisi' : props.item.name
+}
+const label = computed(
+  () =>
+    (props.item.styling && index.value === 1 ? 'Stil önerisi · ' : '') +
+    (index.value + 1) +
+    ' / ' +
+    count.value,
+)
 const url = computed(() => props.item.images[index.value])
 function align() {
   const el = strip.value
@@ -38,7 +47,7 @@ function enlarge(i: number) {
     @keydown.right.prevent="choose(index + 1)"
   >
     <NuxtLink v-if="quick" :to="'/urun/' + item.id" class="quick-image"
-      ><PbImage :src="url" :alt="item.name"
+      ><PbImage :src="url" :alt="info(index)"
     /></NuxtLink>
     <template v-else>
       <div class="filmstrip">
@@ -61,7 +70,12 @@ function enlarge(i: number) {
           :aria-label="'Fotoğrafı büyüt ' + (i + 1)"
           @click="enlarge(i)"
         >
-          <PbImage :src="src" :alt="item.name + ' · ' + (i + 1)" />
+          <PbImage
+            :src="src"
+            :alt="info(i) + ' · ' + (i + 1)"
+            :fetchpriority="i === 0 ? 'high' : 'auto'"
+          />
+          <span v-if="item.styling && i === 1" class="style-note">Stil önerisi</span>
         </button>
       </div>
       <div v-if="count > 1" class="photo-tabs">
@@ -87,7 +101,7 @@ function enlarge(i: number) {
         <button class="photo-close" aria-label="Büyütmeyi kapat" @click="zoom?.close()">
           <PbIcon name="X" :size="26" />
         </button>
-        <PbImage :src="url" :alt="item.name" loading="lazy" @click="zoom?.close()" />
+        <PbImage :src="url" :alt="info(index)" loading="lazy" @click="zoom?.close()" />
       </template>
       <template v-if="count > 1">
         <button class="prev" aria-label="Önceki fotoğraf" @click="choose(index - 1)">
@@ -105,6 +119,9 @@ function enlarge(i: number) {
 .photos {
   position: relative;
   min-width: 0;
+}
+.gallery button {
+  position: relative;
 }
 .gallery {
   scrollbar-width: none;
@@ -154,7 +171,9 @@ function enlarge(i: number) {
   left: 50%;
   transform: translateX(-50%);
   height: 25px;
-  width: 52px;
+  min-width: 52px;
+  padding: 0 12px;
+  white-space: nowrap;
   border-radius: 14px;
 }
 @media (max-width: 740px) {

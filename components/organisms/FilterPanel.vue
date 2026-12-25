@@ -27,6 +27,7 @@ const colors = [
   'Bej',
   'Kahverengi',
   'Kırmızı',
+  'Pembe',
   'Bordo',
   'Lacivert',
   'Yeşil',
@@ -181,8 +182,11 @@ function reset() {
     <div class="filter-foot">
       <PbButton :disabled="invalid">{{
         pending || count === undefined ? 'Ürünleri görüntüle' : count + ' ürün görüntüle'
-      }}</PbButton
-      ><PbButton type="button" outline :disabled="!fields.some((k) => filters[k])" @click="reset"
+      }}</PbButton><PbButton
+        type="button"
+        outline
+        :disabled="!fields.some((k) => filters[k])"
+        @click="reset"
         >Filtreleri sil</PbButton
       >
     </div>
