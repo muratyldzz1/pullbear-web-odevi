@@ -8,7 +8,7 @@ const name = ref(auth.user?.name || ''),
 function save() {
   fail.value = !fullName(name.value)
   if (!fail.value && auth.user) {
-    auth.user.name = name.value
+    auth.user.name = name.value.trim()
     ui.toast('Profil güncellendi')
   }
 }
@@ -16,6 +16,20 @@ function save() {
 <template>
   <section>
     <PbTitle>Profilim</PbTitle>
+    <div class="profile-shortcuts">
+      <NuxtLink
+        v-for="[to, label, count] in [
+          ['siparisler', 'Siparişlerim', auth.orders.length],
+          ['adresler', 'Adreslerim', auth.addresses.length],
+          ['yorumlar', 'Yorumlarım', auth.reviews.length],
+        ]"
+        :key="to"
+        :to="'/hesabim/' + to"
+        class="between"
+        ><b>{{ label }} ({{ count }})</b><PbIcon name="ChevronRight"
+      /></NuxtLink>
+    </div>
+    <h2>Kişisel bilgiler</h2>
     <p>{{ auth.user?.email }}</p>
     <form class="short" @submit.prevent="save">
       <FormField
