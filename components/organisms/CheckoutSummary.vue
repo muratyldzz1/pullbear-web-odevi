@@ -10,7 +10,7 @@ defineProps<{ basket?: boolean }>()
     /></template>
     <p class="between">Ara toplam<PbPrice :price="cart.money.sum" /></p>
     <p v-if="cart.money.discount" class="between">
-      Karıştır ve eşleştir<PbPrice :price="-cart.money.discount" />
+      Sepet indirimi<PbPrice :price="-cart.money.discount" />
     </p>
     <p v-if="!basket" class="between">
       Gönderi<span v-if="!cart.shipping">Henüz seçilmedi</span

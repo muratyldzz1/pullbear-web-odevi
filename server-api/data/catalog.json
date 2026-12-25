@@ -109,8 +109,8 @@
     },
     {
       "slug": "karistir",
-      "name": "Karıştır ve eşleştir",
-      "description": "İki üründe %5, üç ve üzeri üründe %10 sepet indirimi"
+      "name": "Sepet indirimi",
+      "description": "İki parçada %5, en az üç parçada %10 indirim otomatik uygulanır."
     }
   ],
   "banners": [

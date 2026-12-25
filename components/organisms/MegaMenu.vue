@@ -44,7 +44,7 @@ const cats = computed(() =>
       ><NuxtLink v-for="cat in cats" :key="cat.slug" :to="'/kategori/' + cat.slug + f">{{
         cat.name
       }}</NuxtLink
-      ><NuxtLink class="blue" to="/kampanya/karistir">Karıştır ve Eşleştir %10 indirim</NuxtLink
+      ><NuxtLink class="blue" to="/kampanya/karistir">Sepette %10’a varan indirim</NuxtLink
       ><NuxtLink to="/marka/pacific-republic">Pacific Republic</NuxtLink
       ><NuxtLink to="/marka/stwd">STWD</NuxtLink>
     </section>
