@@ -11,6 +11,9 @@ export const useAuthStore = defineStore('auth', () => {
     fav = useFavoritesStore()
   function restore(data?: Partial<Personal>, merge = false) {
     const guest = merge && !user.value
+    cart.guestAddress = undefined
+    cart.guestOrder = undefined
+    if (!guest) cart.coupon = false
     user.value = data?.profile
     addresses.value = data?.addresses || []
     orders.value = data?.orders || []

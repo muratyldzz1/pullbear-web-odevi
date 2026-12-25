@@ -8,9 +8,10 @@ export function mergeLines(current: CartItem[], additions: CartItem[]) {
   }
   return [...map.values()]
 }
-export function totals(lines: CartItem[]) {
+export function totals(lines: CartItem[], coupon = false) {
   const count = lines.reduce((n, r) => n + r.qty, 0)
   const sum = lines.reduce((n, r) => n + r.product.price * r.qty, 0)
-  const discount = Math.round(sum * (count >= 3 ? 0.1 : count === 2 ? 0.05 : 0) * 100) / 100
+  const discount =
+    Math.round(sum * (coupon ? 0.15 : count >= 3 ? 0.1 : count === 2 ? 0.05 : 0) * 100) / 100
   return { count, sum, discount, net: Math.round((sum - discount) * 100) / 100 }
 }
