@@ -1,0 +1,21 @@
+import { expect, it } from 'vitest'
+import { list } from '../server-api/catalog'
+import products from '../server-api/data/products.json'
+import type { Product } from '../types'
+const items = products as Product[]
+it('benzersiz kimlik, kategori ve marka alt sınırlarını korur', () => {
+  expect(new Set(items.map((p) => p.id)).size).toBeGreaterThanOrEqual(100)
+  expect(new Set(items.map((p) => p.brand)).size).toBeGreaterThanOrEqual(8)
+  expect(new Set(items.map((p) => p.category)).size).toBeGreaterThanOrEqual(10)
+})
+it('Türkçe aramayı harf varyantlarından bağımsız yapar', () => {
+  expect(list(items, { q: 'TISORT' }).total).toBeGreaterThan(0)
+  expect(list(items, { q: 'TİŞÖRT' }).total).toBe(list(items, { q: 'tisort' }).total)
+})
+it('sırala, filtrele ve sonra sayfala', () => {
+  const result = list(items, { gender: 'erkek', size: 'M', sort: 'asc', page: '2', limit: '4' })
+  expect(result.items).toHaveLength(4)
+  expect(result.items.every((p) => p.gender === 'erkek' && p.sizes.includes('M'))).toBe(true)
+  expect(result.items[3].price).toBeGreaterThanOrEqual(result.items[0].price)
+  expect(list(items, { brand: 'olmayan' }).total).toBe(0)
+})
