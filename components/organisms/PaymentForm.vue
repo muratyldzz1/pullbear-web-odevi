@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const cart = useCartStore()
 const { finish, error, busy } = useCheckout()
 const method = ref(''),
   code = ref(''),
@@ -30,6 +31,11 @@ async function pay() {
     /><FormAgree v-model="checked">Örnek siparişi ve koşulları onaylıyorum.</FormAgree
     ><PbError v-if="tried && !checked" message="Devam etmek için onay ver." /><PbError
       :message="error"
-    /><PbButton :disabled="busy">{{ busy ? 'Kaydediliyor…' : 'Siparişi tamamla' }}</PbButton>
+    />
+    <p class="between">
+      <PbLink to="/kosullar" target="_blank">Kullanım koşulları</PbLink
+      ><b>Toplam <PbPrice :price="cart.total" /></b>
+    </p>
+    <PbButton :disabled="busy">{{ busy ? 'Kaydediliyor…' : 'Siparişi tamamla' }}</PbButton>
   </form>
 </template>

@@ -13,7 +13,9 @@ function update() {
 </script>
 <template>
   <section>
-    <PbTitle>Sipariş detayları</PbTitle
+    <NuxtLink class="row back-orders" to="/hesabim/siparisler"
+      ><PbIcon name="ArrowLeft" />Siparişlerim</NuxtLink
+    ><PbTitle>Sipariş detayları</PbTitle
     ><template v-if="order"
       ><OrderView :order="order" /><template
         v-if="['Teslim edildi', 'Hazırlanıyor'].includes(order.status)"

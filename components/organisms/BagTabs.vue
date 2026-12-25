@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { ProductPage } from '~/types'
+const props = defineProps<{ page?: 'cart' | 'wish' }>()
 const ui = useUiStore(),
   cart = useCartStore(),
   fav = useFavoritesStore(),
   auth = useAuthStore(),
-  tab = ref(0),
+  tab = ref(props.page === 'wish' ? 1 : 0),
   editing = ref(false)
 const { groups, selected, name, warning, current, visible, save, toggle, discard } = useWishLists()
 const action = ref<'' | 'new' | 'rename' | 'edit' | 'remove'>('')
@@ -29,6 +30,7 @@ const { data, status, refresh } = useFetch<ProductPage>('/products', {
 })
 const empty = computed(() => (tab.value ? !visible.value.length : !cart.items.length))
 function switchTab(i: number) {
+  if (props.page) return navigateTo(i ? '/favoriler' : '/sepet')
   tab.value = i
   editing.value = false
 }
@@ -42,7 +44,21 @@ function removeList() {
 }
 </script>
 <template>
-  <div class="bag-tabs">
+  <div v-if="!page && ui.added" class="just-added">
+    <h2>Sepete eklendi</h2>
+    <BasketLine :line="ui.added" fixed />
+    <div class="row">
+      <NuxtLink class="btn outline" to="/odeme/adres" @click="ui.open('')">Şimdi satın al</NuxtLink
+      ><PbButton @click="ui.added = undefined">Sepete git</PbButton>
+    </div>
+    <button class="under" @click="ui.open('')">Alışverişe devam et</button>
+    <PbRule /><b>Bunu beğenebilirsin</b>
+    <ProductPicks
+      mode="cart"
+      :items="(data?.items || []).filter((p) => p.id !== ui.added?.product.id)"
+    />
+  </div>
+  <div v-else class="bag-tabs">
     <nav class="row sticky-bag">
       <button
         v-for="(label, i) in ['Sepet', 'İstek listesi']"
@@ -50,7 +66,7 @@ function removeList() {
         :aria-pressed="i === tab"
         @click="switchTab(i)"
       >
-        {{ label }}
+        {{ label }}{{ !i && cart.money.count ? ' (' + cart.money.count + ')' : '' }}
       </button>
       <button
         v-if="!tab"
@@ -62,7 +78,9 @@ function removeList() {
       >
         <PbIcon :name="editing ? 'Check' : 'Pencil'" :size="17" />
       </button>
-      <button aria-label="Kapat" @click="ui.open('')"><PbIcon name="X" :size="19" /></button>
+      <NuxtLink v-if="page" to="/kategori/yeni" aria-label="Alışverişe devam et"
+        ><PbIcon name="X" :size="19" /></NuxtLink
+      ><button v-else aria-label="Kapat" @click="ui.open('')"><PbIcon name="X" :size="19" /></button>
     </nav>
     <div v-if="tab" class="wish-head between">
       <select v-if="groups.length" v-model="selected" aria-label="İstek listesi seç">
@@ -97,18 +115,17 @@ function removeList() {
           </button></span
         ><FavoriteButton active @click="toggle(p)" />
       </div>
-      <NuxtLink class="btn" to="/favoriler">İstek listesini aç</NuxtLink>
+      <NuxtLink v-if="!page" class="btn" to="/favoriler">İstek listesini aç</NuxtLink>
     </section>
     <template v-else
       ><div v-if="editing" class="hint">
         Ürünü istek listene taşı veya sepetten çıkar.
         <button class="under" @click="editing = false">Bitti</button>
       </div>
-      <BasketPanel :editing="editing"
+      <BasketPanel :page="!!page" :editing="editing"
     /></template>
     <section class="bag-picks">
-      <b>Sana özel önerimiz</b
-      ><ContentState
+      <b>{{ empty ? 'Sana özel önerimiz' : 'Bunu beğenebilirsin' }}</b><ContentState
         :busy="status === 'pending'"
         :failed="status === 'error'"
         :empty="!data?.items.length"
@@ -122,6 +139,17 @@ function removeList() {
     </section>
     <div class="wish-foot" v-if="tab">
       <PbButton outline @click="openSheet('edit')">Listeyi düzenle</PbButton>
+    </div>
+    <div v-else-if="!empty" class="wish-foot pay-foot">
+      <div class="between" v-if="cart.money.discount">
+        <span>İndirim</span><PbPrice :price="-cart.money.discount" />
+      </div>
+      <div class="between">
+        <span><b>Toplam</b> <small>KDV dahil</small></span
+        ><b><PbPrice :price="cart.money.net" /></b>
+      </div>
+      <NuxtLink v-if="!page" class="under" to="/sepet" @click="ui.open('')">Sepeti görüntüle</NuxtLink>
+      <NuxtLink class="btn" to="/odeme/adres" @click="ui.open('')">Siparişi işle</NuxtLink>
     </div>
     <dialog class="wish-sheet" ref="sheet" aria-label="İstek listesi işlemleri" @cancel.prevent="finish">
       <template v-if="!auth.user && action === 'new'">
@@ -164,8 +192,48 @@ function removeList() {
 </template>
 
 <style scoped>
+.just-added {
+  padding: 25px 31px;
+  font-size: 13px;
+}
+.just-added h2 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.just-added :deep(.basket-line .thumb) {
+  width: 60px;
+}
+.just-added .btn {
+  min-height: 32px;
+  padding: 7px 3px;
+  margin: 8px 0;
+  font-size: 12px;
+}
+.just-added > .under {
+  display: block;
+  margin: 4px auto 32px;
+  font-size: 12px;
+}
+
+.pay-foot {
+  font-size: 13px;
+  border-top: 1px solid #111;
+  z-index: 2;
+}
+.pay-foot .between {
+  margin-bottom: 10px;
+}
+.pay-foot .under {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.pay-foot small {
+  color: #666;
+  margin-left: 6px;
+}
 .wish-head {
-  padding: 20px 0;
+  padding: 13px 0;
   border-bottom: 1px solid var(--line);
   font-size: 13px;
 }

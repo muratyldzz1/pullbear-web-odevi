@@ -1,6 +1,7 @@
-import type { Panel, Product, Address, Gender } from '~/types'
+import type { Panel, Product, Address, Gender, CartItem } from '~/types'
 export const useUiStore = defineStore('ui', () => {
   const panel = ref<Panel>(''),
+    added = ref<CartItem>(),
     quick = ref<Product>(),
     stock = ref<{ item: Product; selected: string }>(),
     editing = ref<Address>(),
@@ -16,6 +17,7 @@ export const useUiStore = defineStore('ui', () => {
     timer = setTimeout(() => (notice.value = ''), 3200)
   }
   function open(value: Panel) {
+    added.value = undefined
     panel.value = value
   }
   function preview(p: Product) {
@@ -33,6 +35,7 @@ export const useUiStore = defineStore('ui', () => {
   return {
     panel,
     notice,
+    added,
     quick,
     stock,
     detail,

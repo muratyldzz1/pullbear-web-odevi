@@ -1,22 +1,60 @@
 <script setup lang="ts">
-useMeta('Çerez politikası', 'Tarayıcıda hangi seçimlerin saklandığını öğren.')
+useMeta('Çerez politikası', 'Ders uygulamasının çerez bildirimi belgesi.')
 const ui = useUiStore()
+function printPage() {
+  window.print()
+}
 </script>
 <template>
-  <article class="info narrow">
-    <PbTitle>Çerez politikası</PbTitle>
-    <p>
-      Bu eğitim örneğinde misafir sepeti, arama geçmişi, dil ve bülten tercihleri için tarayıcı
-      depolaması kullanılır. Örnek kullanıcı oturumu cihazda hatırlanabilir.
-    </p>
-    <SectionFold title="Gerekli veriler"
-      >Oturum ve sepet bilgileri sayfa değiştiğinde alışveriş adımlarının devam etmesini
-      sağlar.</SectionFold
-    ><SectionFold title="İsteğe bağlı tercihler"
-      >Analiz ve reklam izinleri yalnızca örnek bir tercih olarak kaydedilir. Sayfada reklam izleyicisi
-      bulunmaz.</SectionFold
-    >
-    <PbButton @click="ui.open('preferences')">Çerez tercihleri</PbButton
-    ><PbLink to="/gizlilik">Gizlilik politikası</PbLink>
-  </article>
+  <div class="paper-background">
+    <nav class="between">
+      <PbLink to="/yardim">Yardım merkezi</PbLink
+      ><button class="under" @click="printPage">Yazdır / PDF kaydet</button>
+    </nav>
+    <article class="policy-paper cookies">
+      <h1>Çerez bildirimi</h1>
+      <h2>Başlamadan önce</h2>
+      <p>
+        Bu eğitim uygulamasında alışveriş seçimlerini hatırlamak için tarayıcının yerel ve oturumluk
+        depolama alanlarından yararlanılır. Ayarlarını aynı cihazda yeniden düzenleyebilirsin.
+      </p>
+      <h2>Çerezler ve yerel veriler</h2>
+      <h3>1. Neler saklanır?</h3>
+      <p>
+        Sepet, favoriler ve arama geçmişi sayfalar arasında geçiş yaparken korunur. Tercih merkezindeki
+        analiz ve reklam seçimleri örnektir. Bu uygulama reklam izleyicisi çalıştırmaz.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Veri</th>
+            <th>Amaç</th>
+            <th>Süre</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Misafir sepeti</td>
+            <td>Ürünleri hatırlama</td>
+            <td>Silinene veya giriş yapılana kadar</td>
+          </tr>
+          <tr>
+            <td>Ülke tercihi</td>
+            <td>Karşılama ekranı</td>
+            <td>Sekme açıkken veya hatırlama seçilirse silinene kadar</td>
+          </tr>
+          <tr>
+            <td>Ek listeler</td>
+            <td>Favorileri gruplama</td>
+            <td>Yerel kayıt silinene kadar</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>2. Tercihlerimi nasıl değiştiririm?</h3>
+      <p>Aşağıdaki düğmeyi kullanarak örnek izin seçeneklerini yönetebilirsin.</p>
+      <PbButton outline @click="ui.open('preferences')">Çerez tercihleri</PbButton
+      ><PbLink to="/gizlilik">Gizlilik politikası</PbLink>
+      <footer>Ders projesi · 1</footer>
+    </article>
+  </div>
 </template>
