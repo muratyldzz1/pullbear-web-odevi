@@ -6,11 +6,7 @@ const q = ref(''),
 const { data, status, refresh } = await useFetch<Branch[]>('/stores', { baseURL })
 const results = computed(() =>
   data.value?.filter((b) =>
-    [b.city, b.area, b.name]
-      .join(' ')
-      .toLocaleLowerCase('tr')
-      .replaceAll('ı', 'i')
-      .includes(q.value.toLocaleLowerCase('tr').replaceAll('ı', 'i')),
+    normalizeSearch([b.city, b.name, b.area].join(' ')).includes(normalizeSearch(q.value)),
   ),
 )
 </script>

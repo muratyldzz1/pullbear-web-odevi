@@ -23,6 +23,15 @@ const env = {
     ? 'http://127.0.0.1:' + port
     : process.env.NUXT_PUBLIC_SITE_URL || 'http://127.0.0.1:' + port,
 }
+// Yerel karşılaştırma ve emülatör, ders projesinin gerçek hesabını kullanmamalı.
+if (comparison || env.NUXT_PUBLIC_EMULATOR === '1') {
+  const fake = comparison ? '' : 'demo-pullbear'
+  env.NUXT_PUBLIC_FIREBASE_PROJECT_ID = fake
+  env.NUXT_PUBLIC_FIREBASE_API_KEY = comparison ? '' : 'demo-only'
+  env.NUXT_PUBLIC_FIREBASE_APP_ID = comparison ? '' : 'demo-app'
+  env.NUXT_PUBLIC_FIREBASE_AUTH_DOMAIN = comparison ? '' : 'localhost'
+  env.NUXT_PUBLIC_EMULATOR = comparison ? '0' : '1'
+}
 const start = (...args) => spawn(process.execPath, args, { stdio: 'inherit', env })
 const api = start('--import', 'tsx', 'server-api/start.ts')
 let web

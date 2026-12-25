@@ -9,3 +9,10 @@
 ## Teslim öncesi metin denetimi
 
 Hedef ve örnek uygulamanın kampanya duyurularını karşılaştır. Aynı ifadeleri başlık, menü, sepet özeti ve JSON içinde değiştir. İndirim tutarlarını Vitest ile doğrula. Üretim çıktısı ve son teslim arşivinin aynı kaynakları kullandığını kontrol et.
+
+## Galeri ve karşılaştırma
+
+1. Her katalog kaydında farklı ilk ve ikinci dosya olmasını sağla. Giysi sırasını ve renkleri görsel olarak kontrol et. Mobil geçiş, büyütme ve klavye davranışlarını doğrula.
+2. Türkiye mağazasının herkese açık ekranlarını ve hizmetlerini kayıtlı referanslarla karşılaştır. Hesap isteyen ekranlar için sadece yerel deneme verisi kullan. Türkiye mağazası API’lerine istek gönderme.
+3. Yetkili proje bağlantısı sağlanırsa öğrenciye ait bağımsız Firebase projesinde Auth ve Firestore'u test et. Gizli dosyaları ve sunum için ayrılmış orijinal görselleri paketin dışında tut.
+4. Eklenen ekranlar, çekmeceler, teslim ZIP’i, kayıtlı video ve raporun güncelliğini denetle.

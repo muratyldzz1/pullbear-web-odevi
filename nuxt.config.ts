@@ -77,6 +77,7 @@ export default defineNuxtConfig({
       [
         '/hakkimizda',
         '/yardim',
+        '/hizmetler',
         '/iletisim',
         '/gizlilik',
         '/iade',

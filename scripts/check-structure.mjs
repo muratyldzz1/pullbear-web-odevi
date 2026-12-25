@@ -52,7 +52,8 @@ for (const p of products) {
   assert.ok(
     p.sizes.length &&
       p.images.length >= 2 &&
-      p.images.every((im) => existsSync('public' + im.split('#')[0])),
+      new Set(p.images).size === p.images.length &&
+      p.images.every((im) => existsSync('public' + im)),
     p.id,
   )
 }

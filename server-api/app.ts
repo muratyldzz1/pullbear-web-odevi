@@ -8,7 +8,11 @@ const data = read<Catalog>('./data/catalog.json')
 const products = read<Product[]>('./data/products.json')
 const local = '../../Karsilastirma/selection.json'
 if (process.env.NUXT_PUBLIC_REFERENCE === '1' && existsSync(new URL(local, import.meta.url))) {
-  products.splice(0, products.length, ...read<Product[]>(local))
+  const selection = read<Product[]>(local)
+  for (const item of selection) {
+    item.images = [...new Set(item.images.map((path) => path.split('#')[0]))]
+  }
+  products.splice(0, products.length, ...selection)
   data.categories.splice(
     -4,
     0,

@@ -1,12 +1,5 @@
 import type { Product, Filter, ProductPage } from '../types/index'
-export function normalize(text: string) {
-  return text
-    .toLocaleLowerCase('tr-TR')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replaceAll('ı', 'i')
-    .trim()
-}
+import { normalizeSearch as normalize } from '../utils/search'
 export function list(products: Product[], params: Filter): ProductPage {
   const { gender, category, q = '', color, brand, sort, size, campaign } = params
   const words = normalize(q).split(/\s+/)

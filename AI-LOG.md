@@ -33,6 +33,22 @@ Araçlar arasında Codex, görsel üretimi, PDF metin çıkarımı, tarayıcı, 
 
 **17 · Codex, PDF okuyucu, yerel testler.** “hocanın verdıgı pdf dekı herseyı dıkkate alıp yaptın mı gozden kacırdıgın bırsey var mı” sorusu üzerine yedi sayfa tekrar incelendi. Hedef ekranındaki duyurunun ders sürümünde aynı kaldığı görüldü. Codex menüde, şeritte, sepette ve örnek JSON'da kampanya metnini değiştirdi. Oranlar korunarak altı birim testi, derlemeler ve 155 katalog bağlantısı denetlendi. Eksikler ve doğrulama sınırları DENETIM.md dosyasında açıklandı.
 
+### Firebase, galeriler ve arayüz denetimi
+
+**18 · Firebase CLI, Firebase konsolu ve Codex.** “fırebası halledelım” isteğiyle yalnız ödev için bir proje kuruldu. Authentication ilk kullanım ayarı konsoldan tamamlandı ve e-posta ile giriş açıldı. Örnek hesap oluşturuldu. Ayarlar ve parola çalışma ağacının izlenen dosyalarından ayrı tutuldu.
+
+**19 · Codex ve Firebase JS SDK.** Çıkış ve tekrar girişten sonra sunucudan altı belge okundu. PB10001 siparişi bulundu. Oturumsuz okuma, başka kullanıcı adına okuma ve yazma reddedildi. Nuxt istemci eklentisi, Pinia ve Firebase birlikte denenerek misafir sepeti ve favoriler hesaba taşındı. Test sepeti ve favoriler tekrar boşaltıldı.
+
+**20 · Yerleşik görsel üretimi ve Sharp.** “80 üründe ikinci fotoğraf aynı görselin yakın planı” sorunu için kullanılan görsel istemlerinin özeti aşağıdadır.
+
+- Kadın ve erkek seri çekimlerinde yetişkin modellerin giysi sırasını ve renklerini koru. Ceket, tişört, jean ve sweatshirtleri aynı dört sütun ve dört satır düzeninde yandan göster. Nötr stüdyo ışığı kullan.
+- Her iki seri için aynı düzeni arkadan görünümle tekrar oluştur. Yazı ve logo ekleme.
+- Ek pozlarda ilk iki sıraya kadın ve erkek tişörtlerini, son iki sıraya oturarak ve yürürken gösterilen erkek jeanlerini yerleştir.
+
+Beş görsel tablosundan 80 kare dışa aktarıldı. Ön ve ikinci fotoğraflar birlikte gözden geçirildi. Vitest her ürünün fotoğraf içeriklerini ve 80 yeni dosyanın benzersizliğini denetliyor.
+
+**21 · Tarayıcı ve Codex.** Galeri okları, Escape, mobil seçici, hızlı bakış, kart etkinleştirme, yardım ve stok paneli denendi. İlk kontrolde kadikoy sorgusu sonuç vermedi. Sunucu, mağaza, stok ve yardım için aynı arama normalleştirmesi kullanıldı. Şehir ve yardım araması teste eklendi.
+
 ### Öğrencinin incelemesi
 
 Yukarıdaki kod düzeltmeleri Codex tarafından yapıldı. Öğrencinin elle yaptığı kod değişikliği veya bağımsız doğrulama bu oturumda bildirilmedi. Kendi denemelerinizden sonra bu bölüme tarih, dosya, tespit, değişiklik ve sonuç ekleyin. Hedef site onayı ve sözlü savunma henüz doğrulanmadı.

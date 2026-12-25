@@ -63,11 +63,10 @@ function preference() {
             v-else-if="ui.panel === 'address'"
           /><FilterPanel v-else-if="ui.panel === 'filter'" />
           <template v-else-if="ui.panel === 'quick' && ui.quick"
-            ><NuxtLink :to="'/urun/' + ui.quick.id" class="quick-image" @click="close"
-              ><PbImage :src="ui.quick.images[0]" :alt="ui.quick.name" /></NuxtLink
-            ><ProductBuy :item="ui.quick" quick /><PbLink :to="'/urun/' + ui.quick.id" @click="close"
-              >Ürünün tamamını gör</PbLink
-            ></template
+            ><ProductGallery :item="ui.quick" :key="ui.quick.id" quick /><ProductBuy
+              :item="ui.quick"
+              quick
+            /><PbLink :to="'/urun/' + ui.quick.id" @click="close">Ürünün tamamını gör</PbLink></template
           >
           <template v-else-if="ui.panel === 'access'"
             ><FormAgree v-model="ui.large">Büyük yazı</FormAgree
@@ -91,14 +90,12 @@ function preference() {
               {{ s }} / {{ 32 + i * 2 }} · Göğüs {{ 82 + 5 * i }} · Bel {{ 64 + 5 * i }}
             </p></template
           >
-          <template v-else-if="ui.panel === 'stores'"
-            ><p>Örnek stok bilgisi</p>
-            <div v-for="(store, i) in useCatalogStore().data?.stores" :key="store.name">
-              <PbRule />{{ store.city }} · {{ store.name }} — {{ i % 3 ? 'Mevcut' : 'Tükendi' }}
-            </div></template
-          >
-        </div></template
-      >
+          <StockPanel
+            v-else-if="ui.panel === 'stores' && ui.stock"
+            :item="ui.stock.item"
+            :selected="ui.stock.selected"
+          /></div
+      ></template>
     </div>
   </dialog>
 </template>

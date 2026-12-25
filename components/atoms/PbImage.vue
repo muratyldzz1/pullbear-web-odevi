@@ -2,10 +2,5 @@
 defineProps<{ src: string; alt: string }>()
 </script>
 <template>
-  <img
-    :src="src"
-    :alt="alt"
-    :class="{ pack: src.startsWith('/img/p'), detail: src.endsWith('#detay') }"
-    decoding="async"
-  />
+  <img :src="src" :alt="alt" :class="{ pack: src.startsWith('/img/p') }" decoding="async" />
 </template>

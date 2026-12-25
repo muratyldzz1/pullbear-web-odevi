@@ -7,12 +7,6 @@ useMeta(
   'Beden, fiyat ve kumaş detaylarını incele.',
   () => data.value?.p.images[0],
 )
-const zoom = ref<HTMLDialogElement>(),
-  photo = ref('')
-function enlarge(src: string) {
-  photo.value = src
-  zoom.value?.showModal()
-}
 </script>
 <template>
   <section>
@@ -23,16 +17,7 @@ function enlarge(src: string) {
       @retry="refresh()"
       ><template v-if="data"
         ><div class="product-layout">
-          <div class="gallery">
-            <button
-              v-for="(img, i) in data.p.images"
-              :key="img"
-              :aria-label="'Fotoğrafı büyüt ' + (i + 1)"
-              @click="enlarge(img)"
-            >
-              <PbImage :src="img" :alt="data.p.name" />
-            </button>
-          </div>
+          <ProductGallery :key="data.p.id" :item="data.p" />
           <aside>
             <ProductBuy :item="data.p" /><ClientOnly><ReviewBox :item="data.p" /></ClientOnly>
           </aside>
@@ -40,10 +25,7 @@ function enlarge(src: string) {
         <div class="listing">
           <h2>Benzer ürünler</h2>
           <ProductGrid :items="data.similar" />
-        </div>
-        <dialog ref="zoom" class="zoom" @click="zoom?.close()">
-          <button aria-label="Kapat"><PbIcon name="X" :size="27" /></button
-          ><PbImage v-if="photo" :src="photo" :alt="data.p.name" /></dialog></template
+        </div> </template
     ></ContentState>
   </section>
 </template>

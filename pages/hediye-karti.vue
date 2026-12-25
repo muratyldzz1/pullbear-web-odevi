@@ -1,21 +1,104 @@
 <script setup lang="ts">
-useMeta('Hediye kartı', 'Dijital kartın için bir tutar seç ve önizle.')
-const amount = ref(1000)
+useMeta('Hediye kartı', 'Örnek kart oluştur, etkinleştir ve bakiyeyi görüntüle.')
+const amount = ref(1000),
+  kind = ref('Dijital'),
+  action = ref('Kart oluştur')
+const card = ref<{ amount: number; kind: string; active: boolean }>()
+const message = ref('')
+const current = computed(() =>
+  action.value === 'Kart oluştur' ? { amount: amount.value, kind: kind.value } : card.value,
+)
+function select(title: string) {
+  action.value = title
+  message.value = ''
+}
+function create() {
+  card.value = { amount: amount.value, kind: kind.value, active: false }
+  select('Etkinleştir')
+  message.value = 'Örnek kart hazır. Kullanıma açmak için etkinleştir.'
+}
+function activate() {
+  if (!card.value) return
+  card.value.active = true
+  select('Bakiye sorgula')
+  message.value = 'Kart etkinleştirildi.'
+}
 </script>
 <template>
   <article class="info narrow">
     <PbTitle>Hediye kartı</PbTitle>
-    <p>Dijital kartın için bir tutar seç ve önizle.</p>
-    <p>Bu kart örnektir, satın alınamaz veya harcanamaz.</p>
-    <div class="gift">PULL&amp;BEAR <PbPrice :price="amount" /></div>
     <div class="options">
       <PbChoice
-        v-for="n in [500, 1000, 1500, 2000]"
-        :key="n"
-        :selected="amount === n"
-        @click="amount = n"
-        >{{ n }} TL</PbChoice
+        v-for="tab in ['Kart oluştur', 'Etkinleştir', 'Bakiye sorgula']"
+        :key="tab"
+        :selected="action === tab"
+        @click="select(tab)"
+        >{{ tab }}</PbChoice
       >
     </div>
+    <div v-if="current" class="gift" :class="{ physical: current.kind === 'Fiziksel' }">
+      <span>PULL&amp;BEAR</span>
+      <div class="between">
+        <small>{{ current.kind }} · DEMO</small><PbPrice :price="current.amount" />
+      </div>
+    </div>
+    <template v-if="action === 'Kart oluştur'">
+      <div class="options">
+        <PbChoice
+          v-for="k in ['Dijital', 'Fiziksel']"
+          :key="k"
+          :selected="kind === k"
+          @click="kind = k"
+          >{{ k }}</PbChoice
+        >
+      </div>
+      <p>Tutar seç</p>
+      <div class="options">
+        <PbChoice
+          v-for="n in [500, 1000, 1500, 2000]"
+          :key="n"
+          :selected="amount === n"
+          @click="amount = n"
+          >{{ n }} TL</PbChoice
+        >
+      </div>
+      <PbButton @click="create">{{ card ? 'Örnek kartı yenile' : 'Örnek kart oluştur' }}</PbButton>
+    </template>
+    <template v-else-if="card">
+      <p role="status">{{ message }}</p>
+      <template v-if="action === 'Etkinleştir'">
+        <p v-if="card.active">Kartın zaten etkin.</p>
+        <PbButton v-else @click="activate">Kartı etkinleştir</PbButton>
+      </template>
+      <p v-else-if="card.active">
+        Kullanılabilir örnek bakiye <b><PbPrice :price="card.amount" /></b>
+      </p>
+      <p v-else>
+        Önce kartını <button class="under" @click="select('Etkinleştir')">etkinleştir</button>.
+      </p>
+    </template>
+    <p v-else>
+      Henüz kartın yok. <button class="under" @click="select('Kart oluştur')">Kart oluştur</button>
+    </p>
+    <p class="muted">
+      Bu deneme kartı yalnızca sayfa açıkken geçerlidir. Ödeme, harcama ve gönderim yapılmaz.
+    </p>
+    <PbLink to="/hizmetler">Hizmetler</PbLink>
   </article>
 </template>
+<style scoped>
+.gift {
+  max-width: 420px;
+  border-radius: 12px;
+  margin: 28px auto;
+  letter-spacing: -1px;
+}
+.gift.physical {
+  background: #571f18;
+}
+.gift small {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+</style>

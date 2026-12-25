@@ -14,12 +14,14 @@ const name = ref(''),
 const register = props.mode === 'register',
   reset = props.mode === 'reset'
 const offline = $account.offline
+const auth = useAuthStore()
 const next = computed(() =>
   typeof route.query.sonra === 'string' && /^\/(hesabim|odeme)(\/|$)/.test(route.query.sonra)
     ? route.query.sonra
     : '/hesabim',
 )
 async function submit() {
+  if (!auth.ready || busy.value) return
   submitted.value = true
   error.value = ''
   info.value = ''
@@ -64,6 +66,8 @@ function demo() {
     <p class="hint">
       Ders demosu · Gerçek hesap bilgisi kullanma.
       <span v-if="offline">Yerel örnek parola <b>Demo1234</b></span>
+      <span v-else-if="$account.emulator">Firebase emülatörü</span>
+      <span v-else>Bu hesap, ders projesinin Firebase veritabanına bağlıdır.</span>
     </p>
     <FormField
       v-if="register"
@@ -92,7 +96,7 @@ function demo() {
     /></template>
     <PbError :message="error" />
     <p v-if="info" role="status">{{ info }}</p>
-    <PbButton :disabled="busy">{{
+    <PbButton :disabled="busy || !auth.ready">{{
       busy ? 'Bekle…' : register ? 'Hesap oluştur' : reset ? 'Şifremi sıfırla' : 'Giriş yap'
     }}</PbButton>
     <template v-if="mode === 'login'"
