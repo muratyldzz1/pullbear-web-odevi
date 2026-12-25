@@ -11,7 +11,7 @@ const cats = computed(() =>
         'canta',
         'saat',
         'gozluk',
-        ...(ui.gender === 'kadin' ? ['pantolon', 'denim'] : ['elbise', 'gece']),
+        ...(ui.gender === 'kadin' ? ['pantolon', 'denim', 'aksesuar'] : ['elbise', 'gece', 'etek']),
       ].includes(c.slug),
   ),
 )
@@ -31,8 +31,7 @@ const cats = computed(() =>
         @mouseenter="ui.gender = g"
         @focus="ui.gender = g"
         @click="ui.gender = g"
-        >{{ g === 'kadin' ? 'KADIN' : 'ERKEK' }}</NuxtLink
-      ><NuxtLink to="/marka/stwd">STWD</NuxtLink>
+        >{{ g === 'kadin' ? 'KADIN' : 'ERKEK' }}</NuxtLink><NuxtLink to="/marka/stwd">STWD</NuxtLink>
     </section>
     <section>
       <b>ÖNE ÇIKANLAR</b><NuxtLink :to="'/kategori/yeni' + f">Yeni Ürünler</NuxtLink
@@ -63,12 +62,24 @@ const cats = computed(() =>
     <section class="menu-pics">
       <NuxtLink to="/kampanya/party"
         ><img
-          :src="reference ? '/yerel/SRA_HIGHLIGHT_FIESTA3.jpg' : '/img/w3.webp'"
+          :src="
+            reference
+              ? ui.gender === 'kadin'
+                ? '/yerel/SRA_HIGHLIGHT_FIESTA3.jpg'
+                : '/yerel/CRO_HIGHLIGHT_FIESTA.jpg'
+              : '/img/w3.webp'
+          "
           alt=""
         />Party</NuxtLink
       ><NuxtLink to="/kampanya/indirim"
         ><img
-          :src="reference ? '/yerel/SRA_HIGHLIGHT_PROMOCIONES.jpg' : '/img/m0.webp'"
+          :src="
+            reference
+              ? ui.gender === 'kadin'
+                ? '/yerel/SRA_HIGHLIGHT_PROMOCIONES.jpg'
+                : '/yerel/CRO_HIGHLIGHT_PROMOCIONES.jpg'
+              : '/img/m0.webp'
+          "
           alt=""
         />Promotions</NuxtLink
       >

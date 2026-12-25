@@ -2,11 +2,26 @@ import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 if (existsSync('.env')) process.loadEnvFile()
 const mode = process.argv[2]
+const comparison = process.env.NUXT_PUBLIC_REFERENCE === '1'
+if (comparison && !existsSync('../Karsilastirma/selection.json')) {
+  throw Error(
+    'Karşılaştırma dosyaları bulunamadı. Normal mod için NUXT_PUBLIC_REFERENCE değişkenini kaldır.',
+  )
+}
+const port = process.env.PORT || (comparison ? '3100' : '3000')
+const apiPort = comparison ? '3101' : '3001'
+const apiUrl = 'http://127.0.0.1:' + apiPort
 const env = {
   ...process.env,
   NUXT_TELEMETRY_DISABLED: '1',
+  PB_STATIC: mode === 'generate' ? '1' : '0',
   HOST: '127.0.0.1',
-  PORT: process.env.PORT || '3000',
+  PORT: port,
+  PB_API_PORT: apiPort,
+  NUXT_PUBLIC_API_BASE: comparison ? apiUrl : process.env.NUXT_PUBLIC_API_BASE || apiUrl,
+  NUXT_PUBLIC_SITE_URL: comparison
+    ? 'http://127.0.0.1:' + port
+    : process.env.NUXT_PUBLIC_SITE_URL || 'http://127.0.0.1:' + port,
 }
 const start = (...args) => spawn(process.execPath, args, { stdio: 'inherit', env })
 const api = start('--import', 'tsx', 'server-api/start.ts')
@@ -20,8 +35,8 @@ try {
   let running = false
   for (let i = 0; i < 80 && !running; i++) {
     await new Promise((r) => setTimeout(r, 125))
-    if (api.exitCode !== null) throw Error('3001 portunu kontrol et.')
-    running = await fetch('http://127.0.0.1:3001/health')
+    if (api.exitCode !== null) throw Error(apiPort + ' portunu kontrol et.')
+    running = await fetch(apiUrl + '/health')
       .then((r) => r.ok)
       .catch(() => false)
   }

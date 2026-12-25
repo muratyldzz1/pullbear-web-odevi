@@ -1,5 +1,27 @@
+import type { NitroConfig } from 'nitropack'
+import { fileURLToPath } from 'node:url'
 const group = (routes: string[], rules: { ssr?: boolean; prerender?: boolean }) =>
   Object.fromEntries(routes.map((path) => [path, rules]))
+const nitro = {
+  publicAssets:
+    process.env.NUXT_PUBLIC_REFERENCE === '1'
+      ? [
+          {
+            dir: fileURLToPath(new URL('../Karsilastirma/', import.meta.url)),
+            baseURL: '/yerel',
+            maxAge: 0,
+          },
+        ]
+      : [],
+  prerender: {
+    crawlLinks: false,
+    failOnError: true,
+    routes:
+      process.env.PB_STATIC === '1'
+        ? ['/', '/kadin', '/erkek', '/kategori/yeni', '/markalar', '/magazalar']
+        : [],
+  },
+} satisfies NitroConfig
 export default defineNuxtConfig({
   compatibilityDate: '2025-09-01',
   devtools: { enabled: false },
@@ -67,6 +89,6 @@ export default defineNuxtConfig({
       { ssr: false },
     ),
   },
-  nitro: { prerender: { crawlLinks: false, failOnError: true } },
+  nitro,
   sourcemap: { server: false, client: false },
 })

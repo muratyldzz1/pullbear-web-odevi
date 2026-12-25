@@ -1,22 +1,29 @@
 <script setup lang="ts">
 useMeta('Erkek koleksiyonu')
 const ui = useUiStore()
+const reference = useReference()
+const cover = ['/yerel/headercrodesktop.jpg', '/yerel/DESKTOPNEW.jpg']
 ui.gender = 'erkek'
 const { data, status, refresh } = await useListing({ gender: 'erkek', limit: '12' })
 </script>
 <template>
-  <section class="collection">
+  <section class="collection mens">
     <ContentState
       :busy="status === 'pending'"
       :failed="status === 'error'"
       :empty="!data?.items.length"
       @retry="refresh()"
       ><NuxtLink to="/kategori/yeni?gender=erkek" class="editorial"
-        ><span>BOYS COLLECTION</span>
-        <h1>NEW IN</h1>
-        <div class="lookbook">
-          <PbImage v-for="item in data?.items" :key="item.id" :src="item.images[0]" :alt="item.name" />
+        ><div v-if="reference" class="collection-art">
+          <img :src="cover[0]" alt="Yeni Ürünler" /><img :src="cover[1]" alt="erkek koleksiyonu" />
         </div>
+        <template v-else
+          ><span>BOYS COLLECTION</span>
+          <h1>NEW IN</h1>
+          <div class="lookbook">
+            <PbImage v-for="item in data?.items" :key="item.id" :src="item.images[0]" :alt="item.name" />
+          </div>
+        </template>
         <div class="enter">Yeni Ürünler <PbIcon name="ArrowUpRight" /></div
       ></NuxtLink>
       <div class="collection-links">

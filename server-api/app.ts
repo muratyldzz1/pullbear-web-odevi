@@ -6,9 +6,15 @@ import { list } from './catalog'
 const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const data = read<Catalog>('./data/catalog.json')
 const products = read<Product[]>('./data/products.json')
-const local = '../public/yerel/selection.json'
+const local = '../../Karsilastirma/selection.json'
 if (process.env.NUXT_PUBLIC_REFERENCE === '1' && existsSync(new URL(local, import.meta.url))) {
-  read<Partial<Product>[]>(local).forEach((entry, i) => Object.assign(products[i], entry))
+  products.splice(0, products.length, ...read<Product[]>(local))
+  data.categories.splice(
+    -4,
+    0,
+    { slug: 'etek', name: 'Etekler' },
+    { slug: 'aksesuar', name: 'Aksesuar' },
+  )
 }
 export const app = express()
 app.disable('x-powered-by')
@@ -62,10 +68,8 @@ app.use((_, res) => {
 })
 app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
   const invalid = error instanceof RangeError
-  res
-    .status(invalid ? 400 : 500)
-    .json({
-      code: invalid ? 'BAD_QUERY' : 'SERVER_ERROR',
-      message: invalid ? 'Geçersiz filtre' : 'Katalog yüklenemedi',
-    })
+  res.status(invalid ? 400 : 500).json({
+    code: invalid ? 'BAD_QUERY' : 'SERVER_ERROR',
+    message: invalid ? 'Geçersiz filtre' : 'Katalog yüklenemedi',
+  })
 })
