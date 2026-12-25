@@ -10,27 +10,29 @@
 |---|---:|---:|---|
 | Sayfa dosyası | 15 | 37 | Her dinamik dosya bir kez sayıldı. |
 | Layout | 4 | 4 | Mağaza, giriş, hesap ve ödeme iskeletleri |
-| Atom / molekül / organizma | 15 / 12 / 8 | 17 / 15 / 27 | Dosyalar, kullanım yerleri ve katman bağımlılıkları incelendi. |
-| Pinia / composable / middleware | 5 / 6 / 3 | 5 / 6 / 3 | Kaynak klasörleri |
+| Atom / molekül / organizma | 15 / 12 / 8 | 17 / 15 / 29 | Dosyalar, kullanım yerleri ve katman bağımlılıkları incelendi. |
+| Pinia / composable / middleware | 5 / 6 / 3 | 5 / 7 / 3 | Kaynak klasörleri |
 | Dinamik rota | 4 | 6 | Kategori, ürün, marka, kampanya, sipariş, onay |
 | SSR / SSG / CSR | 6 / 4 / 2 | 10 / 13 / 14 | Üretim HTML’i, statik dosyalar ve README eşleştirildi. |
-| Merkezi tip ve arayüz | 12 | 16 | types/index.ts |
+| Merkezi tip ve arayüz | 12 | 17 | types/index.ts |
 | Express GET uçları | 12 | 14 | Sağlık ve toplu katalog uçları dahil. İki uçta birleşik filtre, sıralama ve sayfalama denendi. |
 | Ürün / kategori / marka | 100 / 10 / 8 | 128 / 14 / 8 | JSON kimlikleri ve ürün ilişkileri kontrol edildi. |
 | Firestore koleksiyonu | 4 | 6 | Emülatörde ve gerçek Firebase projesinde örnek kullanıcı ve PB10001 siparişi doğrulandı. |
 | Ekran boyutu | 3 | 3 | Mobil, tablet, masaüstü tarayıcı görünümleri |
 | Form | 4 | 4 | Giriş, kayıt, adres, ödeme alanları ve hata mesajları |
 | Git geçmişi | 50 | 80+ | Geliştirme kayıtları ve birleştirmeler yerel Git geçmişinde. Aynı gün oluşturuldu. |
-| Yapay zekâ günlüğü | 10 | 27 | Aynı konuşmadan iş adımları ve düzeltmeler, AI-LOG.md |
+| Yapay zekâ günlüğü | 10 | 31 | Aynı konuşmadan iş adımları ve düzeltmeler, AI-LOG.md |
 
 ## 2. Çalışma ve belgeler
 
-- **Teknoloji.** Nuxt 3, Vue 3, Composition API, Pinia, Express ve Firebase istemci kodu var. 102 Vue dosyasında TypeScript ile script setup kullanılıyor. Strict etkin. TS ve Vue kaynaklarında açık any bulunmadı.
+- **Teknoloji.** Nuxt 3, Vue 3, Composition API, Pinia, Express ve Firebase istemci kodu var. 104 Vue dosyasında TypeScript ile script setup kullanılıyor. Strict etkin. TS ve Vue kaynaklarında açık any bulunmadı.
 - **Çekirdek kapsam.** Belgenin 7. bölümündeki alışveriş, ödeme, kimlik, hesap, bilgi ve hata ekranlarının karşılıkları var. Mini sepet, mobil menü, filtre, adres, giriş, hızlı önizleme ve toast kaynak kodda bulunuyor. Siteye özgü ek ekranların tümüyle eşleştiği varsayılmamalı.
-- **Üretim kontrolü.** TypeScript, 12 Vitest testi, 14 API ucu, generate ve build başarılı. 37 sayfa dosyası için çıktı türü, herkese açık HTML'lerde başlık, açıklama ve Open Graph alanları denetlendi. 128 ürün, 15 liste, 8 marka ve 4 kampanya bağlantısının sunucu çıktısı kontrol edildi. Bunlar 155 adres, 37 ayrı sayfa dosyası içindeki farklı kayıtlardır. Beş geçersiz adres 404 verdi. Sonuçsuz aramada boş durum mesajı çıktı.
+- **Üretim kontrolü.** TypeScript, 15 Vitest testi, 14 API ucu, generate ve build başarılı. 37 sayfa dosyası için çıktı türü, herkese açık HTML'lerde başlık, açıklama ve Open Graph alanları denetlendi. 128 ürün, 15 liste, 8 marka ve 4 kampanya bağlantısının sunucu çıktısı kontrol edildi. Bunlar 155 adres, 37 ayrı sayfa dosyası içindeki farklı kayıtlardır. Beş geçersiz adres 404 verdi. Sonuçsuz aramada boş durum mesajı çıktı.
 - **Tarayıcı.** Önceki görsel testlerde aramadan siparişe kadar deneme yapıldı. Giriş yapılmışken ürün sayfasındaki ilk yükleme uyumsuzluğu giderildi. Her kullanıcı durumunun her ekran boyutunda konsol denetimi yapılmadı. Yeni kontrolde dolu sepetle yenileme, istek listesine taşıma, mağazadan teslim, sipariş iptali ve iade kısayolu da tarayıcıda denendi.
 - **Kurulum.** Temiz bir kopyada npm install ve üretim derlemeleri denendi. Son denetimde mevcut bağımlılıklarla Nuxt tipleri yeniden üretildi. README'de npm install ve npm run dev adımları yer alıyor.
 - **Teslim içeriği.** README, EKRANLAR, PLAN, AGENTS, AI-LOG, .env.example, örnek JSON, iki sayfalık rapor ve 3 dakika 24 saniyelik sessiz, açıklamalı ekran görüntüsü videosu mevcut. Hedef ile proje yan yana gösteriliyor. Videoda önceki sürümün alışveriş akışı, güncel galeri örnekleri ve Firebase test özeti bulunur.
+
+Son tarayıcı turunda 390, 820 ve 1130 piksel genişlikte görüntüler incelendi. 1002 numaralı ceket, jean araması, STWD ek kategorileri, mini sepet, misafir listesi ve şube bilgi penceresi denendi. Yeni testler 128 fotoğrafın çözünürlüğünü, Türkiye gün değişimini ve STWD sırasını kapsıyor. Görülen bir Vue şablon hatası giderildi ve 104 dosyanın tamamı Vue derleyicisiyle kontrol edildi.
 
 ## 3. Son kontroller
 
