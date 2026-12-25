@@ -1,5 +1,12 @@
 <script setup lang="ts">
 import {
+  ArrowLeft,
+  Shirt,
+  CreditCard,
+  CircleDot,
+  Copy,
+  Pencil,
+  House,
   Heart,
   Search,
   X,
@@ -14,6 +21,13 @@ import {
   ChevronDown,
 } from 'lucide-vue-next'
 const icons = {
+  ArrowLeft,
+  Shirt,
+  CreditCard,
+  CircleDot,
+  Copy,
+  Pencil,
+  House,
   Heart,
   Search,
   X,

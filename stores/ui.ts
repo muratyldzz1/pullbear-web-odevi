@@ -22,9 +22,9 @@ export const useUiStore = defineStore('ui', () => {
     quick.value = p
     open('quick')
   }
-  function showStock(item: Product, selected: string) {
+  function detail(panel: 'sizes' | 'shipping' | 'stores', item: Product, selected: string) {
     stock.value = { item, selected }
-    open('stores')
+    open(panel)
   }
   function address(a?: Address) {
     editing.value = a
@@ -35,7 +35,7 @@ export const useUiStore = defineStore('ui', () => {
     notice,
     quick,
     stock,
-    showStock,
+    detail,
     editing,
     gender,
     promo,

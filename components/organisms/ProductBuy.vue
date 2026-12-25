@@ -5,50 +5,109 @@ const ui = useUiStore(),
   fav = useFavoritesStore(),
   cart = useCartStore(),
   catalog = useCatalogStore()
-const size = ref(props.item.sizes.length === 1 ? props.item.sizes[0] : ''),
-  failed = ref(false)
+const size = defineModel<string>({ default: '' }),
+  failed = ref(false),
+  opened = ref(false)
+const trigger = ref<HTMLButtonElement>()
+const group = computed(() => catalog.data?.categories.find((c) => c.slug === props.item.category)?.name)
+const tag = computed(() => catalog.data?.campaigns.find((c) => c.slug === props.item.collection)?.name)
+const colors: Record<string, string> = {
+  Gümüş: '#bbb',
+  Kahverengi: '#51332b',
+  Siyah: '#111',
+  Bordo: '#662531',
+  Gri: '#969392',
+  Ekru: '#f3efe2',
+  Beyaz: '#fff',
+  Kırmızı: '#b72620',
+  Lacivert: '#152137',
+  Haki: '#797958',
+  Mavi: '#7898b7',
+  Bej: '#dfcfb1',
+  Yeşil: '#395c43',
+  Altın: '#c6a469',
+}
+onMounted(() => {
+  if (props.item.sizes.length === 1) size.value = props.item.sizes[0]
+})
 function add() {
   failed.value = !size.value
-  if (!failed.value) cart.add(props.item, size.value)
+  if (failed.value) {
+    opened.value = true
+    trigger.value?.focus()
+  } else cart.add(props.item, size.value)
+}
+function select(s: string) {
+  size.value = s
+  opened.value = false
+  trigger.value?.focus()
+}
+function style() {
+  document.getElementById('stil')?.scrollIntoView({ behavior: 'smooth' })
 }
 </script>
 <template>
   <div class="buy">
     <div class="between">
       <h1>{{ item.name }}</h1>
-      <FavoriteButton :active="fav.has(item)" @click="fav.toggle(item)" />
+      <FavoriteButton class="buy-heart" :active="fav.has(item)" @click="fav.toggle(item)" />
     </div>
     <ProductPrice :price="item.price" :before="item.before" />
-    <p>
-      {{ item.color }}
-      <NuxtLink v-if="item.alternate" class="under" :to="'/urun/' + item.alternate.id">
-        / {{ item.alternate.color }}</NuxtLink
-      >
-      · <span class="muted">REF. {{ item.id }}</span>
-    </p>
-    <div class="between">
-      <strong>Beden seç</strong
-      ><button v-if="!quick" class="under" @click="ui.open('sizes')">Beden rehberi</button>
-    </div>
-    <SizePicker v-model="size" :sizes="item.sizes" /><PbError
-      v-if="failed && !size"
-      message="Lütfen bir beden seç."
-    /><PbButton @click="add">Sepete ekle</PbButton>
-    <template v-if="!quick"
-      ><SectionFold title="Ürün bilgileri"
-        ><p>{{ item.fabric }} · {{ item.color }}. Bakım için iç etiketteki talimatları uygula.</p>
-        <PbLink to="/hizmetler#bakim">Giysi bakımı</PbLink> ·
-        <PbLink :to="'/marka/' + item.brand">{{
+    <template v-if="!quick">
+      <p>{{ item.fabric }} · {{ item.color }}. {{ item.name }}.</p>
+      <div class="item-tags">
+        <NuxtLink v-if="group" :to="'/kategori/' + item.category">{{ group }}</NuxtLink><NuxtLink
+          v-if="tag"
+          :to="'/kampanya/' + item.collection"
+          >{{ tag }}</NuxtLink
+        ><NuxtLink :to="'/marka/' + item.brand">{{
           catalog.data?.brands.find((b) => b.slug === item.brand)?.name
-        }}</PbLink></SectionFold
+        }}</NuxtLink>
+      </div>
+      <div class="color-row row">
+        <i :title="item.color" :style="{ backgroundColor: colors[item.color] || '#999' }" /><NuxtLink
+          v-if="item.alternate"
+          :to="'/urun/' + item.alternate.id"
+          :aria-label="item.alternate.color + ' rengini incele'"
+          :title="item.alternate.color"
+          ><i :style="{ backgroundColor: colors[item.alternate.color] || item.alternate.swatch }"
+        /></NuxtLink>
+      </div>
+      <button class="under measure" @click="ui.detail('sizes', item, size)">Ölçüleri görüntüle</button>
+      <div
+        class="size-popup"
+        @keydown.esc.stop="opened = false"
+        @focusout="
+          !($event.currentTarget as HTMLElement).contains($event.relatedTarget as Node) &&
+          (opened = false)
+        "
       >
-      <SectionFold title="Gönderi ve iade"
-        ><PbLink to="/teslimat">Gönderi seçenekleri</PbLink> ·
-        <PbLink to="/iade">İade koşulları</PbLink></SectionFold
-      >
-      <button class="under" @click="ui.showStock(item, size)">
-        Mağazadaki stok durumunu gör
-      </button></template
-    >
+        <button
+          class="size-trigger between"
+          ref="trigger"
+          :aria-expanded="opened"
+          @click="opened = !opened"
+        >
+          {{ size ? 'Beden · ' + size : 'Bir beden seç' }}<PbIcon name="ChevronDown" />
+        </button>
+        <div v-if="opened" class="size-list">
+          <button v-for="s in item.sizes" :key="s" @click="select(s)" :aria-pressed="s === size">
+            {{ s }}
+          </button>
+        </div>
+      </div>
+    </template>
+    <SizePicker v-else v-model="size" :sizes="item.sizes" />
+    <PbError v-if="failed && !size" message="Lütfen bir beden seç." />
+    <div class="buy-buttons row">
+      <PbButton outline v-if="!quick" @click="style">Stil</PbButton
+      ><PbButton @click="add">{{ quick ? 'Sepete ekle' : 'Ekle' }}</PbButton
+      ><FavoriteButton
+        v-if="!quick"
+        class="mobile-fav"
+        :active="fav.has(item)"
+        @click="fav.toggle(item)"
+      />
+    </div>
   </div>
 </template>

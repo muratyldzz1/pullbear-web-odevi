@@ -13,6 +13,8 @@ const name = ref(''),
   busy = ref(false)
 const register = props.mode === 'register',
   reset = props.mode === 'reset'
+const passwordStep = ref(props.mode !== 'login' || !!props.modal)
+const provider = ref('')
 const offline = $account.offline
 const auth = useAuthStore()
 const next = computed(() =>
@@ -25,6 +27,11 @@ async function submit() {
   submitted.value = true
   error.value = ''
   info.value = ''
+  if (!passwordStep.value && emailOK(email.value)) {
+    passwordStep.value = true
+    submitted.value = false
+    return
+  }
   if (
     !emailOK(email.value) ||
     (!reset && password.value.length < 8) ||
@@ -56,6 +63,7 @@ async function submit() {
   }
 }
 function demo() {
+  passwordStep.value = true
   email.value = 'demo@example.com'
   password.value = 'Demo1234'
   submit()
@@ -63,12 +71,6 @@ function demo() {
 </script>
 <template>
   <form novalidate class="form" @submit.prevent="submit">
-    <p class="hint">
-      Ders demosu · Gerçek hesap bilgisi kullanma.
-      <span v-if="offline">Yerel örnek parola <b>Demo1234</b></span>
-      <span v-else-if="$account.emulator">Firebase emülatörü</span>
-      <span v-else>Bu hesap, ders projesinin Firebase veritabanına bağlıdır.</span>
-    </p>
     <FormField
       v-if="register"
       label="Ad ve soyad"
@@ -78,14 +80,16 @@ function demo() {
     <FormField
       label="E-posta"
       type="email"
+      placeholder="E-posta*"
       autocomplete="off"
       v-model="email"
       :error="submitted && !emailOK(email) ? 'Geçerli bir e-posta gir.' : ''"
     />
     <FormField
-      v-if="!reset"
+      v-if="!reset && passwordStep"
       label="Şifre"
       type="password"
+      placeholder="Şifre*"
       autocomplete="off"
       v-model="password"
       :error="submitted && password.length < 8 ? 'En az 8 karakter gir.' : ''"
@@ -97,8 +101,37 @@ function demo() {
     <PbError :message="error" />
     <p v-if="info" role="status">{{ info }}</p>
     <PbButton :disabled="busy || !auth.ready">{{
-      busy ? 'Bekle…' : register ? 'Hesap oluştur' : reset ? 'Şifremi sıfırla' : 'Giriş yap'
+      busy
+        ? 'Bekle…'
+        : !passwordStep
+          ? 'Devam et'
+          : register
+            ? 'Hesap oluştur'
+            : reset
+              ? 'Şifremi sıfırla'
+              : 'Giriş yap'
     }}</PbButton>
+    <p class="hint">
+      Ders demosu · Gerçek mağaza bilgisi kullanma.
+      <span v-if="offline">Yerel örnek parola <b>Demo1234</b></span
+      ><span v-else>{{ $account.emulator ? 'Firebase emülatörü' : 'Firebase ders hesabı' }}</span>
+    </p>
+    <div class="providers" v-if="!passwordStep">
+      <h2>Diğer giriş yöntemleri</h2>
+      <p>
+        Bu seçenekler görsel önizlemedir. Ödev hesabın için e-posta ile devam et.
+        <PbLink to="/gizlilik">Gizlilik politikası</PbLink>
+      </p>
+      <PbButton
+        v-for="p in ['QR', 'Apple', 'Google', 'Facebook']"
+        type="button"
+        :key="p"
+        outline
+        @click="provider = p"
+        >{{ p }} ile devam et</PbButton
+      >
+      <p v-if="provider" role="status">{{ provider }} ile gerçek giriş bu eğitim sürümünde kapalı.</p>
+    </div>
     <template v-if="mode === 'login'"
       ><button v-if="offline" class="under" type="button" @click="demo">Örnek hesapla giriş yap</button
       ><PbLink to="/sifremi-unuttum">Şifremi unuttum</PbLink

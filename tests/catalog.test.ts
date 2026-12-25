@@ -26,3 +26,27 @@ it('mağazaları ve yardım konularını Türkçe karakter yazmadan da bulur', (
   expect(normalizeSearch('ÇANKAYA')).toBe('cankaya')
   expect(normalizeSearch('Şifremi unuttum')).toContain('sifremi')
 })
+
+it('ölçü tablosunda vücut çevresini ve tek beden seçeneklerini ayırır', async () => {
+  const { measurementRows } = await import('../utils/measure')
+  expect(measurementRows('etek', 1, true)[0].cm).toBe(68)
+  expect(measurementRows('etek', 1, false)[0].cm).toBe(34)
+  expect(measurementRows('canta', 0, false)).toHaveLength(1)
+})
+
+it('fiyat, kumaş ve kampanya filtrelerini sayfalamadan önce uygular', () => {
+  const sale = list(items, { sale: '1', min: '100', max: '3000' })
+  expect(sale.total).toBeGreaterThan(0)
+  expect(sale.items.every((p) => p.price >= 100 && p.price <= 3000 && p.before > p.price)).toBe(true)
+  expect(list(items, { material: 'denim' }).items.every((p) => p.fabric.includes('denim'))).toBe(true)
+  expect(list(items, { max: '0' }).total).toBe(0)
+})
+
+it('marka sekmeleri sayfalama ve seçilen kategoriden bağımsız kalır', () => {
+  const all = list(items, { brand: 'stwd', limit: '1' })
+  const category = all.items[0].category
+  const selected = list(items, { brand: 'stwd', category })
+  expect(all.availableCategories.length).toBeGreaterThan(1)
+  expect(selected.availableCategories).toEqual(all.availableCategories)
+  expect(selected.items.every((p) => p.category === category && p.brand === 'stwd')).toBe(true)
+})

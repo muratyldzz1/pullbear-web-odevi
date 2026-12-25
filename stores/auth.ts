@@ -23,6 +23,7 @@ export const useAuthStore = defineStore('auth', () => {
     ]
     cart.addressId = addresses.value[0]?.id || ''
     cart.shipping = ''
+    cart.pickup = ''
   }
   function snapshot(): Personal | undefined {
     if (!user.value) return

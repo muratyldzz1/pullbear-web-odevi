@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'auth', middleware: 'guest' })
-useMeta('Hesabına gir')
+useMeta('Oturum aç veya kaydol')
 </script>
 <template>
-  <section><PbTitle>Hesabına gir</PbTitle><AuthForm mode="login" /></section>
+  <section><PbTitle>Oturum aç veya kaydol</PbTitle><AuthForm mode="login" /></section>
 </template>

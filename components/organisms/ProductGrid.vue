@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Product } from '~/types'
 defineProps<{ items: Product[]; compact?: boolean }>()
+const cart = useCartStore()
 const ui = useUiStore(),
   fav = useFavoritesStore()
 </script>
@@ -14,6 +15,7 @@ const ui = useUiStore(),
       :active="fav.has(p)"
       @toggle="fav.toggle(p)"
       @preview="ui.preview(p)"
+      @add="cart.add(p, $event)"
     />
   </div>
 </template>

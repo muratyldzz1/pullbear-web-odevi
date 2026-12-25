@@ -33,12 +33,17 @@ export interface Product {
   collection: string
 }
 export interface ProductPage {
+  availableCategories: string[]
   items: Product[]
   total: number
   pages: number
   page: number
 }
 export interface Filter {
+  min?: string
+  max?: string
+  sale?: string
+  material?: string
   sort?: string
   size?: string
   color?: string
@@ -82,6 +87,7 @@ export interface Order {
   date: string
   items: CartItem[]
   address: Address
+  pickup?: string
   shipping: string
   fee: number
   total: number
@@ -110,6 +116,7 @@ export type Panel =
   | 'filter'
   | 'preferences'
   | 'sizes'
+  | 'shipping'
   | 'stores'
   | 'access'
   | 'country'

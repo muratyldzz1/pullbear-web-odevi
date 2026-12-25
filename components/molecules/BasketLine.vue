@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { CartItem } from '~/types'
-defineProps<{ line: CartItem; fixed?: boolean }>()
-defineEmits<{ change: [n: number] }>()
+defineProps<{ line: CartItem; fixed?: boolean; editing?: boolean }>()
+defineEmits<{ change: [n: number]; move: [] }>()
 </script>
 <template>
   <article class="basket-line">
@@ -10,8 +10,11 @@ defineEmits<{ change: [n: number] }>()
     /></NuxtLink>
     <div class="flex1">
       <div class="between">
-        <NuxtLink :to="'/urun/' + line.product.id">{{ line.product.name }}</NuxtLink
-        ><button v-if="!fixed" aria-label="Ürünü kaldır" @click="$emit('change', 0)">
+        <NuxtLink :to="'/urun/' + line.product.id">{{ line.product.name }}</NuxtLink><button
+          v-if="!fixed"
+          aria-label="Ürünü kaldır"
+          @click="$emit('change', 0)"
+        >
           <PbIcon name="X" />
         </button>
       </div>
@@ -21,6 +24,7 @@ defineEmits<{ change: [n: number] }>()
           >{{ line.qty }} adet</span
         ><PbPrice :price="line.qty * line.product.price" />
       </div>
+      <button v-if="editing" class="under" @click="$emit('move')">İstek listesine taşı</button>
     </div>
   </article>
 </template>

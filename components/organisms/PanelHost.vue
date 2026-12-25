@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { Panel } from '~/types'
 const ui = useUiStore(),
-  modal = ref<HTMLDialogElement>(),
-  analytics = ref(false)
+  modal = ref<HTMLDialogElement>()
 const titles: Record<Panel, string> = {
   '': '',
   menu: 'Menü',
@@ -15,7 +14,8 @@ const titles: Record<Panel, string> = {
   preferences: 'Çerez tercihleri',
   access: 'Erişilebilirlik',
   country: 'Konum',
-  sizes: 'Beden rehberi',
+  sizes: 'Ölçüler',
+  shipping: 'Kargolar ve iadeler',
   stores: 'Mağaza stokları',
 }
 const close = () => ui.open('')
@@ -30,16 +30,18 @@ watch(
     if (!modal.value?.open) modal.value?.showModal()
     if (modal.value) {
       modal.value.scrollTop = 0
-      modal.value.querySelector('input')?.focus()
+      if (p !== 'filter' && p !== 'country')
+        modal.value.querySelector('input')?.focus({ preventScroll: true })
     }
-    if (p === 'preferences') analytics.value = localStorage.getItem('analytics') === 'yes'
   },
   { immediate: true },
 )
-function preference() {
-  localStorage.setItem('analytics', analytics.value ? 'yes' : 'no')
+const remember = ref(false)
+function saveCountry() {
+  sessionStorage.setItem('pb-market', 'seen')
+  if (remember.value) localStorage.setItem('pb-country', 'TR')
   close()
-  ui.toast('Tercihlerin kaydedildi')
+  ui.toast('Türkiye · Türkçe')
 }
 </script>
 <template>
@@ -52,14 +54,12 @@ function preference() {
   >
     <div v-if="ui.panel" :key="ui.panel" class="panel-shell">
       <template v-if="ui.panel === 'menu'"><StoreHeader /><MegaMenu /></template
-      ><template v-else>
+      ><CookieOptions v-else-if="ui.panel === 'preferences'" /><BagTabs
+        v-else-if="ui.panel === 'cart'"
+      /><SearchPanel v-else-if="ui.panel === 'search'" /><template v-else>
         <PanelTitle :title="titles[ui.panel]" @close="close" />
         <div class="panel-body">
-          <SearchPanel v-if="ui.panel === 'search'" /><AuthForm
-            v-else-if="ui.panel === 'login'"
-            mode="login"
-            modal
-          /><BasketPanel v-else-if="ui.panel === 'cart'" /><AddressForm
+          <AuthForm v-if="ui.panel === 'login'" mode="login" modal /><AddressForm
             v-else-if="ui.panel === 'address'"
           /><FilterPanel v-else-if="ui.panel === 'filter'" />
           <template v-else-if="ui.panel === 'quick' && ui.quick"
@@ -72,24 +72,52 @@ function preference() {
             ><FormAgree v-model="ui.large">Büyük yazı</FormAgree
             ><FormAgree v-model="ui.contrast">Yüksek kontrast</FormAgree></template
           >
-          <template v-else-if="ui.panel === 'preferences'"
-            ><p>
-              Sepetini ve oturumunu hatırlamak için tarayıcı depolaması kullanıyoruz. Bu demoda harici
-              izleme yapılmaz.
+
+          <section v-else-if="ui.panel === 'country'" class="market-form">
+            <PbMark />
+            <h2>Konum ve dil</h2>
+            <select aria-label="Ülke">
+              <option>Türkiye</option>
+            </select>
+            <select aria-label="Dil">
+              <option>Türkçe</option>
+            </select>
+            <FormAgree v-model="remember">Seçimimi hatırla</FormAgree>
+            <PbButton @click="saveCountry">Devam et</PbButton>
+            <p class="muted">
+              Bu ders sürümünde yalnız Türkiye kataloğu bulunuyor. Diğer ülkeler resmî siteyi açar.
             </p>
-            <FormAgree v-model="analytics">İsteğe bağlı analiz izni</FormAgree
-            ><PbButton @click="preference">Kaydet</PbButton></template
-          >
-          <template v-else-if="ui.panel === 'country'"
-            >Türkiye · Türkçe · TL
-            <p>Bu eğitim sürümünde yalnızca Türkiye kataloğu bulunuyor.</p></template
-          >
-          <template v-else-if="ui.panel === 'sizes'"
-            ><p>Örnek ölçüler (cm)</p>
-            <p v-for="(s, i) in ['XS', 'S', 'M', 'L', 'XL']" :key="s">
-              {{ s }} / {{ 32 + i * 2 }} · Göğüs {{ 82 + 5 * i }} · Bel {{ 64 + 5 * i }}
-            </p></template
-          >
+            <nav>
+              <a
+                v-for="[code, label] in [
+                  ['es', 'İspanya'],
+                  ['gb', 'İngiltere'],
+                  ['fr', 'Fransa'],
+                  ['de', 'Almanya'],
+                  ['it', 'İtalya'],
+                  ['nl', 'Hollanda'],
+                  ['gr', 'Yunanistan'],
+                  ['us', 'ABD'],
+                  ['pl', 'Polonya'],
+                  ['mx', 'Meksika'],
+                  ['pt', 'Portekiz'],
+                ]"
+                :key="code"
+                :href="'https://www.pullandbear.com/' + code + '/'"
+                rel="noopener noreferrer"
+                target="_blank"
+                >{{ label }}</a><button class="under" @click="saveCountry">Türkiye</button>
+            </nav>
+            <button class="under" style="margin-top: 28px" @click="ui.open('preferences')">
+              Çerez tercihleri
+            </button>
+          </section>
+          <ItemPanel
+            v-else-if="(ui.panel === 'sizes' || ui.panel === 'shipping') && ui.stock"
+            :item="ui.stock.item"
+            :selected="ui.stock.selected"
+            :shipping="ui.panel === 'shipping'"
+          />
           <StockPanel
             v-else-if="ui.panel === 'stores' && ui.stock"
             :item="ui.stock.item"

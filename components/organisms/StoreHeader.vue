@@ -5,16 +5,29 @@ const route = useRoute(),
   cart = useCartStore(),
   auth = useAuthStore(),
   reference = useReference()
-const landing = computed(() => route.path === '/')
+const mounted = ref(false)
+onMounted(() => {
+  mounted.value = true
+})
+const landing = computed(() => route.path === '/' || route.path === '/yardim')
+const feature = computed(() => ['/hakkimizda', '/hizmetler', '/uygulama'].includes(route.path))
+const receipt = computed(() => route.path === '/magaza-fisi' && ui.panel !== 'menu')
 const white = computed(() => landing.value && ui.panel !== 'menu')
-const promo = computed(() => !landing.value && !['/kadin', '/erkek'].includes(route.path) && ui.promo)
+const promo = computed(
+  () =>
+    !landing.value &&
+    !feature.value &&
+    !receipt.value &&
+    !['/kadin', '/erkek'].includes(route.path) &&
+    ui.promo,
+)
 function profile() {
   if (auth.user) navigateTo('/hesabim')
-  else ui.open('login')
+  else navigateTo('/giris')
 }
 </script>
 <template>
-  <header :class="{ landing, white, menuopen: ui.panel === 'menu' }">
+  <header :class="{ landing: landing || feature, white, menuopen: ui.panel === 'menu' }">
     <div v-if="promo && !simple" class="announcement">
       <NuxtLink to="/kampanya/karistir"
         >SEPET İNDİRİMİ · İki parçada %5, üç ve daha fazla parçada %10 kazan.
@@ -24,8 +37,10 @@ function profile() {
       </button>
     </div>
     <div class="topbar">
-      <button
-        v-if="!simple"
+      <NuxtLink v-if="receipt" to="/yardim" aria-label="Yardıma dön"
+        ><PbIcon name="ArrowLeft" :size="22" /></NuxtLink
+      ><button
+        v-else-if="!simple"
         class="hamburger"
         :aria-expanded="ui.panel === 'menu'"
         aria-label="Menü"
@@ -34,18 +49,24 @@ function profile() {
         <span /><span /></button
       ><NuxtLink v-else to="/sepet" class="simple-back">Sepet</NuxtLink>
       <NuxtLink class="logo" to="/" aria-label="PULL&BEAR ana sayfa" @click="ui.open('')"
+        ><strong v-if="route.path === '/marka/stwd'" class="stwd-title">STWD</strong
         ><PbMark
+          v-else
           :photo="
             reference ? '/yerel/logo_pull_' + (white ? 'white' : 'black') + '_new.svg' : undefined
           "
       /></NuxtLink>
       <nav v-if="!simple" class="actions">
-        <button class="find" @click="ui.open('search')">
+        <button v-if="!receipt" class="find" @click="ui.open('search')">
           <PbIcon name="Search" :size="22" /><span>Ara</span></button
-        ><button class="icon" :aria-label="auth.user ? 'Hesabım' : 'Hesabına gir'" @click="profile">
+        ><button
+          class="icon"
+          :aria-label="mounted && auth.user ? 'Hesabım' : 'Hesabına gir'"
+          @click="profile"
+        >
           <PbHeaderIcon /></button
-        ><button class="icon bag" aria-label="Sepeti görüntüle" @click="ui.open('cart')">
-          <PbHeaderIcon bag /><span v-if="cart.money.count">{{ cart.money.count }}</span>
+        ><button v-if="!receipt" class="icon bag" aria-label="Sepeti görüntüle" @click="ui.open('cart')">
+          <PbHeaderIcon bag /><span v-if="mounted && cart.money.count">{{ cart.money.count }}</span>
         </button>
       </nav>
     </div>

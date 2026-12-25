@@ -29,3 +29,10 @@ Projeyi açın ve bir ürünü aramadan sipariş kaydına kadar izleyin. Her dur
 - Yeni kategori eklemek için katalog ve ürün JSON dosyalarında aynı slug değerini kullanın. Ardından `npm run check:structure` ve `npm run check:api` çalıştırın.
 
 Bunlar çalışma alıştırmalarıdır. Teslim öncesinde yalnızca gerçekten denediğiniz adımları kendi sözcüklerinizle AI-LOG.md dosyasına ekleyin.
+
+## Yeni ekranlar için alıştırma
+
+- Girişte e-posta doğrulamasından parola adımına geçişi AuthForm içinde gösterin. Kullanıcı giriş yaptıktan sonra iade kısayolunun korunmasını yönlendirme sorgusuyla açıklayın.
+- STWD sayfasında tek kategori seçiliyken diğer kategorilerin neden görünür kaldığını ve sayfalamanın ne zaman yapıldığını anlatın.
+- Mağazadan teslimi seçip şube seçmeden ödeme adımını deneyin. Sepet deposundaki readyToShip hesabını ve yönlendirme korumasını gösterin.
+- Ürünü sepete ekleyip sayfayı yenileyin. Kişisel verilerin sunucu HTML’inden sonra nasıl görüntülendiğini açıklayın. Karşılaştırma sınırlarını [ekran tablosundan](EKRANLAR.md) inceleyin.

@@ -32,5 +32,6 @@ const { data, status, refresh } = await useListing({ gender: 'kadin', limit: '12
         ><NuxtLink to="/kampanya/indirim?gender=kadin">PROMOTIONS</NuxtLink>
       </div></ContentState
     >
+    <NewsletterBox />
   </section>
 </template>

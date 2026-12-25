@@ -7,7 +7,7 @@ export function useCheckout() {
   const busy = ref(false),
     error = ref('')
   async function finish() {
-    if (!address.value || !cart.items.length || !cart.shipping || busy.value) return
+    if (!address.value || !cart.items.length || !cart.readyToShip || busy.value) return
     busy.value = true
     const order: Order = {
       id: 'PB' + Date.now().toString().slice(-9),
@@ -15,6 +15,7 @@ export function useCheckout() {
       address: { ...address.value },
       items: cart.items.map((r) => ({ ...r })),
       shipping: cart.shipping,
+      ...(cart.collecting ? { pickup: cart.pickup } : {}),
       fee: cart.fee,
       total: cart.total,
       status: 'Hazırlanıyor',

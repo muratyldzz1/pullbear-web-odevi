@@ -1,38 +1,92 @@
 <script setup lang="ts">
-const ui = useUiStore(),
-  route = useRoute(),
-  home = computed(() => route.path === '/')
+const route = useRoute(),
+  ui = useUiStore()
+const socials = [
+  ['TikTok', 'https://www.tiktok.com/@pullandbear'],
+  ['Instagram', 'https://www.instagram.com/pullandbear'],
+  ['Facebook', 'https://www.facebook.com/pullandbear'],
+  ['X', 'https://twitter.com/pullandbear'],
+  ['YouTube', 'https://www.youtube.com/pullandbear'],
+  ['Spotify', 'https://open.spotify.com/user/pull_and_bear'],
+  ['Pinterest', 'https://www.pinterest.com/pullbear/'],
+]
 </script>
 <template>
   <footer>
-    <div v-if="!home" class="footgrid">
+    <div v-if="route.path !== '/'" class="footgrid">
       <section>
-        <b>YARDIM</b><NuxtLink to="/yardim">Sıkça sorulan sorular</NuxtLink
-        ><NuxtLink to="/teslimat">Gönderi</NuxtLink><NuxtLink to="/iade">Değişim ve iade</NuxtLink
-        ><NuxtLink to="/hizmetler">Hizmetler</NuxtLink><NuxtLink to="/iletisim">İletişim</NuxtLink>
+        <b>Yardım</b><NuxtLink to="/yardim">Sıkça sorulan sorular</NuxtLink
+        ><NuxtLink to="/iade">İade işlemleri</NuxtLink
+        ><NuxtLink to="/uygulama">Uygulamayı indir</NuxtLink
+        ><NuxtLink to="/hediye-karti">Hediye kartı</NuxtLink
+        ><NuxtLink to="/magaza-fisi">Mağaza fişi</NuxtLink><NuxtLink to="/iletisim">İletişim</NuxtLink>
       </section>
       <section>
-        <b>HAKKIMIZDA</b><NuxtLink to="/hakkimizda">Biz kimiz?</NuxtLink
-        ><NuxtLink to="/magazalar">Mağazalar</NuxtLink><NuxtLink to="/markalar">Markalar</NuxtLink
-        ><NuxtLink to="/hediye-karti">Hediye kartı</NuxtLink>
+        <b>Şirket</b><NuxtLink to="/hakkimizda">Biz kimiz?</NuxtLink
+        ><a href="https://www.inditexpeople.com/tr/tr/joinus" target="_blank" rel="noopener noreferrer"
+          >Bizimle çalış</a
+        ><NuxtLink to="/iade#cayma">Cayma hakkı</NuxtLink
+        ><NuxtLink to="/hakkimizda#bilgiler">Resmî bilgiler</NuxtLink
+        ><NuxtLink to="/magazalar">Mağazalar</NuxtLink><NuxtLink to="/hizmetler">Hizmetler</NuxtLink>
       </section>
       <section>
-        <b>HESABIM</b><NuxtLink to="/hesabim">Kişisel bilgiler</NuxtLink
-        ><NuxtLink to="/hesabim/siparisler">Siparişler</NuxtLink
-        ><NuxtLink to="/favoriler">İstek listem</NuxtLink><NuxtLink to="/sepet">Sepet</NuxtLink>
-      </section>
-      <section>
-        <b>YASAL BİLGİLER</b><NuxtLink to="/gizlilik">Gizlilik politikası</NuxtLink
-        ><NuxtLink to="/kosullar">Satın alma koşulları</NuxtLink
-        ><button @click="ui.open('country')">Turkey / Türkiye | Türkçe</button>
+        <b>Sosyal medya</b
+        ><a
+          v-for="[label, url] of socials"
+          :key="label"
+          :href="url"
+          target="_blank"
+          rel="noopener noreferrer"
+          >{{ label }}</a
+        >
       </section>
     </div>
     <div class="footnote">
-      <button class="under" @click="ui.open('preferences')">Çerez tercihleri</button
-      ><span
-        >Web programlama dersi · Eğitim amaçlı bağımsız mağaza simülasyonu. Gerçek alışveriş
-        yapılamaz.</span
-      >
+      <nav>
+        <button @click="ui.open('preferences')">Çerez tercihleri</button
+        ><NuxtLink to="/gizlilik">Gizlilik politikası</NuxtLink
+        ><NuxtLink to="/kosullar">Satın alma koşulları</NuxtLink
+        ><NuxtLink to="/cerez-politikasi">Çerez politikası</NuxtLink
+        ><NuxtLink to="/yapay-zeka">Yapay zekâ kullanımı</NuxtLink>
+      </nav>
+      <button @click="ui.open('country')">Turkey / Türkiye | Türkçe</button>
     </div>
+    <p class="muted">Web programlama dersi · Bağımsız eğitim uygulaması. Gerçek alışveriş yapılamaz.</p>
   </footer>
 </template>
+<style scoped>
+.footgrid {
+  grid-template-columns: repeat(3, 1fr);
+  padding-left: 9vw;
+}
+.footgrid b {
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+.footnote nav {
+  display: flex;
+  gap: 12px 0;
+  flex-wrap: wrap;
+}
+.footnote nav > * {
+  padding: 0 11px;
+  border-right: 1px solid #999;
+}
+.footnote nav > *:first-child {
+  padding-left: 0;
+}
+footer p {
+  margin-top: 22px;
+  font-size: 11px;
+}
+@media (max-width: 740px) {
+  .footgrid {
+    padding-left: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footnote nav > * {
+    border: none;
+    padding: 0 14px 0 0;
+  }
+}
+</style>

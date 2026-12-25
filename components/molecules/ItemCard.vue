@@ -1,10 +1,27 @@
 <script setup lang="ts">
 import type { Product } from '~/types'
-defineProps<{ item: Product; active: boolean; eager?: boolean }>()
-defineEmits<{ toggle: []; preview: [] }>()
+const props = defineProps<{ item: Product; active: boolean; eager?: boolean }>()
+const emit = defineEmits<{ toggle: []; preview: []; add: [size: string] }>()
+const activeSize = ref(false)
+function select(s: string) {
+  activeSize.value = false
+  emit('add', s)
+}
+function toggleSize() {
+  if (props.item.sizes.length === 1) select(props.item.sizes[0])
+  else activeSize.value = !activeSize.value
+}
 </script>
 <template>
-  <article class="card">
+  <article
+    class="card"
+    @keydown.esc="activeSize = false"
+    @mouseleave="activeSize = false"
+    @focusout="
+      !($event.currentTarget as HTMLElement).contains($event.relatedTarget as Node) &&
+      (activeSize = false)
+    "
+  >
     <NuxtLink class="card-img" :to="'/urun/' + item.id"
       ><PbImage
         v-for="(src, i) in item.images"
@@ -13,12 +30,21 @@ defineEmits<{ toggle: []; preview: [] }>()
         :alt="i ? '' : item.name + ' · ' + item.color"
         :loading="eager && !i ? 'eager' : 'lazy'"
     /></NuxtLink>
+    <div class="card-sizes" v-if="activeSize">
+      <div class="between">
+        <button class="under" @click="$emit('preview')">Hızlı önizle</button
+        ><button aria-label="Kapat" @click="activeSize = false"><PbIcon name="X" /></button>
+      </div>
+      <div class="options">
+        <button v-for="s in item.sizes" :key="s" @click="select(s)">{{ s }}</button>
+      </div>
+    </div>
     <div class="card-text">
       <div class="row">
         <NuxtLink class="truncate" :to="'/urun/' + item.id">{{ item.name }}</NuxtLink><FavoriteButton
           :active="active"
           @click="$emit('toggle')"
-        /><button class="icon" aria-label="Hızlı önizle" @click="$emit('preview')">
+        /><button class="icon" aria-label="Ekle" :aria-expanded="activeSize" @click="toggleSize">
           <PbIcon name="Plus" :size="15" />
         </button>
       </div>
