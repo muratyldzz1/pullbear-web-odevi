@@ -1,7 +1,10 @@
 <script setup lang="ts">
 useMeta('Yardım', 'Alışveriş, ödeme, teslimat, iadeler ve hesabın hakkında sık sorulan sorular.')
 const route = useRoute()
-const query = ref(String(route.query.q || ''))
+const query = ref('')
+onMounted(() => {
+  query.value = String(route.query.q || '')
+})
 const icons = [
   'Store',
   'Package',

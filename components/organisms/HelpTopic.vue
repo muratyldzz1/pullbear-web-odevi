@@ -11,7 +11,13 @@ const props = defineProps<{
 }>()
 const route = useRoute()
 const search = ref('')
-const current = computed(() => props.topics?.find((t) => t.title === route.query.konu))
+const mounted = ref(false)
+onMounted(() => {
+  mounted.value = true
+})
+const current = computed(() =>
+  mounted.value ? props.topics?.find((t) => t.title === route.query.konu) : undefined,
+)
 const rest = computed(() => props.topics?.filter((t) => t !== current.value))
 const answer = ref('')
 watch(current, () => {

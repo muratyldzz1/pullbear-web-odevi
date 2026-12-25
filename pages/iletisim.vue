@@ -1,5 +1,6 @@
 <script setup lang="ts">
 useMeta('İletişim', 'İade, teslimat ve ürünler için örnek destek ekranı.')
+const reference = useReference()
 const channel = ref(''),
   sheet = ref<HTMLDialogElement>()
 const channels = [
@@ -19,25 +20,30 @@ function openChannel(name: string) {
 }
 </script>
 <template>
-  <HelpTopic category="Bizimle iletişime geçin">
-    <div class="channels">
+  <article class="feature-split support">
+    <section>
+      <h1>İletişim</h1>
       <section v-for="[name, icon, action] in channels" :key="name">
-        <PbIcon :name="icon" :size="32" />
-        <h3>{{ name }}</h3>
-        <small>Örnek destek</small>
-        <p>
-          {{
-            name === 'E-posta'
-              ? 'Destek konusuna göre yardım bağlantılarını aç.'
-              : 'Sanal asistanla bir konu seçerek ilgili yardım sayfasına ulaş.'
-          }}
+        <h2>
+          <PbIcon v-if="name === 'WhatsApp'" :name="icon" :size="22" />{{ name }}
+          <span>· Örnek destek</span>
+        </h2>
+        <p v-if="name === 'E-posta'">
+          Mesaj göndermeden ilgili yardım başlığını seçerek adres, sipariş veya iade bilgilerine
+          ulaşabilirsin.
         </p>
-        <PbButton outline @click="openChannel(name)">{{ action }}</PbButton>
+        <p v-else>
+          Sanal asistan desteği<br />Sipariş, teslimat, hesap veya iade konusunda yardım al.<br />Bu ders
+          uygulamasında görüşme başlatılmaz ve dışarı mesaj gönderilmez.
+        </p>
+        <PbButton @click="openChannel(name)">{{ action }}</PbButton>
+        <small v-if="name === 'WhatsApp'"
+          >Hesap bilgilerinin nasıl saklandığını
+          <PbLink to="/gizlilik">gizlilik politikası</PbLink> sayfasında inceleyebilirsin.</small
+        >
       </section>
-    </div>
-    <p class="muted">
-      Ders demosu dışarıya mesaj göndermez. <PbLink to="/gizlilik">Gizlilik politikası</PbLink>
-    </p>
+    </section>
+    <img :src="reference ? '/yerel/SRA_HIGHLIGHT_FIESTA3.jpg' : '/img/w12.webp'" alt="" />
     <dialog ref="sheet" aria-labelledby="channel-label">
       <div class="between">
         <b id="channel-label">{{ channel }} · Örnek destek</b
@@ -45,30 +51,61 @@ function openChannel(name: string) {
       </div>
       <NuxtLink class="list-link between" v-for="[label, url] in answers" :key="url" :to="url"
         >{{ label }}<PbIcon name="ChevronRight"
-      /></NuxtLink></dialog
-  ></HelpTopic>
+      /></NuxtLink>
+    </dialog>
+  </article>
 </template>
 <style scoped>
-.channels {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+.support > section {
+  padding: 70px 0 0;
+  width: 100%;
 }
-.channels section {
-  padding: 28px;
-  border: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  align-items: start;
+.support h1 {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
-.channels h3 {
-  margin: 20px 0 8px;
+.support section section {
+  border-bottom: 1px solid var(--line);
+  padding: 25px 7vw;
 }
-.channels p {
-  flex: 1;
+.support h2 {
+  font-size: 23px;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+  line-height: 1.3;
+  text-transform: none;
 }
-.channels .btn {
-  margin-bottom: 0;
+.support h2 svg {
+  color: #29ad5a;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.support span {
+  color: #385ec5;
+}
+.support p {
+  margin: 0 0 18px;
+  color: #656565;
+  line-height: 1.55;
+}
+.support .btn {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: none;
+  margin: 0;
+  line-height: 1.1;
+}
+.support small {
+  display: block;
+  margin-top: 22px;
+  line-height: 1.6;
+}
+.support .under {
+  display: inline;
 }
 dialog {
   margin: auto 0 auto auto;
@@ -83,8 +120,14 @@ dialog::backdrop {
   backdrop-filter: blur(5px);
 }
 @media (max-width: 740px) {
-  .channels {
-    grid-template-columns: 1fr;
+  .support > section {
+    padding-top: 98px;
+  }
+  .support section section {
+    padding: 24px 5vw;
+  }
+  .support h2 {
+    font-size: 20px;
   }
 }
 </style>

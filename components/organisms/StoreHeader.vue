@@ -22,7 +22,9 @@ function exitSearch() {
   else navigateTo('/' + ui.gender)
 }
 const landing = computed(() => route.path === '/' || route.path === '/yardim')
-const feature = computed(() => ['/hakkimizda', '/hizmetler', '/uygulama'].includes(route.path))
+const feature = computed(() =>
+  ['/hakkimizda', '/hizmetler', '/uygulama', '/iletisim'].includes(route.path),
+)
 const receipt = computed(() => !searching.value && route.path === '/magaza-fisi' && ui.panel !== 'menu')
 const white = computed(() => landing.value && ui.panel !== 'menu')
 const promo = computed(
