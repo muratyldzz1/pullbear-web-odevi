@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{collection}/{uid} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid
+          && collection in ['users','carts','favorites','orders','addresses','reviews'];
+      }
+      allow get, delete: if owner();
+      allow create, update: if owner() && request.resource.data.keys().hasOnly(['value'])
+        && ((collection == 'users' && request.resource.data.value.uid == uid)
+        || (collection != 'users' && request.resource.data.value is list));
+    }
+  }
+}
