@@ -210,13 +210,8 @@
   height: 100%;
   cursor: zoom-out;
 }
-.zoom button {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 3;
-  background: white;
-  padding: 5px;
+body:has(.zoom[open]) {
+  overflow: hidden;
 }
 .zoom img {
   object-fit: contain;
@@ -265,7 +260,11 @@ img[src^='/img/m'] {
   .collection-art img:first-child {
     height: 64px;
     object-fit: cover;
-    object-position: left center;
+    object-position: left bottom;
+    padding-left: var(--gutter);
+  }
+  .mens .collection-art img:first-child {
+    height: 80px;
   }
   .collection-art img + img {
     height: calc(100svh - 176px);
@@ -277,12 +276,14 @@ img[src^='/img/m'] {
   .collection-art img:first-child {
     width: 79%;
     margin: auto;
-    height: 6.7vw;
+    height: 6.5vw;
     object-position: left bottom;
   }
+  body:has(.mens .collection-art) header:not(.menuopen) .topbar {
+    height: max(72px, 4.6vw);
+  }
   .mens .collection-art img:first-child {
-    height: 4.7vw;
-    margin-top: -0.6vw;
+    height: 5.8vw;
   }
 }
 .swatches {

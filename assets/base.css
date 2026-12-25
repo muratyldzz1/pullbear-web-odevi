@@ -86,10 +86,6 @@ img.pack {
   background: #f4f4f4;
   padding: 9%;
 }
-img.detail {
-  transform: scale(1.58);
-  transform-origin: center 60%;
-}
 h1,
 h2 {
   font-size: 1.13rem;

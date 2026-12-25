@@ -63,11 +63,10 @@ function preference() {
             v-else-if="ui.panel === 'address'"
           /><FilterPanel v-else-if="ui.panel === 'filter'" />
           <template v-else-if="ui.panel === 'quick' && ui.quick"
-            ><NuxtLink :to="'/urun/' + ui.quick.id" class="quick-image" @click="close"
-              ><PbImage :src="ui.quick.images[0]" :alt="ui.quick.name" /></NuxtLink
-            ><ProductBuy :item="ui.quick" quick /><PbLink :to="'/urun/' + ui.quick.id" @click="close"
-              >Ürünün tamamını gör</PbLink
-            ></template
+            ><ProductGallery :item="ui.quick" :key="ui.quick.id" quick /><ProductBuy
+              :item="ui.quick"
+              quick
+            /><PbLink :to="'/urun/' + ui.quick.id" @click="close">Ürünün tamamını gör</PbLink></template
           >
           <template v-else-if="ui.panel === 'access'"
             ><FormAgree v-model="ui.large">Büyük yazı</FormAgree
