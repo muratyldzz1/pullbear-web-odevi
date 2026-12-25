@@ -19,9 +19,9 @@ function respond(remember: boolean) {
 <template>
   <aside v-if="ask && !ui.panel" class="country-hint" aria-label="Yerel pazar tercihi">
     <div class="between">
-      Bölgen · Türkiye <button class="under muted" @click="ui.open('country')">Konumu değiştir</button>
+      Bulunduğun yerel pazar: Türkiye <button class="under muted" @click="ui.open('country')">Konumu değiştir</button>
     </div>
-    <p class="muted">Bu tercihi hatırlayalım mı?</p>
+    <p class="muted">Konumunu kaydetmek ister misin?</p>
     <div class="row">
       <PbButton outline @click="respond(false)">Hayır</PbButton
       ><PbButton @click="respond(true)">Evet</PbButton>

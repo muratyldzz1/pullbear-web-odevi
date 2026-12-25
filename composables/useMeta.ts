@@ -5,6 +5,7 @@ export function useMeta(
 ) {
   const config = useRuntimeConfig().public,
     route = useRoute()
+  const defaultImage = useReference() ? '/yerel/woman.jpg' : '/img/hero0.webp'
   const label = () => toValue(title) + ' | PULL&BEAR Türkiye'
   useSeoMeta({
     title: label,
@@ -12,7 +13,7 @@ export function useMeta(
     ogTitle: label,
     ogDescription: description,
     ogType: 'website',
-    ogImage: () => config.siteUrl + (toValue(image) || '/img/hero0.webp'),
+    ogImage: () => config.siteUrl + (toValue(image) || defaultImage),
     ogUrl: () => config.siteUrl + route.path,
     robots: 'noindex, nofollow',
   })

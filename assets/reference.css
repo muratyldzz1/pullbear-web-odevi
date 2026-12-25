@@ -196,3 +196,132 @@ body:has(.branch-panel[open]) {
     justify-content: center;
   }
 }
+
+/* Local Turkish catalogue. Keep the generic sample and its layout independent. */
+:root.tr-store {
+  font-family: StoreDisplay, 'Helvetica Neue', Arial, sans-serif;
+  --dark: #000;
+  --promo: #501d17;
+  color: #000;
+}
+.tr-store .card-img img {
+  object-position: center;
+}
+.tr-store .drawer.filter::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.tr-store .drawer.filter .panel-title {
+  border-color: #999;
+}
+.tr-store .drawer.filter .filters .options {
+  gap: 7px;
+}
+.tr-store .drawer.filter .filters .choice {
+  padding-inline: 0;
+}
+.tr-store .drawer.filter .filters > .options:first-of-type {
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.tr-store .country-hint {
+  box-shadow: none;
+}
+.tr-store .country-hint .btn:not(.outline) {
+  background: #000;
+}
+.tr-store .country-hint .muted {
+  color: #767676;
+}
+.tr-store .hero a::before {
+  background: none;
+}
+.tr-store .product-layout .filmstrip {
+  align-self: start;
+}
+@media (min-width: 741px) {
+  .tr-store .country-hint {
+    bottom: 6px;
+    right: 6px;
+  }
+  .tr-store .tools {
+    right: 16px;
+  }
+  .tr-store .collection-art img:first-child {
+    height: 6vw;
+  }
+  .tr-store .drawer.filter {
+    inset: 36px 0 0 auto;
+    width: min(390px, 100vw);
+    border: 0;
+    border-left: 1px solid #888;
+  }
+  .tr-store:not(:has(.announcement)) .drawer.filter {
+    top: 0;
+    max-height: 100dvh;
+  }
+}
+@media (min-width: 1001px) {
+  .tr-store {
+    --gutter: 3.9vw;
+  }
+  .tr-store .topbar {
+    padding-inline: 4.8vw 3.65vw;
+  }
+  .tr-store .toolbar > div {
+    gap: 24px;
+  }
+  .tr-store .product-layout {
+    width: 85%;
+    gap: 0;
+    grid-template-columns: 25% 40% 28%;
+    justify-content: space-between;
+  }
+  .tr-store .product-layout .photos {
+    transform: translateX(-1.45vw);
+    grid-template-columns: 11% minmax(0, 1fr);
+  }
+  .tr-store .product-layout aside {
+    transform: none;
+    align-self: start;
+    padding-top: clamp(22px, 5.3vw, 84px);
+  }
+  .tr-store .product-info {
+    align-self: end;
+  }
+  .tr-store .buy .price-line {
+    margin: 5px 0 16px;
+  }
+  .tr-store .buy p {
+    margin: 16px 0;
+    line-height: 1.4;
+  }
+  .tr-store .buy .btn {
+    margin: 16px 0;
+  }
+}
+@media (max-width: 740px) {
+  .tr-store .product-layout {
+    padding-top: 0;
+  }
+  .tr-store .product-layout .photos {
+    margin-inline: auto;
+    width: min(100%, 75vw, 69svh);
+    padding-bottom: 0;
+  }
+  .tr-store .product-layout .gallery button {
+    height: auto;
+  }
+  .tr-store .product-layout .photos .photo-tabs {
+    bottom: 0;
+  }
+  .tr-store .product-layout aside {
+    padding-top: 16px;
+  }
+  .tr-store .collection:not(.mens) .collection-art img:first-child {
+    padding-left: 0;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}

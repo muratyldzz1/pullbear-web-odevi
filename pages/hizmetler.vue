@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const reference = useReference()
 useMeta('Hizmetler', 'Mağazalar, hediye kartları ve giysi bakımı.')
 const links = [
   ['Hediye kartı', '/hediye-karti'],
@@ -52,6 +53,6 @@ const links = [
       >
       <PbLink to="/yardim">Sıkça sorulan sorular</PbLink>
     </section>
-    <img src="/img/m5.webp" alt="Örnek koleksiyon" />
+    <img :src="reference ? '/yerel/man.jpg' : '/img/m5.webp'" alt="Erkek koleksiyonu" />
   </article>
 </template>

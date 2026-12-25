@@ -1,10 +1,13 @@
 <script setup lang="ts">
+const reference = useReference()
 useMeta('Mobil uygulama', 'Mobil mağaza ve koleksiyonlar.')
-const photos = [1, 5, 8, 3, 13]
+const photos = reference
+  ? ['man','CRO_HIGHLIGHT_FIESTA','woman','SRA_HIGHLIGHT_PROMOCIONES','CRO_HIGHLIGHT_PROMOCIONES'].map(name => '/yerel/' + name + '.jpg')
+  : [1, 5, 8, 3, 13].map(n => '/img/m' + n + '.webp')
 </script>
 <template>
   <article class="app-promo">
-    <img v-for="n in photos" :key="n" :src="'/img/m' + n + '.webp'" alt="" />
+    <img v-for="n in photos" :key="n" :src="n" alt="" />
     <section>
       <strong aria-hidden="true">PB</strong>
       <h1>Mobil<br />koleksiyon</h1>

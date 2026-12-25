@@ -1,1 +1,1 @@
-export const useReference = () => String(useRuntimeConfig().public.reference) === '1'
+export const useReference = () => ['1', 'local'].includes(String(useRuntimeConfig().public.reference))

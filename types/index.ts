@@ -28,6 +28,11 @@ export interface Product {
   color: string
   sizes: string[]
   images: string[]
+  reference?: string
+  gallery?: string[]
+  model?: string
+  description?: string
+  tags?: string[]
   styling?: boolean
   alternate?: { id: string; color: string; swatch: string }
   fabric: string

@@ -3,10 +3,14 @@ const ui = useUiStore(),
   catalog = useCatalogStore(),
   reference = useReference()
 const f = computed(() => '?gender=' + ui.gender)
+const packed = useRuntimeConfig().public.reference === 'local'
+const extras = ['ayakkabi', 'canta', 'saat', 'gozluk', 'aksesuar']
 const cats = computed(() =>
   catalog.data?.categories.filter(
-    (c) =>
-      ![
+    (c) => packed
+      ? !extras.includes(c.slug) &&
+        !(ui.gender === 'kadin' ? ['sweatshirt', 'triko'] : ['etek', 'elbise', 'gece']).includes(c.slug)
+      : ![
         'ayakkabi',
         'canta',
         'saat',
@@ -57,7 +61,7 @@ const cats = computed(() =>
     <section>
       <b>AYAKKABI | ÇANTA</b
       ><NuxtLink
-        v-for="cat in catalog.data?.categories.slice(-4)"
+        v-for="cat in catalog.data?.categories.filter(c => extras.includes(c.slug))"
         :key="cat.slug"
         :to="'/kategori/' + cat.slug + f"
         >{{ cat.name }}</NuxtLink

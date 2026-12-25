@@ -3,7 +3,7 @@ import type { Product } from '~/types'
 const props = defineProps<{ item: Product; active: boolean; eager?: boolean }>()
 const emit = defineEmits<{ toggle: []; preview: []; add: [size: string] }>()
 const availableSize = computed(() =>
-  props.item.brand === 'stwd' && props.item.sizes.length > 1 ? props.item.sizes[0] : '',
+  !props.item.reference && props.item.brand === 'stwd' && props.item.sizes.length > 1 ? props.item.sizes[0] : '',
 )
 const activeSize = ref(false)
 function select(s: string) {

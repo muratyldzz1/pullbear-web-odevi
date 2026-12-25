@@ -53,8 +53,7 @@ function profile() {
   >
     <div v-if="promo && !simple" class="announcement">
       <NuxtLink to="/kampanya/karistir"
-        >SEPET İNDİRİMİ · İki parçada %5, üç ve daha fazla parçada %10 kazan.
-        <u>Ürünleri incele</u></NuxtLink
+        >KARIŞTIR VE EŞLEŞTİR · 2 üründe %5, 3 ürün ve üzerinde %10 indirim | <u>Seçkiyi görüntüle</u></NuxtLink
       ><button aria-label="Duyuruyu kapat" @click="ui.promo = false">
         <PbIcon name="X" :size="13" />
       </button>

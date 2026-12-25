@@ -2,7 +2,10 @@ import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 if (existsSync('.env')) process.loadEnvFile()
 const requested = process.argv[2]
-const comparison = process.env.NUXT_PUBLIC_REFERENCE === '1'
+// The local course pack ships separately from the public Git repository.
+const packed = existsSync('public/yerel/selection.json')
+const comparison = !packed && process.env.NUXT_PUBLIC_REFERENCE === '1'
+if (packed) process.env.NUXT_PUBLIC_REFERENCE = 'local'
 // Önceden derlenmiş bilgi sayfaları ders projesinin ayarlarını içerir.
 // Ayrı karşılaştırma her zaman kendi ortamında, statik çıktı kullanmadan açılır.
 const mode = comparison && requested === 'preview' ? 'dev' : requested

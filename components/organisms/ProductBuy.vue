@@ -12,6 +12,8 @@ const trigger = ref<HTMLButtonElement>()
 const group = computed(() => catalog.data?.categories.find((c) => c.slug === props.item.category)?.name)
 const tag = computed(() => catalog.data?.campaigns.find((c) => c.slug === props.item.collection)?.name)
 const colors: Record<string, string> = {
+  'Orta mavi': '#8b9ca5',
+  'Orta gri': '#696d71',
   Gümüş: '#bbb',
   Kahverengi: '#51332b',
   Siyah: '#111',
@@ -55,8 +57,13 @@ function style() {
     </div>
     <ProductPrice :price="item.price" :before="item.before" />
     <template v-if="!quick">
-      <p>{{ item.fabric }} · {{ item.color }}. {{ item.name }}.</p>
-      <div class="item-tags">
+      <p v-if="item.description">{{ item.description }}</p>
+      <p v-else>{{ item.fabric }} · {{ item.color }}. {{ item.name }}.</p>
+      <p v-if="item.model">Model: {{ item.model }}</p>
+      <div v-if="item.tags?.length" class="item-tags">
+        <NuxtLink v-for="label in item.tags" :key="label" :to="'/kategori/' + item.category + '?gender=' + item.gender">{{ label }}</NuxtLink>
+      </div>
+      <div v-else class="item-tags">
         <NuxtLink v-if="group" :to="'/kategori/' + item.category">{{ group }}</NuxtLink><NuxtLink
           v-if="tag"
           :to="'/kampanya/' + item.collection"

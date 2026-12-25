@@ -2,7 +2,7 @@
 import type { Product } from '~/types'
 const props = defineProps<{ item: Product; size: string }>()
 const ui = useUiStore()
-const code = computed(() => props.item.images[0]?.match(/yerel\/0(\d{10})/)?.[1] || props.item.id)
+const code = computed(() => props.item.reference || props.item.images[0]?.match(/yerel\/0(\d{10})/)?.[1] || props.item.id)
 const manual = ref(false)
 async function copyRef() {
   try {

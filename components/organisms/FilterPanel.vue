@@ -15,13 +15,14 @@ const filters = reactive(
 const sections = [
   ['Giysi', ['XS', 'S', 'M', 'L', 'XL', '32', '34', '36', '38', '40', '42', '44']],
   ['Ayakkabı', ['35', '36', '37', '38', '39', '40', '41', '42', '43', '44', '45']],
-  ['Aksesuarlar', ['Tek']],
+  ['Aksesuarlar', ['Tek', 'S', 'M']],
 ] as const
 const colors = [
   'Siyah',
   'Beyaz',
   'Ekru',
   'Mavi',
+  ...(useRuntimeConfig().public.reference === 'local' ? ['Orta mavi', 'Orta gri', 'Antrasit', 'Mor'] : []),
   'Gri',
   'Haki',
   'Bej',
@@ -110,7 +111,7 @@ function reset() {
       <span class="muted">{{ label }}</span>
       <div class="options">
         <PbChoice
-          v-for="s in sizes.slice(0, more ? sizes.length : 10)"
+          v-for="s in sizes.slice(0, more ? sizes.length : label === 'Ayakkabı' ? 7 : 10)"
           :key="s"
           :selected="filters.size === s"
           @click="toggle('size', s)"

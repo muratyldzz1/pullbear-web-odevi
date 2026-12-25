@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const reference = useReference()
 useMeta('Yardım', 'Alışveriş, ödeme, teslimat, iadeler ve hesabın hakkında sık sorulan sorular.')
 const route = useRoute()
 const query = ref('')
@@ -122,7 +123,7 @@ const matching = computed(() =>
   <article>
     <div class="help-banner">
       <div class="help-img">
-        <img v-for="n in [0, 1]" :key="n" :src="'/img/hero' + n + '.webp'" alt="" />
+        <img v-for="n in [0, 1]" :key="n" :src="reference ? (n ? '/yerel/man.jpg' : '/yerel/woman.jpg') : '/img/hero' + n + '.webp'" alt="" />
       </div>
       <h1>Yardım</h1>
       <label

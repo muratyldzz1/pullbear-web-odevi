@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const reference = useReference()
 useMeta('Biz kimiz?', 'Markanın hikâyesi ve bu eğitim projesi.')
 </script>
 <template>
@@ -33,6 +34,6 @@ useMeta('Biz kimiz?', 'Markanın hikâyesi ve bu eğitim projesi.')
       <p>Bu bağımsız eğitim uygulaması marka adına satış, destek veya ödeme işlemi yapmaz.</p>
       <PbLink to="/iletisim">İletişim</PbLink>
     </section>
-    <img src="/img/hero0.webp" alt="Örnek kadın koleksiyonu" />
+    <img :src="reference ? '/yerel/woman.jpg' : '/img/hero0.webp'" alt="Kadın koleksiyonu" />
   </article>
 </template>

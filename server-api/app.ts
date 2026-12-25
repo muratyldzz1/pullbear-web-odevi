@@ -6,12 +6,27 @@ import { list } from './catalog'
 const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const data = read<Catalog>('./data/catalog.json')
 const products = read<Product[]>('./data/products.json')
-const local = '../../Karsilastirma/selection.json'
-if (process.env.NUXT_PUBLIC_REFERENCE === '1' && existsSync(new URL(local, import.meta.url))) {
+const galleries = new Map<string, string[]>()
+const pack = '../public/yerel/selection.json'
+const packed = existsSync(new URL(pack, import.meta.url))
+const local = packed ? pack : '../../Karsilastirma/selection.json'
+if (packed || (process.env.NUXT_PUBLIC_REFERENCE === '1' && existsSync(new URL(local, import.meta.url)))) {
   const selection = read<Product[]>(local)
   for (const item of selection) {
     if (item.category === 'etek' && item.sizes.includes('32')) item.sizes = ['XS', 'S', 'M', 'L', 'XL']
     item.images = [...new Set(item.images.map((path) => path.split('#')[0]))]
+  }
+  if (packed) {
+    // The list uses editorial covers. Only the detail route needs every full-size photo.
+    for (const item of selection) {
+      if (item.gallery) galleries.set(item.id, item.gallery)
+      delete item.gallery
+      item.images = item.images.slice(0, 2)
+    }
+    for (const banner of data.banners)
+      banner.image = banner.gender === 'kadin' ? '/yerel/woman.jpg' : '/yerel/man.jpg'
+    data.categories = data.categories.filter(c => !['saat', 'gozluk'].includes(c.slug))
+    data.categories.splice(-2, 0, { slug: 'triko', name: 'Triko' })
   }
   products.splice(0, products.length, ...selection)
   data.categories.splice(
@@ -51,6 +66,8 @@ app.get('/suggestions', (req, res) => res.json(list(products, { ...query(req), l
 app.get('/products/:id', (req, res) => {
   const item = products.find((p) => p.id === req.params.id)
   if (!item) return missing(res)
+  const gallery = galleries.get(item.id)
+  if (gallery) return res.json({ ...item, images: gallery })
   if (
     process.env.NUXT_PUBLIC_REFERENCE === '1' &&
     item.images[0]?.match(/-d2\.jpg$/i) &&
