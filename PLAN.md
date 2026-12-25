@@ -50,3 +50,10 @@ Her rota için görülen akışı ve doğrulanamayan durumları ayrı kaydet. T�
 - Örnek ödeme ve oturum sınırını koru. Kayıt için kullanılan adresi, anlatımdaki fiyatları ve katalog sayılarını yeni görüntülerle uyumlu hale getir. Eski teslimi koru.
 - Karşılaştırmadan sonra menüdeki kadın ve erkek kategorilerinin sırasını, yazı boyutunu ve kapatma işaretini eşleştir. Seçkiye dahil olmayan ürünlerde gerçek stok bilgisi vermeden aramaya dönüş sun.
 - Türkiye kataloğunda eksik kalan menü gruplarına doğrulanmış ürünler ekle. İlk kartların sırasını koru. Küçük önizlemeleri dışarıda bırak, her ürün için ayrı galeri dosyalarını ve kategori geçişlerini sınayıp kayıt notlarını güncelle.
+
+## 26 Aralık 2026 · Kaynakların ve teslimin eşlenmesi
+
+1. Öğretim üyesinin son iletisindeki görsel iznini esas al. Ürün fotoğraflarını UBS'de tut, orijinal logo yerine marka adını metinle diz. Depoda yeniden dağıtılacak marka dosyası veya kişisel yapılandırma bulundurma.
+2. Öğretim üyesinin bağımsız testinde Firebase Auth ve Firestore emülatörlerini tek bir npm komutuyla çalıştır. Test siparişini seçili katalogdan oluştur. Yetkisiz okuma ve yazmayı, doğru yönlendirmeyi ve ekran durumlarını denetle.
+3. Güncel fiyatlar ve gerçek test bulgularıyla iki sayfalık raporu ve kurulum belgelerini yenile. Kaynak, rapor, adres ve dış klasörün birlikte doğrulandığı bir paketleme işlemi hazırla. Kullanıcının mevcut videosunu değiştirme.
+4. Temiz bir kopyada test, tür kontrolü, üretim derlemesi, statik sayfalar ve rota kontrollerini tamamla. GitHub ana dalına yalnızca gözden geçirilmiş kaynakları gönder ve uzak commit ile ZIP içeriğini karşılaştır.
