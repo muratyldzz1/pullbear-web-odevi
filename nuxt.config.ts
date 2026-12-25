@@ -25,6 +25,14 @@ const nitro = {
 export default defineNuxtConfig({
   compatibilityDate: '2025-09-01',
   devtools: { enabled: false },
+  hooks: {
+    'vite:extendConfig'(config, { isServer, isClient }) {
+      // İlk çalıştırmada manifesti Nitro üretir. Giriş dosyalarını Nuxt, derleme bitince hazırlar.
+      if (config.server?.warmup) config.server.warmup = {}
+      // Tarayıcı canlı yenilemeyi Nuxt üzerinden alır. Ayrı SSR sunucusu ikinci bir port açmasın.
+      if (isServer && !isClient && config.server) config.server.ws = false
+    },
+  },
   vite: {
     build: {
       rollupOptions: {

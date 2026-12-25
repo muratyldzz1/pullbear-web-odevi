@@ -1,6 +1,7 @@
 import { strict as assert } from 'node:assert'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 
+const base = 'http://127.0.0.1:' + (process.env.PORT || '3000')
 const table = readFileSync('README.md', 'utf8')
 const pages = [...table.matchAll(/^\| (\/[^ ]*) \| (SSR|SSG|CSR) \|/gm)]
 const files = readdirSync('pages', { recursive: true }).filter((name) => name.endsWith('.vue'))
@@ -13,7 +14,7 @@ for (const [, path, mode] of pages) {
     .replace('/kategori/[slug]', '/kategori/yeni')
     .replace('/marka/[slug]', '/marka/stwd')
     .replace('/kampanya/[slug]', '/kampanya/party')
-  const res = await fetch('http://127.0.0.1:3000' + route)
+  const res = await fetch(base + route)
   assert.equal(res.status, 200, path)
   const html = await res.text()
   assert.equal(existsSync('.output/public' + route + '/index.html'), mode === 'SSG', path)
@@ -30,6 +31,6 @@ for (const [, path, mode] of pages) {
   }
   counts[mode]++
 }
-const missing = await fetch('http://127.0.0.1:3000/bilinmeyen-sayfa')
+const missing = await fetch(base + '/bilinmeyen-sayfa')
 assert.equal(missing.status, 404)
 console.log('Tablo, sayfa dosyaları, HTML, meta etiketleri ve 404 doğrulandı.', counts)

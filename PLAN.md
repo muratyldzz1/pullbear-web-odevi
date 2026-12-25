@@ -35,3 +35,10 @@ Küçük üretilmiş model görsellerinin yerine kullanım izni olan fotoğraf s
 ## Kalan 21 rota
 
 Her rota için görülen akışı ve doğrulanamayan durumları ayrı kaydet. Türkiye yardım merkezi, resmi belgeler ve erişilebilen ekranlara göre kategori, yardım, belge, oturum, sepet, ödeme ve hesap bileşenlerini gözden geçir. Üyelik ya da satın alma yapma. Yerel örnek akış, responsive yerleşim, derleme ve özel depoya gönderilecek dosyaları kontrol et.
+
+## Son teslim
+
+1. ZIP’ten temiz kurulum yap, ders vitrini ile yerel karşılaştırma açıkken gelişim sunucularının bağlantı noktalarını ayır.
+2. Güncel vitrin, arama, galeri, sepet, hızlı kargo ve ödeme akışını örnek hesapla çalıştır. Telefon, tablet ve masaüstü kayıtlarını denetle.
+3. Karşılaştırmalı videoyu, kısa raporu ve sayfa tablosunu aynı sürümde eşleştir. Kapalı mağaza ekranlarını ayrı tut.
+4. Test ve statik sayfa sayılarının değişmesini yakalayacak bir teslim kontrolü ekle. ZIP, özel Git dalı ve geçmiş yedeğini doğrula.
