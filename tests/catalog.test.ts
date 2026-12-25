@@ -50,3 +50,14 @@ it('marka sekmeleri sayfalama ve seçilen kategoriden bağımsız kalır', () =>
   expect(selected.availableCategories).toEqual(all.availableCategories)
   expect(selected.items.every((p) => p.category === category && p.brand === 'stwd')).toBe(true)
 })
+
+it('STWD vitrininde koleksiyon ürününü öne alır, sıralama seçimine öncelik verir', () => {
+  const base = { ...items[0], brand: 'stwd', gender: 'erkek' as const }
+  const input = [
+    { ...base, name: 'Basic', price: 100 },
+    { ...base, name: 'STWD triko', price: 200 },
+  ]
+  expect(list(input, { brand: 'stwd', limit: '1' }).items[0].name).toBe('STWD triko')
+  expect(list(input, { brand: 'stwd', sort: 'asc' }).items[0].price).toBe(100)
+  expect(input[0].name).toBe('Basic')
+})

@@ -1,0 +1,129 @@
+.card-text .size-line.truncate {
+  color: #1851b8;
+  font-size: 11px;
+  line-height: 16px;
+}
+.item-name {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 1001px) {
+  .tabbed .toolbar {
+    padding-inline: 15%;
+  }
+  .tabbed .grid {
+    column-gap: 20px;
+  }
+}
+
+.search-gender {
+  display: flex;
+  gap: 25px;
+  margin-right: auto;
+  margin-left: 40px;
+}
+.search-gender button {
+  font-size: 13px;
+  color: #676767;
+}
+.search-gender button[aria-pressed='true'] {
+  font-weight: bold;
+  color: #111;
+}
+.search-page {
+  padding-inline: 3.5vw;
+}
+.search-page.submitted {
+  padding-bottom: 0;
+}
+.search-page .searchbar {
+  min-height: 46px;
+  padding: 0;
+}
+.search-page .searchbar input {
+  min-width: 0;
+  padding: 0;
+  flex: 1;
+}
+.searchbar input::-webkit-search-cancel-button {
+  display: none;
+}
+.searchbar button {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  width: 28px;
+}
+.searchbar .clear-query {
+  border-radius: 50%;
+  background-color: #eee;
+}
+.search-terms {
+  height: 94px;
+  align-items: center;
+  padding: 0;
+  gap: 24px;
+  scrollbar-width: none;
+}
+.search-terms:empty {
+  height: 60px;
+}
+.submitted .search-terms {
+  height: 96px;
+  margin-right: 94px;
+}
+.search-results .toolbar {
+  min-height: 0;
+  height: 0;
+  padding: 0;
+  justify-content: end;
+}
+.search-results .toolbar > div {
+  position: absolute;
+  bottom: 30px;
+  background: #fff;
+  padding: 8px 0 8px 10px;
+}
+.search-results .grid {
+  column-gap: 8px;
+}
+@media (min-width: 1001px) {
+  .search-results .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px) {
+  .search-gender {
+    margin-left: 12px;
+    gap: 20px;
+  }
+  .searching .logo,
+  .searching .actions .icon {
+    display: none;
+  }
+  .search-page {
+    padding-inline: 16px;
+  }
+  .submitted .search-terms {
+    height: 80px;
+    margin-right: 70px;
+  }
+  .search-results {
+    padding-inline: 0;
+  }
+  .search-results .grid {
+    column-gap: 4px;
+  }
+  .search-results .toolbar > div {
+    bottom: 23px;
+    right: 16px;
+  }
+  .search-results .card-text {
+    padding-inline: 6px;
+  }
+  .search-results .options {
+    margin-inline: 16px;
+  }
+}

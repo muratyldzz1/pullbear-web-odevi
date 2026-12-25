@@ -2,6 +2,9 @@
 import type { Product } from '~/types'
 const props = defineProps<{ item: Product; active: boolean; eager?: boolean }>()
 const emit = defineEmits<{ toggle: []; preview: []; add: [size: string] }>()
+const availableSize = computed(() =>
+  props.item.brand === 'stwd' && props.item.sizes.length > 1 ? props.item.sizes[0] : '',
+)
 const activeSize = ref(false)
 function select(s: string) {
   activeSize.value = false
@@ -41,13 +44,21 @@ function toggleSize() {
     </div>
     <div class="card-text">
       <div class="row">
-        <NuxtLink class="truncate" :to="'/urun/' + item.id">{{ item.name }}</NuxtLink><FavoriteButton
-          :active="active"
-          @click="$emit('toggle')"
-        /><button class="icon" aria-label="Ekle" :aria-expanded="activeSize" @click="toggleSize">
+        <span class="size-line truncate" v-if="availableSize">{{ availableSize }} BEDENİ MEVCUT</span>
+        <NuxtLink v-else class="truncate" :to="'/urun/' + item.id">{{
+          item.name
+        }}</NuxtLink><FavoriteButton :active="active" @click="$emit('toggle')" /><button
+          class="icon"
+          aria-label="Ekle"
+          :aria-expanded="activeSize"
+          @click="toggleSize"
+        >
           <PbIcon name="Plus" :size="15" />
         </button>
       </div>
+      <NuxtLink v-if="availableSize" class="item-name" :to="'/urun/' + item.id">{{
+        item.name
+      }}</NuxtLink>
       <ProductPrice :price="item.price" :before="item.before" />
       <NuxtLink
         v-if="item.alternate"

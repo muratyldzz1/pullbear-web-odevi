@@ -24,6 +24,11 @@ export function list(products: Product[], params: Filter): ProductPage {
   })
   if (sort === 'asc' || sort === 'desc')
     items.sort((a, b) => (a.price - b.price) * (sort === 'asc' ? 1 : -1))
+  else if (brand === 'stwd') {
+    const rank = (item: Product) =>
+      Number(/\bstwd\b/i.test(item.name)) * 2 + Number(item.gender === 'erkek')
+    items.sort((a, b) => rank(b) - rank(a))
+  }
   const limit = Math.max(1, Math.min(48, Math.floor(Number(params.limit)) || 16))
   const pages = Math.ceil(items.length / limit)
   const page = Math.max(1, Math.min(pages, Math.floor(Number(params.page)) || 1))
