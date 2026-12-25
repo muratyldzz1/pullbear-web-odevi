@@ -42,3 +42,9 @@ Her rota için görülen akışı ve doğrulanamayan durumları ayrı kaydet. T�
 2. Güncel vitrin, arama, galeri, sepet, hızlı kargo ve ödeme akışını örnek hesapla çalıştır. Telefon, tablet ve masaüstü kayıtlarını denetle.
 3. Karşılaştırmalı videoyu, kısa raporu ve sayfa tablosunu aynı sürümde eşleştir. Kapalı mağaza ekranlarını ayrı tut.
 4. Test ve statik sayfa sayılarının değişmesini yakalayacak bir teslim kontrolü ekle. ZIP, özel Git dalı ve geçmiş yedeğini doğrula.
+
+## Türkiye vitrini ve kayıt sürümü
+
+- Öğretmenin güncel fotoğraf açıklamasına göre mağazanın halka açık görsellerini yerel dosyalardan sun. Gerçek mağazanın servislerini kullanma. Görselleri açık depodan ayrı tut.
+- Ürünleri ve alternatif çekimleri kontrol et. Kadın ve erkek vitrini, liste, filtre ve ürün detayını aynı pencere boyutunda incele.
+- Örnek ödeme ve oturum sınırını koru. Kayıt için kullanılan adresi, anlatımdaki fiyatları ve katalog sayılarını yeni görüntülerle uyumlu hale getir. Eski teslimi koru.
