@@ -57,4 +57,14 @@ for (const p of products) {
     p.id,
   )
 }
-console.log('Ürün', ids.size, 'Kategori', categories.length, 'Marka', brands.length)
+console.log('Örnek katalog · Ürün', ids.size, 'Kategori', categories.length, 'Marka', brands.length)
+if (existsSync('public/yerel/selection.json')) {
+  const rows = JSON.parse(read('public/yerel/selection.json'))
+  const groups = new Set(rows.map(p => p.category))
+  const labels = new Set(rows.map(p => p.brand))
+  const urls = new Set(rows.flatMap(p => [...p.images, ...p.gallery]))
+  assert.ok(new Set(rows.map(p => p.id)).size === rows.length && rows.length >= 100)
+  assert.ok(groups.size >= 10 && labels.size >= 8)
+  for (const path of urls) assert.ok(path.startsWith('/yerel/') && existsSync('public' + path), path)
+  console.log('Türkiye kataloğu · Ürün', rows.length, 'Kategori', groups.size, 'Marka', labels.size, 'Fotoğraf', urls.size)
+}
