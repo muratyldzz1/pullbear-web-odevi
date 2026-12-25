@@ -2,6 +2,7 @@ import type { Panel, Product, Address, Gender } from '~/types'
 export const useUiStore = defineStore('ui', () => {
   const panel = ref<Panel>(''),
     quick = ref<Product>(),
+    stock = ref<{ item: Product; selected: string }>(),
     editing = ref<Address>(),
     notice = ref(''),
     gender = ref<Gender>('kadin')
@@ -21,9 +22,28 @@ export const useUiStore = defineStore('ui', () => {
     quick.value = p
     open('quick')
   }
+  function showStock(item: Product, selected: string) {
+    stock.value = { item, selected }
+    open('stores')
+  }
   function address(a?: Address) {
     editing.value = a
     open('address')
   }
-  return { panel, notice, quick, editing, gender, promo, large, contrast, toast, open, preview, address }
+  return {
+    panel,
+    notice,
+    quick,
+    stock,
+    showStock,
+    editing,
+    gender,
+    promo,
+    large,
+    contrast,
+    toast,
+    open,
+    preview,
+    address,
+  }
 })

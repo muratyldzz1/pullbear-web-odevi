@@ -32,7 +32,7 @@ npm run dev
 
 ## Sayfalar ve render seçimi
 
-32 ayrı sayfa, 6 dinamik dosya ve ayrıca `error.vue` bulunur. Rota grupları `nuxt.config.ts` içindeki `routeRules` ile belirlenir. Dinamik parçalarda örneğin `/urun/1009`, `/kategori/yeni`, `/marka/stwd` veya `/kampanya/party` kullanılabilir.
+33 ayrı sayfa, 6 dinamik dosya ve ayrıca `error.vue` bulunur. Rota grupları `nuxt.config.ts` içindeki `routeRules` ile belirlenir. Dinamik parçalarda örneğin `/urun/1009`, `/kategori/yeni`, `/marka/stwd` veya `/kampanya/party` kullanılabilir.
 
 | Rota | Mod | Neden |
 |---|---|---|
@@ -48,6 +48,7 @@ npm run dev
 | /magazalar | SSR | Mağaza dizini API'den gelir. |
 | /hakkimizda | SSG | Sabit proje tanıtımı. |
 | /yardim | SSG | Sık sorulan sorular sabit, açılır alanlar etkileşimli. |
+| /hizmetler | SSG | Hizmet bağlantıları ve giysi bakımı rehberi. |
 | /iletisim | SSG | Sabit yardım bağlantıları. |
 | /gizlilik | SSG | Sabit veri açıklaması. |
 | /iade | SSG | Örnek iade koşulları. |

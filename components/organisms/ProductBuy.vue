@@ -37,6 +37,7 @@ function add() {
     <template v-if="!quick"
       ><SectionFold title="Ürün bilgileri"
         ><p>{{ item.fabric }} · {{ item.color }}. Bakım için iç etiketteki talimatları uygula.</p>
+        <PbLink to="/hizmetler#bakim">Giysi bakımı</PbLink> ·
         <PbLink :to="'/marka/' + item.brand">{{
           catalog.data?.brands.find((b) => b.slug === item.brand)?.name
         }}</PbLink></SectionFold
@@ -45,7 +46,9 @@ function add() {
         ><PbLink to="/teslimat">Gönderi seçenekleri</PbLink> ·
         <PbLink to="/iade">İade koşulları</PbLink></SectionFold
       >
-      <button class="under" @click="ui.open('stores')">Mağazadaki stok durumunu gör</button></template
+      <button class="under" @click="ui.showStock(item, size)">
+        Mağazadaki stok durumunu gör
+      </button></template
     >
   </div>
 </template>

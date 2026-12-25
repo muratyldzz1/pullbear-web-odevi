@@ -90,14 +90,12 @@ function preference() {
               {{ s }} / {{ 32 + i * 2 }} · Göğüs {{ 82 + 5 * i }} · Bel {{ 64 + 5 * i }}
             </p></template
           >
-          <template v-else-if="ui.panel === 'stores'"
-            ><p>Örnek stok bilgisi</p>
-            <div v-for="(store, i) in useCatalogStore().data?.stores" :key="store.name">
-              <PbRule />{{ store.city }} · {{ store.name }} — {{ i % 3 ? 'Mevcut' : 'Tükendi' }}
-            </div></template
-          >
-        </div></template
-      >
+          <StockPanel
+            v-else-if="ui.panel === 'stores' && ui.stock"
+            :item="ui.stock.item"
+            :selected="ui.stock.selected"
+          /></div
+      ></template>
     </div>
   </dialog>
 </template>

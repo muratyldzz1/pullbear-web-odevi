@@ -9,7 +9,7 @@ const ui = useUiStore(),
       <section>
         <b>YARDIM</b><NuxtLink to="/yardim">Sıkça sorulan sorular</NuxtLink
         ><NuxtLink to="/teslimat">Gönderi</NuxtLink><NuxtLink to="/iade">Değişim ve iade</NuxtLink
-        ><NuxtLink to="/iletisim">İletişim</NuxtLink>
+        ><NuxtLink to="/hizmetler">Hizmetler</NuxtLink><NuxtLink to="/iletisim">İletişim</NuxtLink>
       </section>
       <section>
         <b>HAKKIMIZDA</b><NuxtLink to="/hakkimizda">Biz kimiz?</NuxtLink
