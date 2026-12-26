@@ -276,3 +276,44 @@
     position: static;
   }
 }
+
+/* Orta genişlikte arama bağlantısı simgeye dönüşür. */
+@media (min-width: 741px) and (max-width: 1000px) {
+  .collection-header .topbar {
+    height: 66px;
+    padding: 0 3.9vw;
+  }
+  .collection-header .logo {
+    left: 50vw;
+    top: 36px;
+  }
+  .collection-header .wordmark {
+    transform: scaleX(.85);
+  }
+  .collection-header:not(.menuopen) .hamburger {
+    gap: 9px;
+    padding-top: 6px;
+  }
+  .collection-header .hamburger span {
+    width: 22px;
+  }
+  .collection-header .actions {
+    gap: 22px;
+  }
+  .collection-header .find {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: none;
+  }
+  .collection-header .find svg {
+    display: block;
+  }
+  .collection-header .find span {
+    display: none;
+  }
+  .tools {
+    top: calc(70% - 3px);
+  }
+}

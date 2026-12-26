@@ -1,5 +1,14 @@
 <script setup lang="ts">
-useMeta('Yeni koleksiyon 2026')
+definePageMeta({
+  middleware: [
+    (to) => {
+      if (to.query.secim === '1') return
+      const gender = to.query.gender === 'kadin' ? 'kadin' : 'erkek'
+      return navigateTo({ path: '/' + gender, query: to.query, hash: to.hash }, { replace: true })
+    },
+  ],
+})
+useMeta('Koleksiyon seçimi')
 const catalog = useCatalogStore(),
   ui = useUiStore(),
   reference = useReference()

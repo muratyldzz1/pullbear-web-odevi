@@ -141,15 +141,37 @@
 .drawer.menu {
   background: #fff;
 }
-@media (max-width: 740px) {
+@media (max-width: 1000px) {
   .country-hint {
-    right: 0;
-    bottom: 0;
-    padding: 16px;
+    inset: auto 0 0;
     width: 100%;
-    border-left: 0;
-    border-right: 0;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    /* Klasik kaydırma çubuğunun kapladığı genişliği hesaba kat. */
+    padding-left: max(2px, 16px + 100% - 100vw);
+    font-size: 11px;
+    line-height: 16px;
+    box-shadow: none;
   }
+  .country-hint p {
+    margin: 6px 0 7px;
+  }
+  .country-hint .between {
+    flex-wrap: wrap;
+    gap: 3px 12px;
+  }
+  .country-hint .row {
+    gap: 8px;
+  }
+  .country-hint .btn {
+    flex: 1;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  body:has(.country-hint) {
+    padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 740px) {
   .menu-mobile-top {
     display: flex;
     gap: 16px;

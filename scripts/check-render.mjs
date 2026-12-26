@@ -31,6 +31,15 @@ for (const [, path, mode] of pages) {
   }
   counts[mode]++
 }
+// Açılışın doğru vitrini seçtiğini ve çiftli seçimin hâlâ erişilebilir olduğunu denetle.
+for (const [path, target] of [['/', '/erkek'], ['/?gender=kadin', '/kadin']]) {
+  const result = await fetch(base + path)
+  assert.equal(new URL(result.url).pathname, target)
+  assert.ok((await result.text()).includes('/kategori/yeni?gender=' + target.slice(1)), target)
+}
+const picker = await fetch(base + '/?secim=1')
+const home = await picker.text()
+assert.ok(home.includes('class="hero"') && home.includes('href="/kadin"') && home.includes('href="/erkek"'))
 const missing = await fetch(base + '/bilinmeyen-sayfa')
 assert.equal(missing.status, 404)
 console.log('Tablo, sayfa dosyaları, HTML, meta etiketleri ve 404 doğrulandı.', counts)

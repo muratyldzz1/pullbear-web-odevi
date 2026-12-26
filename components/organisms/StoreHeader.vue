@@ -20,6 +20,7 @@ function exitSearch() {
   if (ui.panel === 'search') ui.open('')
   else navigateTo('/' + ui.gender)
 }
+const collection = computed(() => ['/kadin', '/erkek'].includes(route.path))
 const landing = computed(() => route.path === '/' || route.path === '/yardim')
 const feature = computed(() =>
   ['/hakkimizda', '/hizmetler', '/uygulama', '/iletisim'].includes(route.path),
@@ -33,7 +34,7 @@ const promo = computed(
         !['/teslimat', '/iade', '/iletisim', '/magazalar'].includes(route.path) &&
         !feature.value &&
         !receipt.value &&
-        !['/kadin', '/erkek'].includes(route.path))) &&
+        !collection.value)) &&
     ui.promo,
 )
 function profile() {
@@ -47,6 +48,7 @@ function profile() {
       searching,
       landing: !searching && (landing || feature),
       white: !searching && white,
+      'collection-header': !searching && collection,
       menuopen: ui.panel === 'menu',
     }"
   >
@@ -79,11 +81,15 @@ function profile() {
           {{ g === 'kadin' ? 'KADIN' : 'ERKEK' }}
         </button>
       </nav>
-      <NuxtLink class="logo" to="/" aria-label="PULL&BEAR ana sayfa" @click="ui.open('')"
+      <NuxtLink
+        class="logo"
+        :to="collection ? '/?secim=1' : '/'"
+        :aria-label="collection ? 'PULL&BEAR koleksiyon seçimi' : 'PULL&BEAR ana sayfa'"
+        @click="ui.open('')"
         ><strong v-if="!searching && route.path === '/marka/stwd'" class="stwd-title">STWD</strong
         ><PbMark v-else /></NuxtLink>
       <nav v-if="!simple" class="actions">
-        <button v-if="!receipt && !searching" class="find" @click="ui.open('search')">
+        <button v-if="!receipt && !searching" class="find" aria-label="Ara" @click="ui.open('search')">
           <PbIcon name="Search" :size="22" /><span>Ara</span></button
         ><button
           class="icon"

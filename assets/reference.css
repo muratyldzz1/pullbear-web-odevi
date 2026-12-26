@@ -240,15 +240,8 @@ body:has(.branch-panel[open]) {
   align-self: start;
 }
 @media (min-width: 741px) {
-  .tr-store .country-hint {
-    bottom: 6px;
-    right: 6px;
-  }
   .tr-store .tools {
     right: 16px;
-  }
-  .tr-store .collection-art img:first-child {
-    height: 6vw;
   }
   .tr-store .drawer.filter {
     inset: 36px 0 0 auto;
@@ -339,6 +332,8 @@ body:has(.branch-panel[open]) {
 }
 @media (min-width: 1001px) {
   .tr-store .country-hint {
+    bottom: 6px;
+    right: 6px;
     width: 375px;
   }
 }

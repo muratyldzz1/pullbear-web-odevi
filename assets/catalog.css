@@ -266,6 +266,9 @@ img[src^='/img/m'] {
   .mens .collection-art img:first-child {
     height: 80px;
   }
+  .mens .collection-art img + img {
+    object-position: 22% center;
+  }
   .collection-art img + img {
     height: calc(100svh - 176px);
     min-height: 360px;
@@ -273,17 +276,24 @@ img[src^='/img/m'] {
   }
 }
 @media (min-width: 741px) {
+  /* Başlık görselinin beyaz üst kısmı menü için ayrılmıştır. */
+  body:has(.collection-art) .collection-header {
+    position: absolute;
+    inset: 0 0 auto;
+    background: transparent;
+  }
   .collection-art img:first-child {
     width: 79%;
     margin: auto;
-    height: 6.5vw;
-    object-position: left bottom;
+    height: auto;
   }
-  body:has(.mens .collection-art) header:not(.menuopen) .topbar {
-    height: max(72px, 4.6vw);
-  }
-  .mens .collection-art img:first-child {
-    height: 5.8vw;
+  .collection .enter {
+    justify-content: flex-end;
+    margin: 10px 10.5% 28px;
+    letter-spacing: .02em;
+    font-size: 14px;
+    line-height: 20px;
+    text-underline-offset: 1px;
   }
 }
 .swatches {

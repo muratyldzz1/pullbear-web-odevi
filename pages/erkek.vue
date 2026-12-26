@@ -15,7 +15,8 @@ const { data, status, refresh } = await useListing({ gender: 'erkek', limit: '12
       @retry="refresh()"
       ><NuxtLink to="/kategori/yeni?gender=erkek" class="editorial"
         ><div v-if="reference" class="collection-art">
-          <img :src="cover[0]" alt="Yeni Ürünler" /><img :src="cover[1]" alt="erkek koleksiyonu" />
+          <img :src="cover[0]" width="2560" height="339" alt="Erkek koleksiyonu" />
+          <img :src="cover[1]" width="4000" height="2669" alt="" fetchpriority="high" />
         </div>
         <template v-else
           ><span>BOYS COLLECTION</span>
@@ -24,7 +25,7 @@ const { data, status, refresh } = await useListing({ gender: 'erkek', limit: '12
             <PbImage v-for="item in data?.items" :key="item.id" :src="item.images[0]" :alt="item.name" />
           </div>
         </template>
-        <div class="enter">Yeni Ürünler <PbIcon name="ArrowUpRight" /></div
+        <div class="enter">Yeni ürünler</div
       ></NuxtLink>
       <div class="collection-links">
         <NuxtLink to="/kategori/jean?gender=erkek">JEAN</NuxtLink
