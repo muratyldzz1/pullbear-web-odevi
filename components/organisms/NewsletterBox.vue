@@ -51,6 +51,10 @@ function submit() {
   cancel.value = expanded.value = accepted.value = women.value = men.value = false
   email.value = day.value = month.value = ''
 }
+function toggleCancel() {
+  cancel.value = !cancel.value
+  error.value = ''
+}
 </script>
 <template>
   <section class="mailing">
@@ -102,10 +106,7 @@ function submit() {
         <button
           type="button"
           class="under"
-          @click="
-            cancel = !cancel
-            error = ''
-          "
+          @click="toggleCancel"
         >
           {{ cancel ? 'Geri dön' : 'Aboneliğimi iptal etmek istiyorum' }}
         </button>

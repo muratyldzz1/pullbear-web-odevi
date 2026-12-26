@@ -84,6 +84,10 @@ function profile() {
   if (auth.user) navigateTo('/hesabim')
   else navigateTo('/giris')
 }
+function toggleMenu() {
+  stopHover()
+  ui.open(ui.panel === 'menu' ? '' : 'menu')
+}
 </script>
 <template>
   <header
@@ -114,10 +118,7 @@ function profile() {
         :aria-label="ui.panel === 'menu' ? 'Menüyü kapat' : 'Menü'"
         @pointermove="previewMenu"
         @pointerleave="stopHover"
-        @click="
-          stopHover()
-          ui.open(ui.panel === 'menu' ? '' : 'menu')
-        "
+        @click="toggleMenu"
       >
         <span /><span /></button
       ><NuxtLink v-else to="/sepet" class="simple-back">Sepet</NuxtLink>
