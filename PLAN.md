@@ -77,3 +77,8 @@ görselle aramayı, mobil ve masaüstü işleyişini ayrı ayrı sına.
 1. Masaüstünde üst çubuk ve menünün çakışmasını gider. Mobilde dokunma hedefleri ile kaydırmayı dene.
 2. Türkiye paketinde kadın ve erkek vitrinlerini yerel kampanya görselleriyle tamamla. Konum ve erişilebilirlik ayarları alt menüden de açılabilsin.
 3. Kaynak paketini çıkarıp menü, arama, sepet, sipariş ve görsel yollarını test et. Anlatımlı videoyu ve bağlantı dosyasını kaynak ZIP’iyle aynı klasöre yerleştir.
+
+## Son sunum kontrolü
+
+1. Güncel menüyü, aramayı, alışverişi ve sayfa şablonunu yerel sürümden yeniden göster. Kayıttaki sesin zamanlamasını ve toplam süreyi koru.
+2. Örnek kataloğun ve ders paketinin testlerini ayrı çalıştır. UBS kaynak dosyalarını GitHub sürümüyle karşılaştır. Ders görsellerini ve kişisel ses kaydını yalnız teslim paketinde tut.

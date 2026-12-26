@@ -14,7 +14,7 @@ Görsel paketi herkese açık Git deposunun dışında tutulur. GitHub kopyasın
 
 ## UBS paketini açma
 
-Dış klasörde yalnızca `Kaynak.zip`, `Demo.mp4` ve `GitHub.txt` bulunur. Kaynak arşivini aynı konumda açın. Terminalde `package.json` bulunan `Kaynak` klasörüne geçin. Rapor, teknik belgeler, görseller ve JSON örnekleri bu klasörün içindedir. Git kopyasında önceki deneme videosu bulunabilir. Değerlendirmede UBS paketindeki sunumu kullanın.
+Dış klasörde yalnızca `Kaynak.zip`, `Demo.mp4` ve `GitHub.txt` bulunur. Kaynak arşivini aynı konumda açın. Terminalde `package.json` bulunan `Kaynak` klasörüne geçin. Rapor, teknik belgeler, görseller ve JSON örnekleri bu klasörün içindedir. Git kopyasındaki kısa deneme videosu ve altyazı eski prototipe aittir. Güncel 7 dakika 30 saniyelik sesli sunum yalnızca UBS paketinde yer alır.
 
 ## Örnek alışveriş
 
@@ -170,4 +170,4 @@ Yardım ve hizmet gezintisinde [Türkiye SSS](https://www.pullandbear.com/tr/faq
 
 ## Teslim ve sunum
 
-Kaynaklar ve rapor `Kaynak.zip` içindedir. Öğretim üyesinin son açıklamasına göre sunum yaklaşık 7 dakika 30 saniye sürmeli. Hedefle karşılaştırmayı, aramadan siparişe kadar alışverişi ve çalışan ekranların kaynak kodunu birlikte gösterin. Yukarıdaki tabloda Pinia, molekül, sayfa ve layout örnekleri bulunur. UBS paketindeki anlatım çekildikten sonra üst menü, vitrinler, bülten ve konum seçenekleri güncellendi. Bu alanların yerleşimi kayıttan farklı olabilir. `npm run check:delivery -- --video` ayrıca MP4 süresini gösterir ve kısa kaydı işaretler.
+Kaynaklar ve rapor `Kaynak.zip` içindedir. Öğretim üyesinin son açıklamasına göre sunum yaklaşık 7 dakika 30 saniye sürmeli. Hedefle karşılaştırmayı, aramadan siparişe kadar alışverişi ve çalışan ekranların kaynak kodunu birlikte gösterin. Yukarıdaki tabloda Pinia, molekül, sayfa ve layout örnekleri bulunur. UBS sunumunda güncel menü, alışveriş akışı ve sayfa şablonu yerel uygulamadan alınan görüntülerle gösterilir. Mac menü çubuğu ve pencere çerçevesi kurgu sırasında eklendi. `npm run check:delivery -- --video` ayrıca MP4 süresini gösterir ve kısa kaydı işaretler.
