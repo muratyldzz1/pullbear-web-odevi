@@ -21,6 +21,14 @@ const titles: Record<Panel, string> = {
 }
 const route = useRoute()
 const showTools = ref(true)
+function accessShortcut(event: KeyboardEvent) {
+  if (!event.ctrlKey || event.key !== 'F10') return
+  event.preventDefault()
+  if (ui.panel === 'access') close()
+  else if (!ui.panel || ui.panel === 'consent') access()
+}
+onMounted(() => window.addEventListener('keydown', accessShortcut))
+onUnmounted(() => window.removeEventListener('keydown', accessShortcut))
 const returnTo = ref<Panel>('')
 const firstVisit = ref(false)
 onMounted(() => {
@@ -39,7 +47,10 @@ function access() {
   ui.open('access')
 }
 function close() {
-  if (ui.panel === 'access') ui.open(returnTo.value)
+  if (ui.panel === 'access') {
+    ui.open(returnTo.value)
+    returnTo.value = ''
+  }
   else if (ui.panel === 'preferences' && firstVisit.value) ui.open('consent')
   else {
     firstVisit.value = false
@@ -53,6 +64,7 @@ watch(
     if (ui.panel !== p) return
     if (!p) {
       firstVisit.value = false
+      returnTo.value = ''
       modal.value?.close()
       return
     }
@@ -160,7 +172,7 @@ function saveCountry() {
       ></template>
     </div>
   </dialog>
-  <Teleport v-if="modal && showTools && ['', 'search', 'consent'].includes(ui.panel)" :to="ui.panel ? modal : 'body'">
+  <Teleport v-if="modal && showTools && ui.panel === 'consent'" :to="modal">
     <div class="tools">
       <button aria-label="Erişilebilirlik" @click="access">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">

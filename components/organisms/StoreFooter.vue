@@ -16,21 +16,28 @@ const socials = [
     <div v-if="route.path !== '/'" class="footgrid">
       <section>
         <b>Yardım</b><NuxtLink to="/yardim">Sıkça sorulan sorular</NuxtLink
-        ><NuxtLink to="/iade">İade işlemleri</NuxtLink
+        ><NuxtLink to="/iade">İade talebinin işlenmesi</NuxtLink
         ><NuxtLink to="/uygulama">Uygulamayı indir</NuxtLink
         ><NuxtLink to="/hediye-karti">Hediye kartı</NuxtLink
-        ><NuxtLink to="/magaza-fisi">Mağaza fişi</NuxtLink><NuxtLink to="/iletisim">İletişim</NuxtLink>
+        ><NuxtLink to="/magaza-fisi">Mağaza fişi</NuxtLink
+        ><NuxtLink to="/iletisim">İletişim</NuxtLink>
       </section>
       <section>
         <b>Şirket</b><NuxtLink to="/hakkimizda">Biz kimiz?</NuxtLink
-        ><a href="https://www.inditexpeople.com/tr/tr/joinus" target="_blank" rel="noopener noreferrer"
+        ><a
+          href="https://www.inditexpeople.com/tr/tr/joinus"
+          target="_blank"
+          rel="noopener noreferrer"
           >Bizimle çalış</a
         ><NuxtLink to="/iade?konu=Nasıl%20iade%20edilir#cayma">Cayma hakkı</NuxtLink
         ><NuxtLink to="/hakkimizda#bilgiler">Resmî bilgiler</NuxtLink
-        ><NuxtLink to="/magazalar">Mağazalar</NuxtLink><NuxtLink to="/hizmetler">Hizmetler</NuxtLink>
+        ><NuxtLink to="/magazalar">Mağazalar</NuxtLink
+        ><NuxtLink to="/hizmetler">Hizmetler</NuxtLink>
+        <button @click="ui.open('access')" aria-keyshortcuts="Control+F10">Erişilebilirlik</button>
+        <NuxtLink to="/?secim=1">Koleksiyon seçimi</NuxtLink>
       </section>
       <section>
-        <b>Sosyal medya</b
+        <b>Sosyal Medya</b
         ><a
           v-for="[label, url] of socials"
           :key="label"
@@ -49,9 +56,13 @@ const socials = [
         ><NuxtLink to="/cerez-politikasi">Çerez politikası</NuxtLink
         ><NuxtLink to="/yapay-zeka">Yapay zekâ kullanımı</NuxtLink>
       </nav>
-      <button @click="ui.open('country')">Turkey / Türkiye | Türkçe</button>
+      <button class="row" @click="ui.open('country')">
+        <PbIcon name="Globe" :size="20" />Turkey / Türkiye &nbsp; | &nbsp; Türkçe
+      </button>
     </div>
-    <p class="muted">Web programlama dersi · Bağımsız eğitim uygulaması. Gerçek alışveriş yapılamaz.</p>
+    <p class="muted">
+      Web programlama dersi · Bağımsız eğitim uygulaması. Gerçek alışveriş yapılamaz.
+    </p>
   </footer>
 </template>
 <style scoped>
@@ -78,6 +89,40 @@ const socials = [
 footer p {
   margin-top: 22px;
   font-size: 11px;
+}
+@media (min-width: 741px) {
+  footer {
+    padding: 0 0 20px;
+    font-size: 12px;
+  }
+  .footgrid {
+    display: grid;
+    justify-content: center;
+    grid-template-columns: auto auto auto;
+    gap: clamp(32px, 4.4vw, 80px);
+    padding: 38px 24px 68px;
+    border-color: #efefef;
+    color: #505050;
+  }
+  .footgrid section {
+    gap: 18px;
+  }
+  .footgrid b {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #000;
+  }
+  .footnote {
+    padding: 16px 24px;
+    border-top: 1px solid #e0e0e0;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+  footer p {
+    margin: 0;
+    text-align: center;
+  }
 }
 @media (max-width: 740px) {
   .footgrid {

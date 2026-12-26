@@ -99,7 +99,7 @@ function removeList() {
         {{
           tab
             ? 'Beğendiğin ürünleri kalp simgesine dokunarak kaydet.'
-            : 'Beğeneceğin parçaları aşağıda keşfet.'
+            : 'Önerilerimizden bazılarını sepete atmaya ne dersin?'
         }}
       </p>
     </section>

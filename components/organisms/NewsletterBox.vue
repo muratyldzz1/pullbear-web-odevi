@@ -1,77 +1,174 @@
 <script setup lang="ts">
-const email = ref(''),
-  choice = ref(''),
-  accepted = ref(false),
-  saved = ref(false),
-  error = ref(''),
-  cancel = ref(false)
-onMounted(() => (saved.value = localStorage.getItem('pb-newsletter') === 'on'))
+const email = ref('')
+const women = ref(false)
+const men = ref(false)
+const accepted = ref(false)
+const saved = ref(false)
+const error = ref('')
+const cancel = ref(false)
+const expanded = ref(false)
+const conditions = ref(false)
+const day = ref('')
+const month = ref('')
+onMounted(() => {
+  try {
+    saved.value = localStorage.getItem('pb-newsletter') === 'on'
+  } catch {
+    error.value = 'Tarayıcı kayıt tercihlerini okuyamadı.'
+  }
+})
 function submit() {
   error.value = ''
-  if (cancel.value) {
-    localStorage.removeItem('pb-newsletter')
-    saved.value = false
-    cancel.value = false
+  expanded.value = true
+  if (!cancel.value) {
+    if (!emailOK(email.value.trim()) || !(women.value || men.value) || !accepted.value) {
+      error.value = 'Örnek e-posta girip koleksiyon ve izin seçimini tamamla.'
+      return
+    }
+    if (day.value || month.value) {
+      const d = Number(day.value)
+      const m = Number(month.value)
+      const date = new Date(2000, m - 1, d)
+      if (
+        !/^\d{1,2}$/.test(day.value) ||
+        !/^\d{1,2}$/.test(month.value) ||
+        date.getMonth() !== m - 1 ||
+        date.getDate() !== d
+      ) {
+        error.value = 'Geçerli bir gün ve ay gir veya iki alanı da boş bırak.'
+        return
+      }
+    }
+  }
+  try {
+    if (cancel.value) localStorage.removeItem('pb-newsletter')
+    else localStorage.setItem('pb-newsletter', 'on')
+  } catch {
+    error.value = 'Tarayıcı kayıt tercihini kaydedemedi.'
     return
   }
-  if (!emailOK(email.value) || !choice.value || !accepted.value) {
-    error.value = 'Örnek e-posta girip koleksiyon ve izin seçimini tamamla.'
-    return
-  }
-  localStorage.setItem('pb-newsletter', 'on')
-  saved.value = true
-  email.value = ''
+  saved.value = !cancel.value
+  cancel.value = expanded.value = accepted.value = women.value = men.value = false
+  email.value = day.value = month.value = ''
 }
 </script>
 <template>
   <section class="mailing">
-    <h2>İlk sipariş için %10 indirim</h2>
-    <p>Yeni koleksiyonları ve kampanyaları takip et.</p>
+    <h2>İlk siparişinde %10 indirim</h2>
+    <p>
+      Yeni koleksiyonlardan, lansmanlardan ve indirimlerden haberdar olmak için bültenimize abone
+      ol.
+    </p>
     <form @submit.prevent="submit" novalidate>
       <p v-if="saved && !cancel" role="status">Örnek bülten kaydın hazır.</p>
       <template v-if="!cancel && !saved">
-        <FormField v-model="email" label="E-posta" type="email" placeholder="ornek@example.com" />
-        <b>Hangi koleksiyonla ilgileniyorsun?</b>
-        <div class="options">
-          <PbChoice
-            v-for="g in ['Kadın', 'Erkek', 'İkisi de']"
-            :key="g"
-            :selected="choice === g"
-            @click="choice = g"
-            >{{ g }}</PbChoice
-          >
+        <input
+          v-model="email"
+          type="email"
+          aria-label="E-posta"
+          placeholder="E-posta"
+          @focus="expanded = true"
+        />
+        <div v-if="expanded" class="choices">
+          <b>Hangi koleksiyonla ilgileniyorsun?</b>
+          <div class="row">
+            <FormAgree v-model="women">Kadın tasarımları</FormAgree>
+            <FormAgree v-model="men">Erkek tasarımları</FormAgree>
+          </div>
+          <b>Doğum tarihin (isteğe bağlı)</b>
+          <div class="row">
+            <input
+              v-model="day"
+              inputmode="numeric"
+              maxlength="2"
+              placeholder="Gün"
+              aria-label="Gün"
+            />
+            <input
+              v-model="month"
+              inputmode="numeric"
+              maxlength="2"
+              placeholder="Ay"
+              aria-label="Ay"
+            />
+          </div>
+          <FormAgree v-model="accepted">Örnek bülten kaydını onaylıyorum.</FormAgree>
         </div>
-        <FormAgree v-model="accepted">Örnek bülten kaydını onaylıyorum.</FormAgree>
-        <PbError :message="error" />
-        <PbButton>İlgileniyorum</PbButton></template
-      >
+      </template>
+      <PbError :message="error" />
       <PbButton v-if="cancel" outline>Abonelik tercihimi kaldır</PbButton>
-      <button type="button" class="under" @click="cancel = !cancel">
-        {{ cancel ? 'Geri dön' : 'Aboneliğimi iptal etmek istiyorum' }}
-      </button>
-      <SectionFold title="Koşulları incele"
-        >Yalnızca kayıt tercihi bu cihazda saklanır. E-posta ve indirim kuponu gönderilmez. Sepet
-        indirimi ayrıdır. <PbLink to="/gizlilik">Gizlilik</PbLink></SectionFold
-      >
+      <PbButton v-else-if="!saved">İlgileniyorum</PbButton>
+      <div class="links">
+        <button
+          type="button"
+          class="under"
+          @click="
+            cancel = !cancel
+            error = ''
+          "
+        >
+          {{ cancel ? 'Geri dön' : 'Aboneliğimi iptal etmek istiyorum' }}
+        </button>
+        <button
+          type="button"
+          class="under"
+          :aria-expanded="conditions"
+          @click="conditions = !conditions"
+        >
+          Koşulları incele
+        </button>
+      </div>
+      <p v-if="conditions">
+        Bu ders örneğinde yalnızca abonelik tercihi bu cihazda saklanır. E-posta ve kupon
+        gönderilmez. <PbLink to="/gizlilik">Gizlilik</PbLink>
+      </p>
     </form>
   </section>
 </template>
 <style scoped>
 .mailing {
-  max-width: 460px;
-  margin: 96px auto 72px;
-  padding: 0 22px;
+  max-width: 376px;
+  margin: 96px auto 52px;
+  padding: 0 16px;
   text-align: center;
+  font-size: 13px;
 }
 .mailing h2 {
   font-size: 22px;
   margin-bottom: 12px;
 }
-.mailing .options {
-  justify-content: center;
+.mailing p {
+  line-height: 17px;
+  margin: 12px 0 24px;
 }
-.mailing .fold {
-  margin-top: 22px;
+.mailing input:not([type='checkbox']) {
+  border: 1px solid;
+  height: 40px;
+  padding: 0 16px;
+  width: 100%;
+  min-width: 0;
+}
+.mailing .btn {
+  margin: 34px 0 20px;
+  min-height: 40px;
+}
+.choices {
+  display: grid;
+  margin-top: 24px;
+  gap: 14px;
   text-align: left;
+}
+.choices .row {
+  justify-content: space-between;
+}
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 0 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.links button {
+  min-height: 28px;
 }
 </style>

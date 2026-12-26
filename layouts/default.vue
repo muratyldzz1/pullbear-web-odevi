@@ -7,7 +7,7 @@ defineOptions({ inheritAttrs: true })
     <StoreHeader />
     <main id="content"><slot /></main>
     <StoreFooter /><ClientOnly
-      ><MarketPrompt v-if="!['/sepet', '/favoriler'].includes(route.path)"
+      ><MarketPrompt v-if="route.path === '/' && route.query.secim === '1'"
     /></ClientOnly>
   </div>
 </template>

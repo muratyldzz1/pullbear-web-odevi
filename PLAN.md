@@ -71,3 +71,9 @@ Aynı kadın sekmesinde dar pencereyi karşılaştır. Kutu, görsel arama,
 öneri düzeni, fiyat ve hızlı eklemeyi kontrol et. İlk ziyarette çerez
 seçimini konumdan önce göster. Tercihlerin hatırlanmasını, metin ve
 görselle aramayı, mobil ve masaüstü işleyişini ayrı ayrı sına.
+
+## 26 Aralık · UBS vitrin ve gezinme kontrolü
+
+1. Masaüstünde üst çubuk ve menünün çakışmasını gider. Mobilde dokunma hedefleri ile kaydırmayı dene.
+2. Türkiye paketinde kadın ve erkek vitrinlerini yerel kampanya görselleriyle tamamla. Konum ve erişilebilirlik ayarları alt menüden de açılabilsin.
+3. Kaynak paketini çıkarıp menü, arama, sepet, sipariş ve görsel yollarını test et. Anlatımlı videoyu ve bağlantı dosyasını kaynak ZIP’iyle aynı klasöre yerleştir.

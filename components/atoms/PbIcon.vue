@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  Globe,
   Store,
   MapPin,
   Truck,
@@ -32,6 +33,7 @@ import {
   ChevronDown,
 } from 'lucide-vue-next'
 const icons = {
+  Globe,
   Store,
   MapPin,
   Truck,
