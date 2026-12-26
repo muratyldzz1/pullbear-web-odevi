@@ -134,8 +134,9 @@ header.white {
   top: 66%;
   display: flex;
   align-items: center;
-  padding: 7px 3px;
+  padding: 0 3px;
   border: 1px solid #ddd;
+  color: black;
   background: white;
   z-index: 4;
 }
@@ -143,10 +144,10 @@ header.white {
   display: grid;
   place-items: center;
   width: 26px;
-  height: 16px;
+  height: 30px;
 }
 .tools button + button {
-  border-left: 1px solid #999;
+  background: linear-gradient(black,black) left center / 1px 16px no-repeat;
 }
 .toast {
   position: fixed;

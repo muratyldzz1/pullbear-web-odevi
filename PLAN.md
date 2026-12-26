@@ -64,3 +64,10 @@ Gönderilen 844 × 805 boyutundaki görünümü erkek koleksiyonu ile karşıla�
 Koleksiyonu ilk girişte aç, iki seçenekli girişe geri dönüşü koru. Başlık,
 görsel, bağlantı ve alt paneli aynı genişlikte ölç. Konum tercihini hem telefon
 hem tablette dene. Masaüstünde köşe panelini, ödeme akışını ve video sırasını koru.
+
+## 26 Aralık · Arama ve ilk ziyaret
+
+Aynı kadın sekmesinde dar pencereyi karşılaştır. Kutu, görsel arama,
+öneri düzeni, fiyat ve hızlı eklemeyi kontrol et. İlk ziyarette çerez
+seçimini konumdan önce göster. Tercihlerin hatırlanmasını, metin ve
+görselle aramayı, mobil ve masaüstü işleyişini ayrı ayrı sına.

@@ -125,6 +125,23 @@
   transform: rotate(-10deg);
 }
 
+.drawer.consent:not(.menu, .search) {
+  inset: auto 0 0;
+  width: 100%;
+  height: fit-content;
+  max-height: 100dvh;
+  border: 0;
+  border-top: 1px solid black;
+  animation: none;
+}
+.drawer.consent:not(.menu, .search)::backdrop {
+  background: #0006;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+.drawer.consent .panel-shell {
+  min-height: 0;
+}
 .drawer.preferences:not(.menu, .search) {
   margin: auto;
   inset: 0;

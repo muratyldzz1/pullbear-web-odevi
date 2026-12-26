@@ -25,7 +25,6 @@ useHead({
       [ui.large ? 'large' : '', ui.contrast ? 'contrast' : '', ui.panel ? 'locked' : ''].join(' '),
   },
 })
-const showTools = ref(true)
 </script>
 <template>
   <div>
@@ -34,12 +33,6 @@ const showTools = ref(true)
     <ClientOnly
       ><PanelHost />
       <div v-if="ui.notice || auth.issue" class="toast" role="status">{{ auth.issue || ui.notice }}</div>
-      <div v-if="!ui.panel && showTools" class="tools">
-        <button aria-label="Erişilebilirlik" @click="ui.open('access')">
-          <PbIcon name="Accessibility" /></button
-        ><button aria-label="Gizle" @click="showTools = false">
-          <PbIcon name="X" :size="13" />
-        </button></div
-    ></ClientOnly>
+    </ClientOnly>
   </div>
 </template>

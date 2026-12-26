@@ -11,6 +11,7 @@ const titles: Record<Panel, string> = {
   quick: 'Hızlı önizleme',
   address: 'Adres bilgileri',
   search: 'Ara',
+  consent: 'Çerezler',
   preferences: 'Çerez tercihleri',
   access: 'Erişilebilirlik',
   country: 'Konum',
@@ -18,19 +19,48 @@ const titles: Record<Panel, string> = {
   shipping: 'Kargolar ve iadeler',
   stores: 'Mağaza stokları',
 }
-const close = () => ui.open('')
+const route = useRoute()
+const showTools = ref(true)
+const returnTo = ref<Panel>('')
+const firstVisit = ref(false)
+onMounted(() => {
+  if (route.path === '/cerez-politikasi') return
+  try {
+    const choice = JSON.parse(localStorage.getItem('pb-consent') || 'null')
+    if (choice && ['personal', 'analytics', 'ads', 'social'].every(k => typeof choice[k] === 'boolean')) return
+  } catch {
+    // Geçersiz veya engellenmiş depolamada yeniden seçim sun.
+  }
+  firstVisit.value = true
+  ui.open('consent')
+})
+function access() {
+  returnTo.value = ui.panel
+  ui.open('access')
+}
+function close() {
+  if (ui.panel === 'access') ui.open(returnTo.value)
+  else if (ui.panel === 'preferences' && firstVisit.value) ui.open('consent')
+  else {
+    firstVisit.value = false
+    ui.open('')
+  }
+}
 watch(
   () => ui.panel,
   async (p) => {
     await nextTick()
+    if (ui.panel !== p) return
     if (!p) {
+      firstVisit.value = false
       modal.value?.close()
       return
     }
     if (!modal.value?.open) modal.value?.showModal()
     if (modal.value) {
       modal.value.scrollTop = 0
-      if (p !== 'filter' && p !== 'country')
+      if (p === 'consent') modal.value.querySelector<HTMLElement>('.cookie-intro')?.focus({ preventScroll: true })
+      else if (p !== 'filter' && p !== 'country')
         modal.value.querySelector('input')?.focus({ preventScroll: true })
     }
   },
@@ -38,10 +68,14 @@ watch(
 )
 const remember = ref(false)
 function saveCountry() {
-  sessionStorage.setItem('pb-market', 'seen')
-  if (remember.value) localStorage.setItem('pb-country', 'TR')
   close()
-  ui.toast('Türkiye · Türkçe')
+  try {
+    sessionStorage.setItem('pb-market', 'seen')
+    if (remember.value) localStorage.setItem('pb-country', 'TR')
+    ui.toast('Türkiye · Türkçe')
+  } catch {
+    ui.toast('Tarayıcı konum tercihini kaydedemedi.')
+  }
 }
 </script>
 <template>
@@ -54,7 +88,7 @@ function saveCountry() {
   >
     <div v-if="ui.panel" :key="ui.panel" class="panel-shell">
       <template v-if="ui.panel === 'menu'"><StoreHeader /><MegaMenu /></template
-      ><CookieOptions v-else-if="ui.panel === 'preferences'" /><BagTabs
+      ><CookieOptions v-else-if="ui.panel === 'preferences' || ui.panel === 'consent'" @back="close" /><BagTabs
         v-else-if="ui.panel === 'cart'"
       /><SearchPanel v-else-if="ui.panel === 'search'" /><template v-else>
         <PanelTitle :title="titles[ui.panel]" @close="close" />
@@ -126,4 +160,15 @@ function saveCountry() {
       ></template>
     </div>
   </dialog>
+  <Teleport v-if="modal && showTools && ['', 'search', 'consent'].includes(ui.panel)" :to="ui.panel ? modal : 'body'">
+    <div class="tools">
+      <button aria-label="Erişilebilirlik" @click="access">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <circle cx="8" cy="2.5" r="1.5" />
+          <path d="M3 4.6 8 5.7l5-1.1M8 6v3m-1 0-1 5m3-5 1 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/>
+        </svg>
+      </button>
+      <button aria-label="Gizle" @click="showTools = false"><PbIcon name="X" :size="13" /></button>
+    </div>
+  </Teleport>
 </template>

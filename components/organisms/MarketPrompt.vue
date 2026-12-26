@@ -1,19 +1,30 @@
 <script setup lang="ts">
 const ui = useUiStore(),
   ask = ref(false)
+function answered() {
+  try {
+    return Boolean(localStorage.getItem('pb-country') || sessionStorage.getItem('pb-market'))
+  } catch {
+    return false
+  }
+}
 onMounted(() => {
-  ask.value = !localStorage.getItem('pb-country') && !sessionStorage.getItem('pb-market')
+  ask.value = !answered()
 })
 watch(
   () => ui.panel,
   () => {
-    if (localStorage.getItem('pb-country') || sessionStorage.getItem('pb-market')) ask.value = false
+    if (answered()) ask.value = false
   },
 )
 function respond(remember: boolean) {
-  if (remember) localStorage.setItem('pb-country', 'TR')
-  sessionStorage.setItem('pb-market', 'seen')
   ask.value = false
+  try {
+    if (remember) localStorage.setItem('pb-country', 'TR')
+    sessionStorage.setItem('pb-market', 'seen')
+  } catch {
+    if (remember) ui.toast('Tarayıcı konum tercihini kaydedemedi.')
+  }
 }
 </script>
 <template>

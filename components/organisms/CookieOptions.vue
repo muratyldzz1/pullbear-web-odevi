@@ -1,4 +1,5 @@
 <script setup lang="ts">
+defineEmits<{ back: [] }>()
 const ui = useUiStore()
 const settings = reactive({ personal: false, analytics: false, ads: false, social: false })
 const groups = [
@@ -47,18 +48,36 @@ onMounted(() => {
 })
 function save(all?: boolean) {
   if (all !== undefined) settings.social = settings.ads = settings.analytics = settings.personal = all
-  localStorage.setItem('pb-consent', JSON.stringify(settings))
-  localStorage.setItem('analytics', settings.analytics ? 'yes' : 'no')
+  const initial = ui.panel === 'consent'
   ui.open('')
-  ui.toast('Çerez tercihlerin kaydedildi')
+  try {
+    localStorage.setItem('pb-consent', JSON.stringify(settings))
+    localStorage.setItem('analytics', settings.analytics ? 'yes' : 'no')
+    if (!initial) ui.toast('Çerez tercihlerin kaydedildi')
+  } catch {
+    ui.toast('Tarayıcı tercihleri kaydedemedi.')
+  }
 }
 </script>
 <template>
-  <section class="consent">
+  <section v-if="ui.panel === 'consent'" class="cookie-intro" tabindex="-1">
+    <p>
+      Bu mağazada oturumunu açık tutmak, sepetini ve tercihlerini hatırlamak için tarayıcı
+      depolamasını kullanıyoruz. Kişiselleştirme, analiz, reklam ve sosyal medya seçeneklerinin
+      tümünü kabul edebilir, isteğe bağlı çerezleri reddedebilir veya her biri için ayrı karar
+      verebilirsin. Bu ders projesinde seçimlerin yalnızca bu tarayıcıda saklanır. Reklam ve analiz
+      hizmetlerine veri gönderilmez. Tercihlerini istediğin zaman değiştirebilirsin.
+      <NuxtLink class="under" to="/cerez-politikasi" @click="ui.open('')">Çerez Politikası</NuxtLink>
+    </p>
+    <PbButton @click="save(true)">Çerezleri Kabul Et</PbButton>
+    <PbButton @click="save(false)">Çerezleri Reddet</PbButton>
+    <PbButton outline @click="ui.open('preferences')">Çerez Ayarları</PbButton>
+  </section>
+  <section v-else class="consent">
     <div class="consent-title">
       <PbMark />
       <h2>Gizlilik tercihleri</h2>
-      <button aria-label="Kapat" @click="ui.open('')"><PbIcon name="X" :size="20" /></button>
+      <button aria-label="Kapat" @click="$emit('back')"><PbIcon name="X" :size="20" /></button>
     </div>
     <div class="consent-content">
       <nav aria-label="Çerez kategorileri">
@@ -84,6 +103,40 @@ function save(all?: boolean) {
   </section>
 </template>
 <style scoped>
+.cookie-intro {
+  display: grid;
+  gap: 12px;
+  margin: auto;
+  max-width: 900px;
+  padding: 32px 32px calc(32px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  outline: none;
+  color: black;
+  --dark: black;
+}
+.cookie-intro p {
+  font-size: 12.5px;
+  line-height: 16px;
+  padding-inline: 45px;
+  text-wrap: pretty;
+  margin: 0 0 20px;
+}
+.cookie-intro .btn {
+  margin: 0;
+  font-size: 13px;
+  min-height: 40px;
+  padding: 8px 12px;
+}
+@media (max-width: 480px), (max-height: 500px) {
+  .cookie-intro {
+    padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+  .cookie-intro p {
+    margin-bottom: 8px;
+    padding: 0;
+  }
+}
+
 .consent {
   display: grid;
   grid-template-rows: auto 1fr auto;

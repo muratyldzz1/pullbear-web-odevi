@@ -58,6 +58,7 @@ export interface Filter {
   q?: string
   gender?: string
   campaign?: string
+  suggestions?: string
   page?: string
   limit?: string
 }
@@ -120,6 +121,7 @@ export type Panel =
   | 'quick'
   | 'address'
   | 'filter'
+  | 'consent'
   | 'preferences'
   | 'sizes'
   | 'shipping'
