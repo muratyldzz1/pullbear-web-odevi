@@ -60,7 +60,7 @@ Giriş ekranı etkin veri kaynağını gösterir. `npm run dev` yapılandırmas�
 
 | Rota | Mod | Neden |
 |---|---|---|
-| / | SSR | İlk çizimde iki vitrin bağlantısını hazırlar. |
+| / | SSR | Açılışta erkek vitrinine yönlendirir. İki vitrinli seçim ekranı `/?secim=1` adresinde kalır. |
 | /kadin | SSR | Güncel kadın kataloğunu getirir. |
 | /erkek | SSR | Güncel erkek kataloğunu getirir. |
 | /kategori/[slug] | SSR | Paylaşılan URL'nin filtreleri ilk HTML'e yansır. |

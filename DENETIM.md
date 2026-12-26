@@ -21,7 +21,7 @@
 | Ekran boyutu | 3 | 3 | Mobil, tablet, masaüstü tarayıcı görünümleri |
 | Form | 4 | 4 | Giriş, kayıt, adres, ödeme alanları ve hata mesajları |
 | Git geçmişi | 50 | 100+ | Herkese açık depoda geliştirme ve birleştirme kayıtları yer alıyor. Çalışmalar 25 Aralık’ta yoğunlaştı. |
-| Yapay zekâ günlüğü | 10 | 44 | Aynı konuşmadan iş adımları ve düzeltmeler, AI-LOG.md |
+| Yapay zekâ günlüğü | 10 | 45 | Aynı konuşmadan iş adımları ve düzeltmeler, AI-LOG.md |
 
 ## 2. Çalışan uygulamada yapılan kontroller
 

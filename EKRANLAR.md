@@ -18,9 +18,9 @@ Son turda masaüstü ve telefon genişliğinde [Türkiye yardım ekranı](https:
 
 | No | Yerel rota | Karşılaştırma | İncelenen davranış ve fark |
 |---|---|---|---|
-| 01 | / | Görsel | İki vitrinli açılış korundu. [Türkiye girişinde](https://www.pullandbear.com/tr/) doğrudan kadın koleksiyonuna geçiş de gözlendi. |
+| 01 | / | Görsel | Gönderilen Türkiye ekranını açmak için varsayılan giriş erkek vitrinine gider. Üstteki marka adına tıklayarak [iki vitrinli seçime](http://127.0.0.1:3000/?secim=1) dönülebilir. |
 | 02 | /kadin | Görsel | [Kadın vitrini](https://www.pullandbear.com/tr/kadin-n6417), kolaj, yeni ürünler geçişi, seçim kartları ve bülten. Ders fotoğrafları farklı. |
-| 03 | /erkek | Görsel | [Erkek vitrini](https://www.pullandbear.com/tr/) üst görseli ve alt koleksiyonlar kontrol edildi. Canlı kampanya sırası değişebilir. |
+| 03 | /erkek | Görsel | [Erkek vitrini](https://www.pullandbear.com/tr/erkek-n6228) için 844 × 805 görünümünde başlık, fotoğraf, yeni ürünler bağlantısı ve alt panel karşılaştırıldı. Canlı kampanya sırası değişebilir. |
 | 04 | /kategori/[slug] | Görsel | [Yeni ürünler](https://www.pullandbear.com/tr/kadin/yeni-urunler-n6491) için başlık, dört ve iki sütun, görünüm, filtre ve karttan ekleme. Ödevde sayfalama var. |
 | 05 | /arama | Görsel | [Ürün listesi](https://www.pullandbear.com/tr/erkek/giyim/stwd-n7564) üstündeki aramadan jean arandı. Açılışta altı öneri sütunu, sonuçlarda beş sütun, telefonda iki sütun. Öneriler yerel veriden gelir. |
 | 06 | /urun/[id] | Görsel | [Etek örneğinde](https://www.pullandbear.com/tr/aynal%C4%B1-pullu-mini-etek-l07385385?cS=808&pelement=777458288) galeri, bilgi, seçenekler, ölçü, kargo ve mobil sıra incelendi. Hedefteki yedi kareye karşı ders kataloğunda en az iki fotoğraf var. |
@@ -82,7 +82,7 @@ Son turda masaüstü ve telefon genişliğinde [Türkiye yardım ekranı](https:
 | Adres | Hesap veya ödeme | Ekleme, düzenleme, eksik alan ve kapatma. |
 | Sipariş değişikliği | Sipariş detayı | İptal, iade ve vazgeç denendi. |
 | Pazar | İlk ziyaret | Türkiye seçiminde oturumluk veya kalıcı hatırlama seçeneği. |
-| Konum | Alt bilgi veya pazar kutusu | [Konum ekranı](https://www.pullandbear.com/?select-store=true) ülke, dil, hatırla ve devam alanları. Ödevde Türkiye kataloğu var. Diğer ülke bağlantıları dışarı açılır. |
+| Konum | 1000 piksele kadar tam genişlikte alt panel, daha geniş ekranlarda köşe kutusu | [Konum ekranı](https://www.pullandbear.com/?select-store=true) ülke, dil, hatırla ve devam alanları. Ödevde Türkiye kataloğu var. Diğer ülke bağlantıları dışarı açılır. |
 | Çerez tercihleri | Alt bilgi | Masaüstünde ortalanmış iki sütun, mobilde uyarlanan altı seçenek. Gerçek izleme yok. |
 | Erişilebilirlik | Sağ kenar | Yazı boyutu ve kontrast. Hedefin tüm yardımcı araçları kapsanmadı. |
 | Bildirim | Favori, giriş ve kayıt işlemleri | Kısa süreli durum mesajları. |

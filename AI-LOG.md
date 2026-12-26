@@ -99,6 +99,8 @@ Beş görsel tablosundan 80 kare dışa aktarıldı. Ön ve ikinci fotoğraflar 
 
 **44 · Kaynak, rapor ve arşiv.** Öğrenci, video dışında eksiklerin giderilmesini istedi. Codex, Git görünürlüğü ve video süresi konusunda eski belgelerdeki çelişkileri düzeltti. Tarayıcı denemesinde görünüm değişirken erken yapılan ölçümü sayfa yerleştikten sonra tekrarladı. Raporu, mağazanın gerçek üyelik ekranlarıyla karşılaştırılamayan bölümleri açıkça belirterek güncelledi. Önceki kayıt ve altyazı korunuyor.
 
+**45 · Ana sayfa ve yerel pazar.** Öğrenci iki ekran görüntüsüyle açılışın farklı olduğunu ve yerel pazar kutusunun dar kaldığını bildirdi. Codex, Türkiye erkek vitrini ve proje girişinin ayrı rotalar olduğunu belirledi. Açılış rotasını, tablet menüsünü ve görsel oranını düzenledi. 844 piksel genişlikte 370 piksel olan kutu ekranın altına yayıldı. Üretim denemesinde dolu bir katalog portu derlemeyi erken sonlandırdı. Başlatıcı bu durumu artık açık bir hatayla bildiriyor. Bu örnek diğer kampanyaların veya cihazların tamamının eşleştiğini göstermez.
+
 ### Öğrencinin incelemesi
 
 Öğrenci, Pull&Bear seçiminin öğretim üyesi tarafından onaylandığını bildirdi. Yukarıdaki kod değişikliklerini ve denetimleri Codex gerçekleştirdi. Öğrencinin kendi denemesi veya elle yaptığı düzeltme henüz kaydedilmedi.
