@@ -36,6 +36,17 @@ try {
       page.items.every((p) => p.gender === 'kadin') && page.items[0].price >= page.items[1].price,
     )
   }
+  for (const gender of ['kadin', 'erkek']) {
+    const url = '/products?gender=' + gender + '&limit=12'
+    const before = await get(url)
+    const picks = await get(url + '&suggestions=1')
+    assert.equal(picks.items.length, 12)
+    assert.ok(picks.items.every(item => item.gender === gender && item.images[0]))
+    assert.equal(new Set(picks.items.map(item => item.id)).size, 12)
+    assert.deepEqual(await get(url), before)
+    assert.deepEqual(await get(url + '&q=jean&suggestions=1'), await get(url + '&q=jean'))
+    assert.deepEqual((await get('/products/' + picks.items[0].id)).price, picks.items[0].price)
+  }
   for (const path of ['/products?page=-2', '/products?sort=xyz', '/search?q=a&q=b']) {
     assert.equal((await get(path, 400)).code, 'BAD_QUERY')
   }

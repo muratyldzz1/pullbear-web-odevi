@@ -321,11 +321,13 @@
   }
   .product-layout .photos .photo-tabs {
     bottom: 1px;
-    gap: 6px;
+    gap: 0;
   }
   .photos .photo-tabs button {
-    width: 10px;
-    height: 35px;
+    width: 24px;
+    height: 40px;
+    display: grid;
+    place-items: center;
   }
   .photos .photo-tabs button span {
     border-radius: 50%;

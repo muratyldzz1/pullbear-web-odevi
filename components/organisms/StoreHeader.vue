@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ simple?: boolean }>()
+const props = defineProps<{ simple?: boolean; searchPanel?: boolean }>()
 const route = useRoute(),
   ui = useUiStore(),
   cart = useCartStore(),
@@ -9,7 +9,7 @@ onMounted(() => {
   mounted.value = true
 })
 const searching = computed(
-  () => ui.panel === 'search' || (route.path === '/arama' && ui.panel !== 'menu'),
+  () => props.searchPanel || (route.path === '/arama' && ui.panel !== 'menu'),
 )
 const selected = computed(() => (ui.panel === 'search' ? ui.gender : route.query.gender))
 function choose(g: 'kadin' | 'erkek') {
@@ -54,7 +54,7 @@ function profile() {
   >
     <div v-if="promo && !simple" class="announcement">
       <NuxtLink to="/kampanya/karistir"
-        >SEPETTE İNDİRİM · İki üründe %5, üç ve üzeri üründe %10 | <u>Ürünleri keşfet</u></NuxtLink
+        >KARIŞTIR VE EŞLEŞTİR · 2 üründe %5, 3 ve üzeri üründe %10 indirim | <u>Seçkiyi keşfet</u></NuxtLink
       ><button aria-label="Duyuruyu kapat" @click="ui.promo = false">
         <PbIcon name="X" :size="13" />
       </button>

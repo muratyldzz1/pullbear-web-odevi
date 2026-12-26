@@ -23,6 +23,7 @@ const { data, status, refresh } = useFetch<ProductPage>('/products', {
     q: term.value.trim(),
     gender: props.results ? route.query.gender : ui.gender,
     limit: 12,
+    suggestions: !props.results && !term.value.trim() ? '1' : undefined,
   })),
   server: false,
 })
@@ -60,6 +61,24 @@ function save(words: string[]) {
     /* Oturum boyunca bellekte kalır. */
   }
 }
+const photoMessage = ref('')
+const readingPhoto = ref(false)
+async function searchPhoto(file: File) {
+  if (readingPhoto.value) return
+  readingPhoto.value = true
+  photoMessage.value = 'Fotoğrafın rengi inceleniyor…'
+  try {
+    const color = await photoColor(file)
+    if (q.value || (!props.results && ui.panel !== 'search')) return
+    photoMessage.value = 'Fotoğraftaki baskın renge göre sonuçlar · ' + color
+    q.value = color
+    if (props.results) search(color)
+  } catch {
+    photoMessage.value = 'Fotoğraf okunamadı. En fazla 10 MB boyutunda JPG, PNG veya WebP seç.'
+  } finally {
+    readingPhoto.value = false
+  }
+}
 function search(word = q.value) {
   const query = word.trim()
   if (query) save([query, ...queries.value.filter((x) => x !== query)].slice(0, 5))
@@ -72,10 +91,20 @@ function search(word = q.value) {
 }
 </script>
 <template>
-  <StoreHeader v-if="!results" />
+  <StoreHeader v-if="!results" search-panel />
   <section :class="['search-page', { submitted: results }]">
-    <div class="search-top"><SearchBar v-model="q" :focus="!results" @search="search()" /></div>
-    <div class="search-terms">
+    <div class="search-top">
+      <SearchBar
+        v-model="q"
+        :focus="!results"
+        :reading="readingPhoto"
+        @update:model-value="photoMessage = ''"
+        @photo="searchPhoto"
+        @search="search()"
+      />
+    </div>
+    <p v-if="photoMessage" class="photo-status" role="status">{{ photoMessage }}</p>
+    <div v-if="terms.length || results" class="search-terms">
       <button v-for="s in terms" :key="s" @click="search(s)">
         {{ parts(s)[0] }}<b>{{ parts(s)[1] }}</b
         >{{ parts(s)[2] }}
@@ -93,7 +122,7 @@ function search(word = q.value) {
         :empty="!data?.items.length"
         @retry="refresh()"
       >
-        <ProductPicks :items="data?.items || []" mode="search" />
+        <ProductPicks :items="data?.items || []" mode="search" :suggestions="!term.trim()" />
       </ContentState>
     </template>
   </section>

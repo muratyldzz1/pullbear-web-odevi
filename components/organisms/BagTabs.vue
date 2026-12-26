@@ -25,7 +25,7 @@ function finish() {
 }
 const { data, status, refresh } = useFetch<ProductPage>('/products', {
   baseURL: useRuntimeConfig().public.apiBase,
-  query: { gender: ui.gender, limit: 12 },
+  query: computed(() => ({ gender: ui.gender, limit: 12, suggestions: '1' })),
   server: false,
 })
 const empty = computed(() => (tab.value ? !visible.value.length : !cart.items.length))
@@ -54,7 +54,7 @@ function removeList() {
     <button class="under" @click="ui.open('')">Alışverişe devam et</button>
     <PbRule /><b>Bunu beğenebilirsin</b>
     <ProductPicks
-      mode="cart"
+      mode="cart" suggestions
       :items="(data?.items || []).filter((p) => p.id !== ui.added?.product.id)"
     />
   </div>
@@ -132,6 +132,7 @@ function removeList() {
         @retry="refresh()"
         ><ProductPicks
           :items="data?.items || []"
+          suggestions
           :mode="tab ? 'favorites' : 'cart'"
           :saved="visible.map((p) => p.id)"
           @save="toggle"

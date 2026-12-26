@@ -26,7 +26,9 @@
 }
 .search-gender button {
   font-size: 13px;
-  color: #676767;
+  color: #000;
+  letter-spacing: .02em;
+  min-height: 40px;
 }
 .search-gender button[aria-pressed='true'] {
   font-weight: bold;
@@ -38,11 +40,37 @@
 .search-page.submitted {
   padding-bottom: 0;
 }
-.search-page .searchbar {
-  min-height: 46px;
-  padding: 0;
+.search-top {
+  border: 0;
 }
-.search-page .searchbar input {
+.search-page .searchbar {
+  min-height: 48px;
+  padding: 0 11px 0 14px;
+  gap: 13px;
+  border: 1px solid black;
+}
+.searchbar > button:first-child svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1;
+}
+.search-page .searchbar input::placeholder {
+  opacity: 1;
+  color: #595959;
+}
+.search-page .between {
+  font-size: 13px;
+  letter-spacing: .018em;
+  line-height: 18px;
+  margin-top: 22px;
+}
+.photo-status {
+  margin: 10px 0;
+  font-size: 12px;
+}
+.search-page .searchbar input[type="search"] {
+  font-size: 13.5px;
+  height: 46px;
   min-width: 0;
   padding: 0;
   flex: 1;
@@ -53,10 +81,18 @@
 .searchbar button {
   display: grid;
   place-items: center;
-  height: 28px;
   width: 28px;
+  height: 40px;
+  flex-shrink: 0;
+  position: relative;
+}
+.searchbar button::before {
+  content: '';
+  position: absolute;
+  inset: 0 -6px;
 }
 .searchbar .clear-query {
+  height: 28px;
   border-radius: 50%;
   background-color: #eee;
 }
@@ -67,8 +103,8 @@
   gap: 24px;
   scrollbar-width: none;
 }
-.search-terms:empty {
-  height: 60px;
+.search-terms:not(:empty) + .between {
+  margin-top: 0;
 }
 .submitted .search-terms {
   height: 96px;
@@ -95,17 +131,6 @@
   }
 }
 @media (max-width: 740px) {
-  .search-gender {
-    margin-left: 12px;
-    gap: 20px;
-  }
-  .searching .logo,
-  .searching .actions .icon {
-    display: none;
-  }
-  .search-page {
-    padding-inline: 16px;
-  }
   .submitted .search-terms {
     height: 80px;
     margin-right: 70px;
@@ -201,7 +226,7 @@ body:has(.branch-panel[open]) {
 :root.tr-store {
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --dark: #000;
-  --promo: #501d17;
+  --promo: #561713;
   color: #000;
 }
 .tr-store .card-img img {
@@ -313,10 +338,9 @@ body:has(.branch-panel[open]) {
     padding-top: 16px;
   }
   .tr-store .collection:not(.mens) .collection-art img:first-child {
-    padding-left: 0;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
+    height: 80px;
+    padding-left: var(--gutter);
+    object-position: left bottom;
   }
 }
 .tr-store .toolbar h1,
@@ -399,5 +423,136 @@ body:has(.branch-panel[open]) {
   }
   .tr-store .listing:not(.tabbed, .search-results) .grid {
     gap: 42px 11px;
+  }
+}
+
+/* Yarım ekran ve tablet arama kontrolleri. */
+@media (max-width: 1000px) {
+  .searching .logo,
+  .searching .actions .icon {
+    display: none;
+  }
+  .searching .topbar {
+    padding-inline: 16px;
+    height: 58px;
+  }
+  .searching .hamburger {
+    gap: 9px;
+    padding: 0 0 0 1px;
+  }
+  .searching .hamburger span { width: 22px; }
+  .search-gender {
+    margin-left: 14px;
+    gap: 32px;
+  }
+  .search-page {
+    padding-inline: 16px;
+  }
+  .announcement {
+    font-size: 13px;
+    line-height: 17px;
+    min-height: 37px;
+    font-weight: 500;
+    padding: 6px 40px;
+  }
+  .announcement button {
+    color: black;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    right: 6px;
+  }
+  .drawer .tools {
+    top: 65%;
+    right: 17px;
+  }
+}
+@media (min-width: 581px) and (max-width: 1000px) and (hover: hover) {
+  .drawer.search .exit-search:not(:hover, :focus-visible) {
+    opacity: 0;
+  }
+  .drawer.search .searching .topbar:hover .exit-search {
+    opacity: 1;
+  }
+}
+@media (max-width: 580px) {
+  .announcement {
+    padding-inline: 24px 34px;
+    font-size: 11px;
+    line-height: 14px;
+  }
+  .announcement button {
+    right: 0;
+  }
+}
+
+
+/* Kapalı ve açık arama kutularını aynı eksende tut. */
+@media (max-width: 740px) {
+  header:not(.landing, .menuopen):has(.find) .topbar {
+    height: 58px;
+  }
+  header:not(.landing, .menuopen) .find {
+    top: 58px;
+    padding: 0 17px;
+    height: 48px;
+    border-color: black;
+  }
+  .find svg {
+    stroke-width: 1;
+  }
+  .card-text .icon {
+    min-width: 24px;
+    min-height: 30px;
+  }
+  .card-sizes .between button {
+    min-height: 30px;
+  }
+  .card-sizes .between button:last-child {
+    min-width: 24px;
+  }
+  .tools {
+    top: 65%;
+    right: 17px;
+  }
+}
+@media (max-width: 580px) {
+  .drawer.search .tools {
+    top: auto;
+    bottom: 16px;
+    right: 10px;
+  }
+}
+@media (max-width: 480px), (max-height: 500px) {
+  .drawer.consent .tools {
+    top: 12px;
+  }
+}
+
+/* Simgeyi yerinden oynatmadan düğmenin çevresini de tıklanabilir tut. */
+:is(.topbar .actions .icon, .menu-mobile-top > button:last-child, .sticky-bag button,
+    .exit-search, .toolbar > div > button, .pagination > button) {
+  position: relative;
+}
+:is(.topbar .actions .icon, .menu-mobile-top > button:last-child, .sticky-bag button,
+    .exit-search, .panel-title .icon, .toolbar > div > button, .pagination > button)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 34px);
+  height: max(100%, 40px);
+  transform: translate(-50%, -50%);
+}
+.pagination > button {
+  min-width: 28px;
+}
+.pagination {
+  flex-wrap: wrap;
+}
+@media (max-width: 370px) {
+  .landing .actions .icon::after {
+    width: 24px;
   }
 }
