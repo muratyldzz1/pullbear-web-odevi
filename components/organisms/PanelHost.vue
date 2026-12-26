@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { Panel } from '~/types'
-const reference = useReference()
 const ui = useUiStore(),
   modal = ref<HTMLDialogElement>()
 const titles: Record<Panel, string> = {
@@ -75,7 +74,7 @@ function saveCountry() {
           >
 
           <section v-else-if="ui.panel === 'country'" class="market-form">
-            <PbMark :photo="reference ? '/yerel/logo_pull_black_new.svg' : undefined" />
+            <PbMark />
             <h2>Konum ve dil</h2>
             <select aria-label="Ülke">
               <option>Türkiye</option>

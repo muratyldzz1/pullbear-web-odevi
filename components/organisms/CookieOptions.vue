@@ -1,6 +1,5 @@
 <script setup lang="ts">
-const ui = useUiStore(),
-  reference = useReference()
+const ui = useUiStore()
 const settings = reactive({ personal: false, analytics: false, ads: false, social: false })
 const groups = [
   [
@@ -57,7 +56,7 @@ function save(all?: boolean) {
 <template>
   <section class="consent">
     <div class="consent-title">
-      <PbMark :photo="reference ? '/yerel/logo_pull_black_new.svg' : undefined" />
+      <PbMark />
       <h2>Gizlilik tercihleri</h2>
       <button aria-label="Kapat" @click="ui.open('')"><PbIcon name="X" :size="20" /></button>
     </div>

@@ -5,7 +5,7 @@ const reference = useReference()
   <main id="content" class="auth-page">
     <div class="account-box">
       <NuxtLink class="brand-login" to="/" aria-label="Ana sayfa"
-        ><PbMark :photo="reference ? '/yerel/logo_pull_black_new.svg' : undefined" /></NuxtLink
+        ><PbMark /></NuxtLink
       ><slot />
     </div>
     <img

@@ -1,6 +1,5 @@
 <script setup lang="ts">
-const route = useRoute(),
-  reference = useReference()
+const route = useRoute()
 const steps = ['/sepet', '/odeme/adres', '/odeme/kargo', '/odeme/odeme']
 const current = computed(() => Math.max(1, steps.indexOf(route.path)))
 </script>
@@ -10,7 +9,7 @@ const current = computed(() => Math.max(1, steps.indexOf(route.path)))
       ><PbIcon name="ArrowLeft" :size="21"
     /></NuxtLink>
     <NuxtLink to="/" aria-label="Ana sayfa"
-      ><PbMark :photo="reference ? '/yerel/logo_pull_black_new.svg' : undefined"
+      ><PbMark
     /></NuxtLink>
     <span class="muted">{{ current }} / 3</span>
   </nav>

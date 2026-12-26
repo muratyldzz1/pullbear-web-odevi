@@ -20,7 +20,6 @@ watch(
 )
 useHead({
   htmlAttrs: { class: packed ? 'tr-store' : undefined },
-  link: packed ? [{ rel: 'stylesheet', href: '/yerel/type.css' }] : [],
   bodyAttrs: {
     class: () =>
       [ui.large ? 'large' : '', ui.contrast ? 'contrast' : '', ui.panel ? 'locked' : ''].join(' '),

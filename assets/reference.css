@@ -199,7 +199,7 @@ body:has(.branch-panel[open]) {
 
 /* Local Turkish catalogue. Keep the generic sample and its layout independent. */
 :root.tr-store {
-  font-family: StoreDisplay, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --dark: #000;
   --promo: #501d17;
   color: #000;

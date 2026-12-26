@@ -3,8 +3,7 @@ defineProps<{ simple?: boolean }>()
 const route = useRoute(),
   ui = useUiStore(),
   cart = useCartStore(),
-  auth = useAuthStore(),
-  reference = useReference()
+  auth = useAuthStore()
 const mounted = ref(false)
 onMounted(() => {
   mounted.value = true
@@ -53,7 +52,7 @@ function profile() {
   >
     <div v-if="promo && !simple" class="announcement">
       <NuxtLink to="/kampanya/karistir"
-        >KARIŞTIR VE EŞLEŞTİR · 2 ürüne %5, 3 ürün ve üzerine %10 indirim | <u>Seçkiyi görüntüle</u></NuxtLink
+        >SEPETTE İNDİRİM · İki üründe %5, üç ve üzeri üründe %10 | <u>Ürünleri keşfet</u></NuxtLink
       ><button aria-label="Duyuruyu kapat" @click="ui.promo = false">
         <PbIcon name="X" :size="13" />
       </button>
@@ -82,14 +81,7 @@ function profile() {
       </nav>
       <NuxtLink class="logo" to="/" aria-label="PULL&BEAR ana sayfa" @click="ui.open('')"
         ><strong v-if="!searching && route.path === '/marka/stwd'" class="stwd-title">STWD</strong
-        ><PbMark
-          v-else
-          :photo="
-            reference
-              ? '/yerel/logo_pull_' + (!searching && white ? 'white' : 'black') + '_new.svg'
-              : undefined
-          "
-      /></NuxtLink>
+        ><PbMark v-else /></NuxtLink>
       <nav v-if="!simple" class="actions">
         <button v-if="!receipt && !searching" class="find" @click="ui.open('search')">
           <PbIcon name="Search" :size="22" /><span>Ara</span></button
