@@ -1,3 +1,4 @@
+import { createServer } from 'node:net'
 import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 if (existsSync('.env')) process.loadEnvFile()
@@ -21,6 +22,12 @@ const apiPort = process.env.PB_API_PORT || (comparison ? '3101' : '3001')
 const ports = [port, apiPort].map(Number)
 if (ports.some((n) => !Number.isInteger(n) || n < 1 || n > 65535) || new Set(ports).size !== 2)
   throw Error('Web ile katalog için iki farklı geçerli port seç.')
+// Açık bir önizlemenin /health yanıtını yeni katalog süreciyle karıştırma.
+await new Promise((resolve, reject) => {
+  const probe = createServer()
+  probe.once('error', () => reject(Error(apiPort + ' portu kullanılıyor. Önce diğer kataloğu durdurun.')))
+  probe.listen(Number(apiPort), '127.0.0.1', () => probe.close(resolve))
+})
 const apiUrl = 'http://127.0.0.1:' + apiPort
 const env = {
   ...process.env,
@@ -74,7 +81,7 @@ try {
   api.on('exit', () => web.kill())
   web.on('exit', (code) => {
     api.kill()
-    process.exitCode = code ?? 0
+    process.exitCode = code ?? 1
   })
 } catch (e) {
   stop()
