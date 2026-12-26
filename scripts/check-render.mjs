@@ -43,3 +43,27 @@ assert.ok(home.includes('class="hero"') && home.includes('href="/kadin"') && hom
 const missing = await fetch(base + '/bilinmeyen-sayfa')
 assert.equal(missing.status, 404)
 console.log('Tablo, sayfa dosyaları, HTML, meta etiketleri ve 404 doğrulandı.', counts)
+
+// Ders paketinde tüm vitrinler ve fotoğraflar çevrimdışı kullanılabilir olmalı.
+if (existsSync('public/yerel/selection.json')) {
+  for (const [gender, count] of [['erkek', 5], ['kadin', 3]]) {
+    const response = await fetch(base + '/' + gender)
+    const body = await response.text()
+    const stories = body.match(/<nav[^>]*class="stories"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
+    assert.ok(stories, gender + ' vitrinleri')
+    const links = [...stories.matchAll(/href="([^"]+)"/g)].map(m => m[1].replaceAll('&amp;', '&'))
+    assert.equal(new Set(links).size, count)
+    for (const href of links) {
+      assert.ok(href.startsWith('/') && !href.startsWith('//'))
+      assert.equal((await fetch(base + href)).status, 200, href)
+    }
+    const images = [...stories.matchAll(/src="(\/yerel\/vitrin\/[^"]+)"/g)].map(m => m[1])
+    assert.equal(images.length, gender === 'erkek' ? 7 : 3)
+    for (const source of images) {
+      assert.ok(existsSync('public' + source), source)
+      const image = await fetch(base + source, {method: 'HEAD'})
+      assert.ok(image.ok && image.headers.get('content-type')?.startsWith('image/'), source)
+    }
+    console.log(gender, links.length, 'bağlantı ve', images.length, 'görsel doğrulandı.')
+  }
+}

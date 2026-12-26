@@ -277,8 +277,8 @@ img[src^='/img/m'] {
 }
 @media (min-width: 741px) {
   /* Başlık görselinin beyaz üst kısmı menü için ayrılmıştır. */
-  body:has(.collection-art) .collection-header {
-    position: absolute;
+  body:has(.collection-art) .collection-header:not(.drawer *) {
+    position: fixed;
     inset: 0 0 auto;
     background: transparent;
   }
@@ -289,7 +289,7 @@ img[src^='/img/m'] {
   }
   .collection .enter {
     justify-content: flex-end;
-    margin: 10px 10.5% 28px;
+    margin: 10px 10.5% 0;
     letter-spacing: .02em;
     font-size: 14px;
     line-height: 20px;

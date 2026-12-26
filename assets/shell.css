@@ -75,7 +75,7 @@ header.white {
   font-weight: 950;
   font-size: 21px;
   letter-spacing: -1.1px;
-  transform: scaleX(0.94);
+  transform: scaleX(0.85);
 }
 .actions {
   display: flex;
@@ -94,7 +94,7 @@ header.white {
   line-height: 11px;
 }
 .find {
-  width: 15.7vw;
+  width: min(224px, 18vw);
   text-align: left;
   line-height: 22px;
   border-bottom: 1px solid currentColor;
@@ -252,9 +252,9 @@ footer {
 }
 .mega {
   display: grid;
-  grid-template-columns: 21.2vw 19.3vw 19.3vw 18vw 1fr;
+  grid-template-columns: 18.8vw 17.15vw 17.15vw 16vw minmax(0, 1fr);
   font-size: 15px;
-  padding: 24px 0 56px 5vw;
+  padding: 24px 0 56px 4.45vw;
 }
 .mega section {
   padding-right: 24px;
@@ -324,3 +324,28 @@ header.white .hamburger span {
 header.white .actions {
   filter: drop-shadow(0 1px 2px #0004);
 }
+
+/* Koleksiyon kapağının üzerinde gezinirken simgeler sabit kalır. */
+@media (min-width: 741px) {
+  .collection-header.scrolled {
+    color: #fff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+  }
+  .collection-header.scrolled .logo:not(:focus-visible) { opacity: 0; pointer-events: none; }
+  .collection-header.scrolled :is(button, .logo:focus-visible) { pointer-events: auto; }
+  .drawer.menu .topbar { height: 90px; }
+  .drawer.menu .panel-shell { min-height: 100%; }
+  .mega .menu-pics { min-width: 0; scroll-snap-type: x proximity; }
+  .mega .menu-pics > a { flex: none; scroll-snap-align: start; }
+  .mega .menu-pics > a:last-child { margin-right: 16px; }
+  .mega section:not(.menu-pics) { min-width: 0; }
+  .mega section:not(.menu-pics) a { padding-block: 4px; }
+}
+@media (min-width: 1001px) {
+  .topbar .actions { transform: translateY(2px); }
+  .topbar .find { line-height: 19px; }
+  .tr-store .topbar .wordmark { font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -0.5px; transform: scaleX(.93); }
+  .mega .menu-pics .gift-art { width: min(11vw,220px); height: auto; aspect-ratio: 2/3; }
+}
+.drawer.menu[open] { animation: none; }

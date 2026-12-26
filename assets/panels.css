@@ -50,8 +50,11 @@
   padding: 48px 32px;
   border-bottom: 1px solid #ddd;
 }
+.empty-bag b { font-size: 15px; }
 .empty-bag p {
-  margin: 22px 0 0;
+  max-width: 260px;
+  margin: 22px auto 0;
+  line-height: 16px;
   font-size: 13px;
 }
 .bag-picks {

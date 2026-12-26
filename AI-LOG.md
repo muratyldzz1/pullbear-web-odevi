@@ -103,6 +103,8 @@ Beş görsel tablosundan 80 kare dışa aktarıldı. Ön ve ikinci fotoğraflar 
 
 **46 · Arama ve ilk ziyaretteki düğmeler.** Öğrencinin aynı sekmeyle yaptığı karşılaştırmada arama kutusunun çerçevesi, görsel düğmesi, öneri sütunları, fiyat satırı ve ilk açılış penceresi farklıydı. Codex bu öğeleri düzenledi. Arama önerilerini katalog sırasından ayırdı, dosyayı yüklemeden renge göre arama ekledi. Çerez ayarlarından geri dönünce ilk pencerenin kapanmasına yol açan hatayı giderdi. Arama ve konum panelleri ayrı genişliklerde denendi. Görseller ve fiyatlar sınıf kataloğuna aittir.
 
+**47 · Vitrin ve gezinme.** Öğrencinin ekran görüntüsünden sonra Codex, erkek ve kadın sayfalarını mağazanın açık sayfalarıyla karşılaştırdı. Menü çakışması ve kapanınca yeniden açılma giderildi. Vitrin bağlantıları, sayfa sonu, bülten ve erişilebilirlik düzenlendi. Türkiye görselleri sınıf paketinde yerel tutuldu. Ayrı bir tarayıcı testinde menüler, arama, sepet, örnek hesapla sipariş ve onay akışı denendi. Sunumda öğrencinin sesli kaydına Mac pencere görünümü eklenmesi istendi.
+
 ### Öğrencinin incelemesi
 
 Öğrenci, Pull&Bear seçiminin öğretim üyesi tarafından onaylandığını bildirdi. Yukarıdaki kod değişikliklerini ve denetimleri Codex gerçekleştirdi. Öğrencinin kendi denemesi veya elle yaptığı düzeltme henüz kaydedilmedi.

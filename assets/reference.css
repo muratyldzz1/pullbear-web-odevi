@@ -284,7 +284,7 @@ body:has(.branch-panel[open]) {
     --gutter: 3.9vw;
   }
   .tr-store .topbar {
-    padding-inline: 4.8vw 3.65vw;
+    padding-inline: 4.3vw 3.25vw;
   }
   .tr-store .toolbar > div {
     gap: 24px;
@@ -394,7 +394,7 @@ body:has(.branch-panel[open]) {
   }
   .tr-store .mega b {
     line-height: 16px;
-    margin-bottom: 21px;
+    margin-bottom: 23px;
   }
   .tr-store .mega b:not(:first-child),
   .tr-store .mega .gift-entry {
@@ -406,7 +406,7 @@ body:has(.branch-panel[open]) {
     font-size: 17px;
   }
   .tr-store .mega .menu-pics img {
-    width: min(12.4vw, 220px);
+    width: min(11vw, 220px);
     height: auto;
     aspect-ratio: 2 / 3;
   }
@@ -419,7 +419,7 @@ body:has(.branch-panel[open]) {
 }
 @media (min-width: 1001px) {
   .tr-store .mega section:not(.gender, .menu-pics) {
-    padding-right: 3.75vw;
+    padding-right: min(3.4vw, 52px);
   }
   .tr-store .listing:not(.tabbed, .search-results) .grid {
     gap: 42px 11px;
