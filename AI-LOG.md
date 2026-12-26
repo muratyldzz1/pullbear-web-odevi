@@ -105,6 +105,8 @@ Beş görsel tablosundan 80 kare dışa aktarıldı. Ön ve ikinci fotoğraflar 
 
 **47 · Vitrin ve gezinme.** Öğrencinin ekran görüntüsünden sonra Codex, erkek ve kadın sayfalarını mağazanın açık sayfalarıyla karşılaştırdı. Menü çakışması ve kapanınca yeniden açılma giderildi. Vitrin bağlantıları, sayfa sonu, bülten ve erişilebilirlik düzenlendi. Türkiye görselleri sınıf paketinde yerel tutuldu. Ayrı bir tarayıcı testinde menüler, arama, sepet, örnek hesapla sipariş ve onay akışı denendi. Sunumda öğrencinin sesli kaydına Mac pencere görünümü eklenmesi istendi.
 
+**48 · Son sunum ve teslim.** Öğrenci güncel kodun GitHub ile eşitlenmesini ve kaydın yenilenmesini istedi. Codex, yerel örnek alışverişin ekranlarını ve değişen şablon kodunu önceki sesli anlatımın zamanlarına göre düzenledi. Mac pencere çerçevesi sunum için oluşturuldu. Ses kaydı ve Türkiye görselleri UBS paketiyle sınırlıdır.
+
 ### Öğrencinin incelemesi
 
 Öğrenci, Pull&Bear seçiminin öğretim üyesi tarafından onaylandığını bildirdi. Yukarıdaki kod değişikliklerini ve denetimleri Codex gerçekleştirdi. Öğrencinin kendi denemesi veya elle yaptığı düzeltme henüz kaydedilmedi.
