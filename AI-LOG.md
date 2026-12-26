@@ -1,6 +1,6 @@
 # Yapay zekâ kullanım günlüğü
 
-**25 Aralık 2026 · Web Programlama**
+**25–26 Aralık 2026 · Web Programlama**
 
 Araçlar arasında Codex, görsel üretimi, PDF metin çıkarımı, tarayıcı, Git, Nuxt derleyicisi, Vitest, Firebase Emulator Suite, ReportLab ve FFmpeg yer aldı. Aşağıdaki görevler aynı konuşmadaki isteklerin alt adımlarıdır. Bağımsız öğrenci istemleri olarak sayılmamalıdır.
 
@@ -94,6 +94,10 @@ Beş görsel tablosundan 80 kare dışa aktarıldı. Ön ve ikinci fotoğraflar 
 **41 · Menü karşılaştırması.** Kadın ve erkek menüleri Türkiye vitriniyle tekrar karşılaştırıldı. Yerel liste, arama ve koleksiyon bağlantıları düzenlendi. Mağazanın tüm stokları örnek katalogda bulunmadığı için bazı bağlantılarda ürün bulunamadığı açıkça belirtilir.
 
 **42 · Kategori kapsamı.** Menü denemesinde seçkide eksik gruplar bulundu. Kadın ve erkek listelerinden 12 ürün ve 28 farklı fotoğraf eklendi. Küçük önizlemeler yerine büyük galeri dosyaları seçildi. Katalogda 140 ürün, 326 farklı fotoğraf ve 18 kategori var. Bağlantı, filtre, galeri ve sayı denetimleri tekrarlandı.
+
+**43 · Son açıklamalar ve kurulum.** Öğrenci, öğretim üyesinin mesajlarının da dikkate alınmasını istedi. Codex, görsel kullanım açıklamasını diğer marka kurallarından ayırdı. Amblem ve dış yazı tipi bağımlılığı kaldırıldı. Emülatörün yanlış katalogdan ürün seçmesi düzeltildi. Örnek giriş ve sipariş, iki hesapla erişim reddi ve altı koleksiyon test edildi.
+
+**44 · Kaynak, rapor ve arşiv.** Öğrenci, video dışında eksiklerin giderilmesini istedi. Codex, Git görünürlüğü ve video süresi konusunda eski belgelerdeki çelişkileri düzeltti. Tarayıcı denemesinde görünüm değişirken erken yapılan ölçümü sayfa yerleştikten sonra tekrarladı. Raporu, mağazanın gerçek üyelik ekranlarıyla karşılaştırılamayan bölümleri açıkça belirterek güncelledi. Önceki kayıt ve altyazı korunuyor.
 
 ### Öğrencinin incelemesi
 

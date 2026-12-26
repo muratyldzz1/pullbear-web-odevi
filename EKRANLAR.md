@@ -1,6 +1,6 @@
 # Ekran karşılaştırması
 
-25 Aralık 2026 · Pull&Bear Türkiye · Web Programlama
+26 Aralık 2026 · Pull&Bear Türkiye · Web Programlama
 
 ## Denetimin kapsamı
 
@@ -97,22 +97,15 @@ Son turda masaüstü ve telefon genişliğinde [Türkiye yardım ekranı](https:
 
 Bu liste proje ekranlarının denetimidir. Canlı mağazanın üyelik gerektiren adımları, her bölgesel sürümü, dönemsel kampanyaları ve tüm geçici durumları gözlemlenmedi. Ders metinleri, logo gösterimi ve fotoğrafları gereksinim belgesindeki eğitim koşullarına göre düzenlendi.
 
-## Son demodaki 11 ekran
+## 26 Aralık işlev kontrolleri
 
-Aşağıdaki zamanlar 3 dakika 28 saniyelik kayıtta (`Demo.mp4`) sahnenin başladığı saniyeyi gösterir. 1360 × 800 boyutunda örnek hesap ve yerel veri kullanıldı. İlk bölümdeki iki karşılaştırmanın sol tarafı daha önce kaydedilen Pull&Bear Türkiye ekranlarıdır. Sağ taraf ve sonraki tüm uygulama görüntüleri güncel ders sürümüne aittir.
+Üyelik gerektiren ve kısmen karşılaştırılabilen sayfalar için yerel uygulamada aşağıdaki kontroller yapıldı. Bunlar tablodaki dış karşılaştırma düzeyini değiştirmez.
 
-| Zaman | Ekran | Yeni yerel denemede gözlenen sonuç | Karşılaştırma sınırı |
-|---|---|---|---|
-| 00:26 | Markalar | Sekiz markanın ürün sayılarıyla görsel dizin açıldı. | Hedefte aynı dizin doğrulanmadı. |
-| 01:50 | Kargo | Hızlı seçenek toplamı 99 TL artırdı. | Hedefin adres adımındaki seçenekleri biliniyor. |
-| 01:57 | Ödeme | Boş form engellendi. Test cüzdanı, kod ve onay ile devam edildi. | Kart veya gerçek ödeme kullanılmadı. |
-| 02:16 | Onay | İki ürün için 3.690 TL ve yeni sipariş numarası göründü. | Hedefte sipariş verilmedi. |
-| 02:23 | Sipariş detayı | Yeni kayıt yenilemeden sonra da aynı toplamla açıldı. | Gerçek hesapta detay görüntülenmedi. |
-| 02:29 | Siparişler | Yeni sipariş ve teslim edilmiş örnek sipariş birlikte listelendi. | Hedefte yalnızca takip yardımı incelendi. |
-| 02:36 | Profil | Kişisel bilgiler ve üye kısayolları açıldı. | Gerçek profil kullanılmadı. |
-| 02:42 | Adresler | Adres defteri ve kayıtlı adresi düzenleme penceresi açıldı. | Hedefte hesabın adres defteri görülmedi. |
-| 02:55 | Yorumlar | Ürün sayfasında yazılan örnek değerlendirme hesapta göründü. | Hedefin yorum geçmişi görülmedi. |
-| 03:02 | Kayıt | Ad, e-posta, parola ölçütleri ve onay alanları görüntülendi. | Hedefin ortak e-posta adımından sonra hesap açılmadı. |
-| 03:08 | Şifre yardımı | E-posta formu ve girişe dönme bağlantısı görüntülendi. | Hedefte şifre talebi gönderilmedi. |
+| Akış | Gözlenen sonuç |
+|---|---|
+| Marka dizini | Marka listesi ve dinamik marka bağlantıları çalıştı. |
+| Kayıt, giriş, parola yardımı | Boş e-posta reddedildi. Oturumsuz adres isteği girişe yönlendirildi. |
+| Kargo, ödeme ve onay | Hızlı kargo toplama eklendi. Eksik ödeme engellendi. Test cüzdanıyla 5.020 TL tutarında sipariş oluştu. |
+| Hesap, adresler, siparişler, yorumlar | Sipariş yenilemeden sonra görüntülendi. İptal ve iade onayları, adres uyarıları ve yeni yorum kontrol edildi. |
 
-Telefon (390 × 844) ve tablette (820 × 1060) menü, liste, filtre, ürün ve sipariş geçişleri ayrıca denendi. Üç boyutta kaydedilen 41 görünümde yatay sayfa taşması, tarayıcı hatası veya hidrasyon uyarısı saptanmadı. Bu gözlem yalnızca test edilen akış için geçerlidir.
+31 rota üç genişlikte denendi. 390, 820 ve 1280 pikselde yatay taşma görülmedi. Alışveriş akışı ayrıca Firebase emülatörüyle çalıştırıldı.

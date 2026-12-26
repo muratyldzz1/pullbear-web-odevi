@@ -4,11 +4,13 @@
 
 [Sayfa ve pencerelerin karşılaştırması](EKRANLAR.md) · [Teslim denetimi ve açık maddeler](DENETIM.md)
 
-## Türkiye vitrini
+[Herkese açık GitHub deposu](https://github.com/muratyldzz1/pullbear-web-odevi) · [İki sayfalık rapor](rapor.pdf) · [Yapay zekâ günlüğü](AI-LOG.md)
 
-Yerel çekim sürümünü başlatmak için Node.js 22.18 veya daha yeni bir sürümle `npm ci` ve ardından `npm run dev` çalıştırın. `public/yerel/selection.json` varsa başlatıcı Türkiye paketini kendiliğinden seçer. 71 kadın ve 69 erkek ürünü, 326 farklı fotoğraf, 18 kategori, 8 örnek marka grubu vardır. Fotoğraflar ve vitrinde kullanılan dosyalar önceden yerel olarak kaydedilmiştir. Canlı mağazadan ürün, stok veya ödeme servisi çağrılmaz. 18 Vitest testi arasında bu paketin ürün kimliklerini, farklı fotoğraflarını ve renk bağlantılarını kontrol eden bir test bulunur.
+## Türkiye vitrini ve GitHub örneği
 
-Görsel paketi herkese açık Git deposunun dışında tutulur. Paket yokken örnek katalog ve 17 Vitest testi çalışır. Örnek katalogdaki jean 1.890 TL'dir. Bu sürümde iki adet jean ve hızlı teslimat toplamı 3.690 TL olur. Aşağıdaki hızlı denemede Türkiye paketinin tutarları kullanılır. Katalog değişiminden sonra önizleme kullanacaksanız `npm run build` komutunu yeniden çalıştırın.
+UBS sürümünü başlatmak için Node.js 22.18 veya daha yeni bir sürümle `npm ci` ve ardından `npm run dev` çalıştırın. `public/yerel/selection.json` varsa başlatıcı Türkiye paketini kendiliğinden seçer. 71 kadın ve 69 erkek ürünü, 326 farklı fotoğraf, 18 kategori, 8 örnek marka grubu vardır. Fotoğraflar ve vitrinde kullanılan dosyalar önceden yerel olarak kaydedilmiştir. Canlı mağazadan ürün, stok veya ödeme servisi çağrılmaz. 18 Vitest testi arasında bu paketin ürün kimliklerini, farklı fotoğraflarını ve renk bağlantılarını kontrol eden bir test bulunur.
+
+Görsel paketi herkese açık Git deposunun dışında tutulur. GitHub kopyasında 128 ürün, 14 kategori ve 8 marka grubu içeren örnek katalogla 17 Vitest testi çalışır. GitHub kopyasında da Türkiye görsellerini kullanmak için UBS içindeki `Kaynak/public/yerel` klasörünü projenin `public` dizinine kopyalayıp yeniden başlatın. Örnek katalogdaki jean 1.890 TL'dir. Bu sürümde iki adet jean ve hızlı teslimat toplamı 3.690 TL olur. Aşağıdaki hızlı denemede Türkiye paketinin tutarları kullanılır. Katalog değişiminden sonra önizleme kullanacaksanız `npm run build` komutunu yeniden çalıştırın.
 
 ## UBS paketini açma
 
@@ -23,7 +25,7 @@ Dış klasörde yalnızca `Kaynak.zip`, `Demo.mp4` ve `GitHub.txt` bulunur. Kayn
 Node.js 22.18 veya üzeri ve npm gerekir. Test ortamında Node.js 24 kullanıldı. Depo kökünde iki komut yeterli.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
@@ -33,7 +35,7 @@ npm run dev
 
 ### Bağlantıyı kontrol etme
 
-Giriş ekranında görünen açıklama hangi veri kaynağının kullanıldığını gösterir. Hazırlanan Mac sürümünde e-posta ve şifre ile gerçek Firebase projesine giriş yapılır. Bu kurulumda örnek hesap bilgileri teslim paketinden ayrı tutulur. Hesabım → Siparişlerim altında **PB10001** görünür. ZIP veya Git kopyasında yapılandırma yoksa yerel deneme başlar. Bu sürümde aşağıdaki örnek parolayı kullanabilirsiniz.
+Giriş ekranı etkin veri kaynağını gösterir. `npm run dev` yapılandırmasız açıldığında tarayıcıda çalışır. Firebase bağlantısını anahtar paylaşmadan denemek için JDK 21 veya üzeriyle `npm run demo:firebase` çalıştırın. Bu komut mağazayı da açar. **Örnek hesapla giriş yap** seçeneğiyle hesabın siparişlerinde **PB10001** kaydını kontrol edin.
 
 ### Hızlı deneme
 
@@ -47,8 +49,8 @@ Giriş ekranında görünen açıklama hangi veri kaynağının kullanıldığı
 ## Oturum ve veri saklama
 
 - **Hızlı yerel deneme.** Yapılandırma verilmezse e-posta, profil ve alışveriş verileri yalnızca tarayıcıdaki örnek kayıtlarda saklanır. Bu modda tüm kayıtlar ortak örnek parolayla çalışır ve sıfırlama e-posta göndermez. Gerçek kişisel bilgi, kart veya parola girmeyin.
-- **Bulut testi.** Öğrenciye ait ayrı Firebase projesinde e-posta ve şifre ile kayıt, çıkış ve tekrar giriş yapıldı. PB10001 siparişi ve altı belge sunucudan okundu. Misafir sepeti ve favorilerden yapılan deneme, yeni oturumda doğrulandı. Oturumsuz okuma ile başka kullanıcı belgesini okuma ve yazma denemeleri reddedildi. Bağlantı kesilirse web uygulaması hata gösterir. Yerel demo şifresi bulut hesabında çalışmaz.
-- **Emülatör ile değerlendirme.** JDK 21 ve Firebase CLI kuruluysa `npm run demo:firebase` çalıştırın. Testte Firebase CLI 14.24.2 kullanıldı. Gerekirse `npm install --global firebase-tools@14.24.2` ile kurulur. İlk kurulumda emülatör indirmesi internet gerektirebilir. Bu modda uygulama Auth ve Firestore SDK'larını yerel emülatörlere bağlar. Giriş formuna yukarıdaki örnek e-postayı ve parolayı yazın. Başlangıçta tek kullanımlık demo projesi için PB10001 siparişi oluşturulur, altı koleksiyon ve iki izinsiz okuma reddi sınanır. Kapatınca emülatör verileri silinir.
+- **Önceki bulut testi.** Öğrenciye ait ayrı Firebase projesinde e-posta ve şifre ile kayıt, çıkış ve tekrar giriş yapıldı. PB10001 siparişi ve altı belge sunucudan okundu. Misafir sepeti ve favorilerden yapılan deneme, yeni oturumda doğrulandı. Oturumsuz okuma ile başka kullanıcı belgesini okuma ve yazma denemeleri reddedildi. Bağlantı kesilirse web uygulaması hata gösterir. Yerel demo şifresi bulut hesabında çalışmaz.
+- **Emülatör ile değerlendirme.** `npm run demo:firebase` Auth ve Firestore emülatörlerini 9099 ve 8080 portlarında başlatır. JDK 21 veya üzeri gerekir. Firebase CLI 14.24.2 bulunamazsa başlatıcı npm üzerinden bu sürümü çalıştırır. İlk kurulum internet gerektirebilir. Test kullanıcısı, PB10001 siparişi ve altı koleksiyon hazırlanır. Oturumsuz okuma, başka bir hesabın siparişini okuma ve değiştirme girişimleri reddedilmelidir. Bu denemelerde görülen `permission-denied` beklenen sonuçtur. Emülatör kapatıldığında bu kayıtlar silinir.
 - **Ayrı Firebase projesi.** E-posta/parola sağlayıcısını ve Firestore'u etkinleştirin. Kendi projenizde `firestore.rules` içeriğini uygulayın. `.env.example` dosyasını `.env` olarak kopyalayın, Firebase web uygulamasının dört alanını doldurun ve emülatörü kapalı bırakın. Uygulamayı yeniden başlatın. Kendi test hesabınızı oluşturun. Örnek hesap otomatik olarak bulutta açılmaz. İstemciye servis hesabı veya yönetici anahtarı vermeyin.
 - Firestore'da `users`, `carts`, `favorites`, `addresses`, `orders` ve `reviews` koleksiyonlarının her birinde belge kimliği kullanıcının UID değeridir. Kurallar yalnızca sahibinin kendi belgesine erişimine izin verir. Sipariş ve sepet birlikte yazılır. Bir hesap için tek belge yaklaşımı küçük ders veri kümesi içindir.
 
@@ -116,6 +118,15 @@ Tüm sayfalar `useMeta` ile başlık, açıklama ve Open Graph alanlarını tan�
 
 Menü, mobil filtreler, mini sepet, adres düzenleme, giriş, hızlı ürün önizleme ve arama panellerini `ui` yönetir. Ayrıca beden rehberi, mağaza stok örneği, çerez, konum, erişilebilirlik ayarları ve bildirimler bulunur. Ürün görselleri büyütülebilir. Sepette İstek listesi sekmesini açın. Kalp simgesiyle ana favorileri, artı düğmesiyle ek listeleri yönetin. Oturumla eşitlenen favoriler Firestore içinde kalır. Ek liste adları ve ürün kimlikleri yalnız bu tarayıcıda, hesaba ve sürüme göre ayrı saklanır.
 
+### Arayüzden kaynak koda
+
+| Denenecek işlem | Kaynakta izlenecek yol |
+|---|---|
+| Girişte geçersiz e-posta gönderme | `PbInput` ve `PbError` atomlarını `FormField` birleştirir. `AuthForm` bu molekülü kullanır. `pages/giris.vue` formu `auth` düzeninde gösterir. |
+| Ürünün bedeni ve adedi | `SizePicker` seçimi, `BasketLine` içindeki `QuantityPicker` ve `stores/cart.ts` üzerinden tutar değişimini izleyin. |
+| Ürünleri listeleme | `ProductGrid` içindeki `ItemCard` örneklerini, `useListing` sorgusunu ve Express yanıtını karşılaştırın. |
+| Hesap ve satın alma | `auth` kullanıcıyı, `favorites` beğenileri, `catalog` katalog verilerini, `ui` açık paneli, `cart` sepeti yönetir. Ödeme adımlarını `useCheckout` ile `cart` middleware'i birlikte denetler. |
+
 ## Yerel API
 
 `http://127.0.0.1:3001` altında 14 GET rotası bulunur. Express örnek katalogda 128 ürün, 14 kategori ve 8 marka sunar. Türkiye paketinde 140 ürün ve 18 kategori vardır. Yerel CORS, 400, 404 ve 500 yanıtları tanımlıdır.
@@ -129,9 +140,10 @@ Menü, mobil filtreler, mini sepet, adres düzenleme, giriş, hızlı ürün ön
 
 | Komut | İşlev |
 |---|---|
-| npm test | 17 Vitest testi. |
+| npm test | Örnek katalogda 17, Türkiye paketinde 18 Vitest testi. |
 | npm run typecheck | Nuxt ve Express için strict TypeScript. |
-| npm run check:delivery | Vitest sonuçlarını, sayfa listelerini, günlük kayıtlarını, video süresini ve altyazıyı belgelerle karşılaştırır. |
+| npm run check:delivery | Kaynak belgelerini, iki sayfalık raporu, sayfaları, günlük kayıtlarını ve Vitest sonuçlarını kontrol eder. Video bu komutun dışındadır. |
+| npm run check:firebase | Mağazayı açmadan Auth, Firestore, örnek sipariş ve erişim kurallarını yerel emülatörde sınar. |
 | npm run check:structure | Dosya sayıları, temel katman denetimi ve JSON ilişkileri. |
 | npm run check:api | Geçici portta 14 uç, arama, sıralama, sayfalama, CORS ve hatalar. |
 | npm run demo:firebase | Yerel Auth ve Firestore'u test verisiyle çalıştırır. |
@@ -145,24 +157,13 @@ Tam akışı denemek için `dev` veya `build` ardından `preview` kullanın. `ge
 
 ## Kaynaklar ve bilinen sınırlar
 
-- Ekran düzeni için Pull&Bear Türkiye referans alındı. Açık depodaki örnek katalogda özgün örnek veriler, [Unsplash fotoğrafları](FOTOGRAFLAR.md) ile [DummyJSON ürün örnekleri](https://dummyjson.com/products) kullanıldı. Metin biçiminde marka adı gösterilir. Herkese açık depoda hedef mağazanın logo dosyası, model çekimleri veya gerçek API bağlantısı bulunmaz.
+- Ekran düzeni için Pull&Bear Türkiye referans alındı. Açık depodaki örnek katalogda özgün örnek veriler, [Unsplash fotoğrafları](FOTOGRAFLAR.md) ile [DummyJSON ürün örnekleri](https://dummyjson.com/products) kullanıldı. Metin biçiminde marka adı gösterilir. Türkiye ürün fotoğrafları öğretim üyesinin 21 Aralık açıklamasına göre UBS paketine eklendi. Uygulama hedef mağazanın logo dosyasını, yazı tipini veya API hizmetlerini kullanmaz.
 - Her kampanya, ülke sürümü, yan sayfa ve hesabın tüm durumları için birebir eşleşme doğrulanmadı. Her iki katalogdaki her üründe en az iki farklı fotoğraf vardır. Örnek katalogdaki iki vitrin, 46 giysi görseli ve 80 ek fotoğraf 1080 piksel genişliğindedir. Örnek katalogda [denim ceket](http://127.0.0.1:3000/urun/1002) aynı modelin iki pozuyla gösterilir. 77 üründe ek fotoğraf farklı bir çekimdir ve stil önerisi olarak etiketlenir. Giyim ürünlerinin ek kareleri ürün kimliğiyle `public/gallery` altında tutulur. Dört ürün kaydında bağlantılı renk seçeneği vardır. Beden seçenekleri ürüne göre değişir. Gerçek stok, ödeme, kargo, destek, hediye kartı veya iade hizmeti yoktur. Yorumlar kullanıcıya özeldir.
-- Mobil, tablet ve masaüstü tarayıcı boyutlarında kontrol yapıldı. Tüm cihazlarda test yapılmadı. Firebase entegrasyonu emülatörde ve gerçek projede denendi. Şifre sıfırlama e-postasının teslimi denenmedi.
-- Çalışma yayımlanmadı. Öğrenci, Pull&Bear seçiminin öğretim üyesi tarafından onaylandığını bildirdi. Özel depoya öğretim üyesi daveti bekliyor. Sözlü savunma öğrencinin sorumluluğunda. Kullanım günlüğü [AI-LOG.md](AI-LOG.md), sunum alıştırmaları [SAVUNMA.md](SAVUNMA.md) içindedir.
+- Mobil, tablet ve masaüstü tarayıcı boyutlarında kontrol yapıldı. Tüm cihazlarda test yapılmadı. Firebase entegrasyonunun son kontrolü emülatörde yapıldı. Önceki bulut testi yukarıda açıklandı. Şifre sıfırlama e-postasının teslimi denenmedi.
+- Kaynak kodu herkese açıktır. Mağaza yerelde çalışır. Öğrenci, Pull&Bear seçiminin öğretim üyesi tarafından onaylandığını bildirdi. Sözlü savunma öğrencinin sorumluluğunda. Kullanım günlüğü [AI-LOG.md](AI-LOG.md), sunum alıştırmaları [SAVUNMA.md](SAVUNMA.md) içindedir.
 
 Yardım ve hizmet gezintisinde [Türkiye SSS](https://www.pullandbear.com/tr/faqs.html) ve [Hizmetler](https://www.pullandbear.com/tr/page/services.html) başlıkları örnek alındı. Bakım işaretlerinin anlamları [GINETEX](https://www.ginetex.net/GB/labelling/care-symbols.asp) ile kontrol edildi.
 
-## Sunum dosyaları
+## Teslim ve sunum
 
-[İki sayfalık rapor](rapor.pdf) mimariyi ve karşılaşılan sorunları anlatır. 3 dakika 28 saniyelik demo (`Demo.mp4`) 32 sahneden oluşur. Güncel ders sürümü, yerel örnek hesap ve Türkçe ekran açıklamaları kullanıldı. Video sessizdir. [Ayrı altyazı dosyası](Demo.srt) aynı metinleri içerir.
-
-| Zaman | İçerik |
-|---|---|
-| 00:00 | Vitrin, gerçek mağaza ile iki yan yana karşılaştırma, filtre ve telefon görünümü |
-| 00:45 | Jean araması, sonuçlar, galeri ve beden seçimi |
-| 01:18 | Mini sepet, adet değişimi ve indirim |
-| 01:37 | Örnek giriş, adres, hızlı teslimat ve ödeme kontrolü |
-| 02:16 | Sipariş onayı, sipariş geçmişi ve hesap |
-| 02:49 | Adres düzenleme, yorum, kayıt, şifre yardımı, tablet ve destek |
-
-Karşılaştırma için önceden kaydedilmiş iki hedef görüntüsü yalnızca videoda kullanılır. [Ekran tablosunda](EKRANLAR.md) gerçek mağazada incelenebilen bölümler ve yalnızca yerelde denenenler ayrı belirtilmiştir.
+Kaynaklar ve rapor `Kaynak.zip` içindedir. Öğretim üyesinin son açıklamasına göre sunum yaklaşık 7 dakika 30 saniye sürmeli. Hedefle karşılaştırmayı, aramadan siparişe kadar alışverişi ve çalışan ekranların kaynak kodunu birlikte gösterin. Yukarıdaki tabloda Pinia, molekül, sayfa ve layout örnekleri bulunur. Mevcut kısa kayıt ile altyazısı önceki sürüme aittir. Yeni anlatımlı kayıt henüz eklenmedi. `npm run check:delivery -- --video` ayrıca MP4 süresini gösterir ve kısa kaydı işaretler.
