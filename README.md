@@ -14,7 +14,7 @@ Görsel paketi herkese açık Git deposunun dışında tutulur. GitHub kopyasın
 
 ## UBS paketini açma
 
-Dış klasörde yalnızca `Kaynak.zip`, `Demo.mp4` ve `GitHub.txt` bulunur. Kaynak arşivini aynı konumda açın. Terminalde `package.json` bulunan `Kaynak` klasörüne geçin. Rapor, teknik belgeler, altyazı, görseller ve JSON örnekleri bu klasörün içindedir. Git kopyasında video doğrudan depo kökünde yer alır.
+Dış klasörde yalnızca `Kaynak.zip`, `Demo.mp4` ve `GitHub.txt` bulunur. Kaynak arşivini aynı konumda açın. Terminalde `package.json` bulunan `Kaynak` klasörüne geçin. Rapor, teknik belgeler, görseller ve JSON örnekleri bu klasörün içindedir. Git kopyasında önceki deneme videosu bulunabilir. Değerlendirmede UBS paketindeki sunumu kullanın.
 
 ## Örnek alışveriş
 
@@ -39,7 +39,7 @@ Giriş ekranı etkin veri kaynağını gösterir. `npm run dev` yapılandırmas�
 
 ### Hızlı deneme
 
-İlk açılışta çerez tercihlerinizi belirleyin. İsteğe bağlı seçenekleri reddetseniz de alışveriş örneğini deneyebilirsiniz. Konum sorusunda **Hayır** yalnızca bu sekmedeki soruyu kapatır. Çerez tercihlerini sayfanın altından tekrar açabilirsiniz.
+İlk açılışta çerez tercihlerinizi belirleyin. İsteğe bağlı seçenekleri reddetseniz de alışveriş örneğini deneyebilirsiniz. Alt menüde **Koleksiyon seçimi** iki vitrini açar. Konum sorusu yalnızca orada çıkar. Erişilebilirlik seçenekleri alt menüden veya Ctrl+F10 ile açılır. Çerez tercihlerini sayfanın altından tekrar açabilirsiniz.
 
 Boş arama kutusunun sağındaki fotoğraf düğmesi en fazla 10 MB boyutunda bir JPG, PNG veya WebP seçer. Tarayıcı fotoğrafın orta bölgesindeki baskın rengi yerel olarak hesaplar ve renk adıyla katalogda arama yapar. Dosya sunucuya gönderilmez. Bu özellik ürünün modelini tanımaz. Öneriler ders kataloğundan seçilir.
 
@@ -170,4 +170,4 @@ Yardım ve hizmet gezintisinde [Türkiye SSS](https://www.pullandbear.com/tr/faq
 
 ## Teslim ve sunum
 
-Kaynaklar ve rapor `Kaynak.zip` içindedir. Öğretim üyesinin son açıklamasına göre sunum yaklaşık 7 dakika 30 saniye sürmeli. Hedefle karşılaştırmayı, aramadan siparişe kadar alışverişi ve çalışan ekranların kaynak kodunu birlikte gösterin. Yukarıdaki tabloda Pinia, molekül, sayfa ve layout örnekleri bulunur. Mevcut kısa kayıt ile altyazısı önceki sürüme aittir. Yeni anlatımlı kayıt henüz eklenmedi. `npm run check:delivery -- --video` ayrıca MP4 süresini gösterir ve kısa kaydı işaretler.
+Kaynaklar ve rapor `Kaynak.zip` içindedir. Öğretim üyesinin son açıklamasına göre sunum yaklaşık 7 dakika 30 saniye sürmeli. Hedefle karşılaştırmayı, aramadan siparişe kadar alışverişi ve çalışan ekranların kaynak kodunu birlikte gösterin. Yukarıdaki tabloda Pinia, molekül, sayfa ve layout örnekleri bulunur. UBS paketindeki anlatım çekildikten sonra üst menü, vitrinler, bülten ve konum seçenekleri güncellendi. Bu alanların yerleşimi kayıttan farklı olabilir. `npm run check:delivery -- --video` ayrıca MP4 süresini gösterir ve kısa kaydı işaretler.

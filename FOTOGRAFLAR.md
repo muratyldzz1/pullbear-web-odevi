@@ -138,3 +138,7 @@ UBS kaynak paketindeki 140 ürünün 326 farklı fotoğrafı ve vitrin görselle
 | `/img/look-1079.webp` | [@mohamadkhosravi](https://unsplash.com/@mohamadkhosravi) | [Fotoğraf](https://unsplash.com/photos/man-in-tan-jacket-and-jeans-d54wbtjedog) |
 | `/img/look-1080.webp` | [@chriscreations__](https://unsplash.com/@chriscreations__) | [Fotoğraf](https://unsplash.com/photos/man-in-baggy-jeans-leans-on-car-hood-CjVrI9hBuQE) |
 | `/img/look-1094.webp` | [@xoutcastx](https://unsplash.com/@xoutcastx) | [Fotoğraf](https://unsplash.com/photos/man-wearing-black-crew-neck-shirt-and-black-cap-in-front-of-glass-wall-Xqb7GmV_VoQ) |
+
+## Koleksiyon vitrinleri
+
+26 Aralık 2026 tarihinde [erkek](https://www.pullandbear.com/tr/erkek-n6228) ve [kadın](https://www.pullandbear.com/tr/kadin-n6417) sayfalarında gösterilen mont, sweatshirt, STWD, gece, Creatives ve ayakkabı görselleri yalnızca ders kopyasının `public/yerel/vitrin` klasöründe yer alır. Ürün fotoğrafı sayısına dahil değildir. Gece koleksiyonunda sabit kapak kullanılır. Görseller ilgili hak sahiplerine aittir.

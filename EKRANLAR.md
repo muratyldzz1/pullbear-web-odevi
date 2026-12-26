@@ -18,9 +18,9 @@ Son turda masaüstü ve telefon genişliğinde [Türkiye yardım ekranı](https:
 
 | No | Yerel rota | Karşılaştırma | İncelenen davranış ve fark |
 |---|---|---|---|
-| 01 | / | Görsel | Gönderilen Türkiye ekranını açmak için varsayılan giriş erkek vitrinine gider. Üstteki marka adına tıklayarak [iki vitrinli seçime](http://127.0.0.1:3000/?secim=1) dönülebilir. |
-| 02 | /kadin | Görsel | [Kadın vitrini](https://www.pullandbear.com/tr/kadin-n6417), kolaj, yeni ürünler geçişi, seçim kartları ve bülten. Ders fotoğrafları farklı. |
-| 03 | /erkek | Görsel | [Erkek vitrini](https://www.pullandbear.com/tr/erkek-n6228) için 844 × 805 görünümünde başlık, fotoğraf, yeni ürünler bağlantısı ve alt panel karşılaştırıldı. Canlı kampanya sırası değişebilir. |
+| 01 | / | Görsel | Gönderilen Türkiye ekranını açmak için varsayılan giriş erkek vitrinine gider. Alt menüde Koleksiyon seçimi bağlantısıyla [iki vitrinli seçime](http://127.0.0.1:3000/?secim=1) dönülebilir. |
+| 02 | /kadin | Görsel | [Kadın vitrini](https://www.pullandbear.com/tr/kadin-n6417), kolaj, yeni ürünler geçişi, ceket, Creatives, ayakkabı ve bülten. |
+| 03 | /erkek | Görsel | [Erkek vitrini](https://www.pullandbear.com/tr/erkek-n6228) için üst çubuk, menü, yeni ürünler, mont, sweatshirt, STWD, gece koleksiyonu ve ayakkabı alanları karşılaştırıldı. Gece koleksiyonunda video yerine kapak fotoğrafı kullanıldı. Canlı kampanya sırası değişebilir. |
 | 04 | /kategori/[slug] | Görsel | [Yeni ürünler](https://www.pullandbear.com/tr/kadin/yeni-urunler-n6491) için başlık, dört ve iki sütun, görünüm, filtre ve karttan ekleme. Ödevde sayfalama var. |
 | 05 | /arama | Görsel | [Ürün listesi](https://www.pullandbear.com/tr/erkek/giyim/stwd-n7564) üstündeki aramadan jean arandı. 1280 pikselde altı öneri sütunu ve beş sonuç sütunu, 719 pikselde üç öneri sütunu, 390 pikselde iki öneri sütunu var. Ürünler ve indirimler yerel veriden gelir. |
 | 06 | /urun/[id] | Görsel | [Etek örneğinde](https://www.pullandbear.com/tr/aynal%C4%B1-pullu-mini-etek-l07385385?cS=808&pelement=777458288) galeri, bilgi, seçenekler, ölçü, kargo ve mobil sıra incelendi. Hedefteki yedi kareye karşı ders kataloğunda en az iki fotoğraf var. |
@@ -81,10 +81,10 @@ Son turda masaüstü ve telefon genişliğinde [Türkiye yardım ekranı](https:
 | Giriş | Ürün değerlendirmeleri | Ziyaretçiye form açılır. Üst hesap simgesi ayrı giriş sayfasına götürür. |
 | Adres | Hesap veya ödeme | Ekleme, düzenleme, eksik alan ve kapatma. |
 | Sipariş değişikliği | Sipariş detayı | İptal, iade ve vazgeç denendi. |
-| Pazar | İlk ziyaret | Türkiye seçiminde oturumluk veya kalıcı hatırlama seçeneği. |
+| Pazar | İki vitrinli seçim ekranı | Türkiye seçiminde oturumluk veya kalıcı hatırlama seçeneği. |
 | Konum | 1000 piksele kadar tam genişlikte alt panel, daha geniş ekranlarda köşe kutusu | [Konum ekranı](https://www.pullandbear.com/?select-store=true) ülke, dil, hatırla ve devam alanları. Ödevde Türkiye kataloğu var. Diğer ülke bağlantıları dışarı açılır. |
 | Çerez tercihleri | İlk ziyaret ve alt bilgi | İlk seçimde alttan açılan panel, kabul, ret ve ayarlar. Tercih penceresi altı kategori içerir. İzinler örnektir. |
-| Erişilebilirlik | Sağ kenar | Yazı boyutu ve kontrast. Hedefin tüm yardımcı araçları kapsanmadı. |
+| Erişilebilirlik | Alt bilgi, çerez paneli veya Ctrl+F10 | Yazı boyutu ve kontrast. Hedefin tüm yardımcı araçları kapsanmadı. |
 | Bildirim | Favori, giriş ve kayıt işlemleri | Kısa süreli durum mesajları. |
 | Hata ve boş liste | Geçersiz adres veya sonuçsuz arama | Beş geçersiz adres 404 verdi. Genel hata için ayrı mesaj var. Gerçek sunucu arızası oluşturulmadı. |
 
