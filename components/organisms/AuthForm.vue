@@ -178,7 +178,7 @@ function demo() {
       <p v-if="provider" role="status">{{ provider }} ile gerçek giriş bu eğitim sürümünde kapalı.</p>
     </div>
     <template v-if="mode === 'login'"
-      ><button v-if="offline" class="under" type="button" @click="demo">Örnek hesapla giriş yap</button
+      ><button v-if="offline || $account.emulator" class="under" type="button" :disabled="busy || !auth.ready" @click="demo">Örnek hesapla giriş yap</button
       ><NuxtLink class="under" :to="{ path: '/sifremi-unuttum', query: route.query }" @click="carry"
         >Şifremi unuttum</NuxtLink
       ><NuxtLink class="btn outline" :to="{ path: '/kayit', query: route.query }" @click="carry"

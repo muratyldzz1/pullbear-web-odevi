@@ -17,8 +17,8 @@
     "check:delivery": "node scripts/check-delivery.mjs",
     "check:structure": "node scripts/check-structure.mjs",
     "check:api": "node --import tsx scripts/check-api.mjs",
-    "check:firebase": "node scripts/verify-firebase.mjs",
-    "demo:firebase": "firebase emulators:exec --project demo-pullbear --only auth,firestore \"node scripts/emulator-demo.mjs\""
+    "check:firebase": "node scripts/firebase-local.mjs check",
+    "demo:firebase": "node scripts/firebase-local.mjs demo"
   },
   "dependencies": {
     "@pinia/nuxt": "^0.11.2",
