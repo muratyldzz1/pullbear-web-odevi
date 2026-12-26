@@ -21,7 +21,7 @@
 | Ekran boyutu | 3 | 3 | Mobil, tablet, masaüstü tarayıcı görünümleri |
 | Form | 4 | 4 | Giriş, kayıt, adres, ödeme alanları ve hata mesajları |
 | Git geçmişi | 50 | 100+ | Herkese açık depoda geliştirme ve birleştirme kayıtları yer alıyor. Çalışmalar 25 Aralık’ta yoğunlaştı. |
-| Yapay zekâ günlüğü | 10 | 45 | Aynı konuşmadan iş adımları ve düzeltmeler, AI-LOG.md |
+| Yapay zekâ günlüğü | 10 | 46 | Aynı konuşmadan iş adımları ve düzeltmeler, AI-LOG.md |
 
 ## 2. Çalışan uygulamada yapılan kontroller
 
@@ -36,6 +36,8 @@
 | Alan | Kontrol ve sonuç |
 |---|---|
 | Kadın ve erkek vitrinleri | Masaüstü referans görüntüleriyle karşılaştırıldı. Erkek koleksiyonundaki kesik üst yazı düzeltildi. |
+| Arama kutusu | 719 × 699 görünümünde üstten 95 piksel, yanlardan 16 piksel uzaklık ve 48 piksel yükseklik ölçüldü. Arama paneli 320 ile 1440 piksel arasında 19 genişlikte yatay taşma göstermedi. Önerilen modeller ve fiyatlar gerçek mağazadan farklı olabilir. |
+| İlk ziyaret | 705 × 699 görünümünde çerez paneli 321 piksel, üç düğmenin her biri 40 piksel. Ayarlardan geri dönüş, kabul, ret, konum sorusu ve yeniden açılış denendi. |
 | Ürün listesi | Kadın yeni ürünler listesinde dört sütun, araç çubuğu ve hızlı bakış kontrol edildi. Fotoğraflar ve bazı kartlar ders sürümünde farklı. |
 | Galeri | Yakınlaştırma, ok tuşları, Escape, hızlı bakışta ikinci fotoğraf ve telefon genişliğinde fotoğraf seçimi denendi. |
 | Stok | Seçilen 38 beden çekmeceye taşındı. Türkçe karaktersiz ilçe araması için ortak normalleştirme ve test eklendi. |

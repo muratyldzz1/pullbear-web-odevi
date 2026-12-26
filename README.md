@@ -39,6 +39,10 @@ Giriş ekranı etkin veri kaynağını gösterir. `npm run dev` yapılandırmas�
 
 ### Hızlı deneme
 
+İlk açılışta çerez tercihlerinizi belirleyin. İsteğe bağlı seçenekleri reddetseniz de alışveriş örneğini deneyebilirsiniz. Konum sorusunda **Hayır** yalnızca bu sekmedeki soruyu kapatır. Çerez tercihlerini sayfanın altından tekrar açabilirsiniz.
+
+Boş arama kutusunun sağındaki fotoğraf düğmesi en fazla 10 MB boyutunda bir JPG, PNG veya WebP seçer. Tarayıcı fotoğrafın orta bölgesindeki baskın rengi yerel olarak hesaplar ve renk adıyla katalogda arama yapar. Dosya sunucuya gönderilmez. Bu özellik ürünün modelini tanımaz. Öneriler ders kataloğundan seçilir.
+
 1. **Ara** alanına **jean** yazın. Tüm sonuçları açıp **Kemer köprülü balon baggy jean** (1009) ürününü seçin.
 2. Bedensiz eklemeyi deneyin. Uyarıdan sonra 38 bedeni seçin. Ürünü sepete ekleyip **Sepete git** düğmesine basın. Kalem simgesinden adedi iki yapın.
 3. Sepette **Siparişi işle** düğmesine basın. Bulut modunda ders için oluşturulan test hesabının e-postasını yazın. **Devam et** düğmesinden sonra parolayı girin. QR ve sosyal girişler görsel önizlemedir. Yerel modda **Örnek hesapla giriş yap** seçeneğini kullanın. Yerel hesap e-postası `demo@example.com`, örnek parola `Demo1234`.
