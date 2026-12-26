@@ -57,3 +57,10 @@ Her rota için görülen akışı ve doğrulanamayan durumları ayrı kaydet. T�
 2. Öğretim üyesinin bağımsız testinde Firebase Auth ve Firestore emülatörlerini tek bir npm komutuyla çalıştır. Test siparişini seçili katalogdan oluştur. Yetkisiz okuma ve yazmayı, doğru yönlendirmeyi ve ekran durumlarını denetle.
 3. Güncel fiyatlar ve gerçek test bulgularıyla iki sayfalık raporu ve kurulum belgelerini yenile. Kaynak, rapor, adres ve dış klasörün birlikte doğrulandığı bir paketleme işlemi hazırla. Kullanıcının mevcut videosunu değiştirme.
 4. Temiz bir kopyada test, tür kontrolü, üretim derlemesi, statik sayfalar ve rota kontrollerini tamamla. GitHub ana dalına yalnızca gözden geçirilmiş kaynakları gönder ve uzak commit ile ZIP içeriğini karşılaştır.
+
+## 26 Aralık · Türkiye vitrini ve konum paneli
+
+Gönderilen 844 × 805 boyutundaki görünümü erkek koleksiyonu ile karşılaştır.
+Koleksiyonu ilk girişte aç, iki seçenekli girişe geri dönüşü koru. Başlık,
+görsel, bağlantı ve alt paneli aynı genişlikte ölç. Konum tercihini hem telefon
+hem tablette dene. Masaüstünde köşe panelini, ödeme akışını ve video sırasını koru.
